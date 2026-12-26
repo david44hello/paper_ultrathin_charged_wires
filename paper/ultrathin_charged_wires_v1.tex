@@ -1,0 +1,928 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Ultrathin Charged Wires Break the Pressure-to-Electricity Efficiency Ceiling of Straight No-Slip Pores},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}[theorem]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\uvec}{\mathbf{u}}
+\newcommand{\nvec}{\mathbf{n}}
+\newcommand{\xvec}{\mathbf{x}}
+\newcommand{\evec}{\mathbf{e}}
+\newcommand{\Jvec}{\mathbf{J}}
+\newcommand{\Eten}{\mathbf{E}}
+\newcommand{\Lmat}{\mathbf{L}}
+\newcommand{\Mmat}{\mathbf{M}}
+\newcommand{\bvec}{\mathbf{b}}
+\newcommand{\Xvec}{\mathbf{X}}
+\newcommand{\Damb}{D_{\mathrm{amb}}}
+\newcommand{\mamb}{m_{\mathrm{amb}}}
+\newcommand{\lGC}{\ell_{\mathrm{GC}}}
+\newcommand{\LamPB}{\Lambda_{\mathrm{PB}}}
+\newcommand{\WPB}{W_{\mathrm{PB}}}
+\newcommand{\betaEK}{\beta_{\mathrm{EK}}}
+\newcommand{\etaEK}{\eta_{\mathrm{EK}}}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title[Charged Wires Break the Efficiency Ceiling of No-Slip Pores]{Ultrathin Charged Wires Break the Pressure-to-Electricity Efficiency Ceiling of Straight No-Slip Pores}
+\author{Dave Goel}
+\subjclass[2020]{Primary 76W05; Secondary 35J61, 35P15, 78A57}
+\keywords{electrokinetic energy conversion, streaming current, Poisson--Boltzmann equation, Stokes flow, Hardy inequality, counter-ion condensation, hydrodynamic slip, Onsager matrix}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25650711}{December 26, 2026, 08:20 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/TJGWC.JLRLD}{mathpreprints.org/TJGWC.JLRLD}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Pressure that drives salt water through a charged pore also drives an electric current. What fraction of the pressure work can become electrical work? We study this question for nonlinear Poisson--Boltzmann equilibria and the steady linearized Poisson--Nernst--Planck--Stokes equations. There the maximum efficiency is an increasing function of a figure of merit $\beta$, and it tends to $100\%$ as $\beta\to\infty$. For counter-ions of valence $z$ and diffusivity $D$ in a liquid of permittivity $\varepsilon$ and viscosity $\mu$, let $m = 2\varepsilon(k_BT/e)^2/(\mu D)$. (1)~For three-dimensional periodic or port-matched pores with no-slip walls and a bounded equilibrium potential, we bound $\beta$ by an electrolyte constant times a weighted Stokes eigenvalue. The surface charge may vary in size and sign, and concentration polarization is kept in full. (2)~Enclosed pores have universal ceilings. In a straight channel that contains only counter-ions, with axially uniform charge and finite conductance, $\beta \le 4m/z^2$ for every bounded simply connected cross-section and for every concentric annulus with two no-slip walls, whatever the size, the shape and the charge. Similar ceilings hold for symmetric salts of every concentration in simply connected cross-sections, and for three-dimensional pores in which the distance to the wall is superharmonic. (3)~Without an outer no-slip wall, the efficiency can approach $100\%$ at zero slip. For a charged wire of radius $a$ in a cell of radius $R$ with a stress-free outer boundary, every radial counter-ion state of finite charge obeys $\beta \le (m/z^2)(\ln(R/a) + 4)$, and for an explicit family of charges $\beta$ grows in proportion to $\ln(R/a)$. Logarithmic growth also holds on the two-dimensional periodic lattice of such wires, and for a charged sphere in a spherical cell with zero outer vorticity. (4)~We extend the bounds to Navier slip and to ions of finite size. (5)~For symmetric salts with an additional salt difference, the same eigenvalue bounds the combined electrical and osmotic output, the convective gain of the conductance matrix, and the electroviscous rise of the apparent viscosity. Numerical solutions in one, two and three dimensions are consistent with the bounds. On a computed square lattice of thin wires in aqueous lithium chloride the efficiency reaches about $30.6\%$, against $11.6\%$ for the best planar slit. It remains open whether every enclosed three-dimensional pore has a ceiling, and whether the logarithmic growth holds on the three-dimensional cubic lattice.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/TJGWC.JLRLD}{mathpreprints.org/TJGWC.JLRLD} and \href{https://github.com/david44hello/paper_ultrathin_charged_wires/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 08:20 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25650711}{doi:10.5281/zenodo.25650711} (latest \href{https://doi.org/10.5281/zenodo.25650710}{25650710}) \textperiodcentered{} \href{https://github.com/david44hello/paper_ultrathin_charged_wires/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+Liquid that is pushed through a charged pore carries the mobile counter-ions of the electrical double layer along and so drives an electric current. In this way a pore turns pressure work directly into electrical work, and in reverse it works as an electro-osmotic pump~\cite{morrison1965,fair1971,bocquet2010}. In linear response~\cite{onsager1931a,onsager1931b}, the pressure drop $\Delta P$ and the voltage drop $\Delta V$ determine the volume flux $Q$ and the electric current $I$ through a symmetric positive-definite conductance matrix $\Lmat^{(2)} = (L_{ij})$. The largest fraction $\etaEK$ of the mechanical power that can leave the pore as electrical power is an increasing function of one dimensionless number, the figure of merit $\betaEK$:
+\begin{equation}\label{eq:beta_eta_def}
+\betaEK := \frac{L_{12}^2}{L_{11} L_{22} - L_{12}^2}, \qquad
+\etaEK = \frac{\sqrt{1+\betaEK} - 1}{\sqrt{1+\betaEK} + 1} \in [0, 1).
+\end{equation}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig1_ceiling_and_escape.pdf}
+\caption{\textbf{Enclosed channels and wire arrays, all with zero slip.} (a)~The migration figure of merit $\beta_{\mathrm{migr}} \ge \betaEK$, defined in~\eqref{eq:beta_migr_def}, divided by $m/z_c^2$, against $\ln(R/a)$ for wires and spheres of radius $a$ in cells of radius $R$. For the two-dimensional periodic lattices, $R$ is the radius of the disk that has the area of one cell ($L/\sqrt{\pi}$ square, $L\sqrt{\sqrt{3}/(2\pi)}$ hexagonal). Annuli with two no-slip walls and finite salt (down to $a/R = 10^{-4}$, all $\le 0.660535$) stay below the value $C_{\mathrm{slit}} \approx 0.6640$ of the best planar slit and far below the ceiling $4$ of Theorem~\ref{thm:enclosed}(a) for counter-ions. Without an outer no-slip wall, the values for nanowire cells, for square and hexagonal lattices, and for spherical cells ($\beta_{\mathrm{migr}}^{\mathrm{stag}}$ of Theorem~\ref{thm:escape}(b)) climb with $\ln(R/a)$; the dotted line has the reference slope $1$ of Theorem~\ref{thm:escape}. (b)~Largest full efficiency of a planar no-slip slit with negatively charged walls, from~\eqref{eq:slit_full_beta}, for seven of the ten electrolytes of Table~\ref{tab:electrolytes}; a computed nanowire cell ($a = 1\text{ nm}$, $R = 100\text{ nm}$, Section~\ref{sec:numerics}); a measured silica slit~\cite{vanderheyden2007}; and a measured nitrocellulose/sulfonated-polystyrene (NC/SPS) membrane~\cite{haldrup2015}.}
+\label{fig:dichotomy}
+\end{figure}
+
+\paragraph{What was known.}
+For planar slits and cylindrical capillaries with no-slip walls, the conversion has been computed from one-dimensional Poisson--Boltzmann and Stokes profiles~\cite{morrison1965,vanderheyden2006,xuan2006,changyang2011,luo2020}. For aqueous monovalent salts in a slit the best values are near $12\%$ in LiCl~\cite{vanderheyden2006}; the exact slit formula of Section~\ref{sec:numerics} gives $11.63\%$ for LiCl and $7.07\%$ for KCl. Measurements in silica nanochannels reached a peak of $3.2\%$~\cite{vanderheyden2007}. For general pore shapes, homogenization of the linearized ionic transport equations~\cite{looker2006,allaire2010,allaire2011}, together with low-salinity asymptotics~\cite{allaire2013}, homogenization with forced convection~\cite{schmuck2015}, spectral formulas for arbitrary cross-sections~\cite{mortensen2006} and figures of merit for unequal diffusivities~\cite{catalano2016}, shows that $\Lmat^{(2)}$ is symmetric and positive definite, which means $\etaEK < 1$. We know of no earlier ceiling strictly below $1$ that is independent of geometry, surface charge and salinity.
+
+Two ways to higher efficiency have been studied. The first is hydrodynamic slip at the wall, in theory~\cite{ren2008} and through the large slip lengths measured in carbon nanotubes and graphene channels~\cite{secchi2016,xie2018}. The second is a flow around charged obstacles. Kahali et al.~\cite{kahali2017} computed an efficiency of about $18\%$ for a slit with charged obstacles, against about $4\%$ for their slit without obstacles, and salt-free cell models treat fibers and spheres~\cite{su2019,ohshima2002}. These works do not give a universal ceiling for enclosed pores or a growth law for obstacles. In an experiment, a charged nanoporous polymer membrane reached an intrinsic efficiency of $46\% \pm 1.5\%$ in dilute aqueous LiCl~\cite{haldrup2015}, nearly four times the value of the best planar slit. This raises two questions. Is there a ceiling below $100\%$ that every enclosed no-slip pore obeys? And what allows a porous material to pass it?
+
+\paragraph{Results.}
+We answer the first question for large classes of enclosed pores, and we show that thin charged obstacles without an outer no-slip wall have no such ceiling. Table~\ref{tab:summary} lists the statements. Throughout, $z{:}z$ stands for a symmetric salt of valence $z$ with ambipolar electrolyte number $\mamb$, and $z_c$, $D_c$ and $m$ stand for the valence, the diffusivity and the electrolyte number of the counter-ion when no other ion is present (Section~\ref{sec:master}).
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=2pt]
+\item \emph{One eigenvalue bounds the figure of merit} (Theorem~\ref{thm:master}). Consider any Lipschitz pore through which the liquid can percolate, periodic or with matched ports, with no-slip walls, no imposed salt difference and a bounded equilibrium potential $\psi$. The surface charge may vary in size and sign, the two diffusivities may differ, and the concentration polarization is not restricted. Then $\betaEK \le \frac{\mamb}{2z^2}\LamPB(\Omega,\psi)$ for symmetric salts and $\betaEK \le \frac{m}{2z_c^2}\LamPB(\Omega,v)$ for counter-ions alone. Here $\LamPB$ is the largest value of $\int \WPB|\uvec|^2 / \int|\nabla\uvec|^2$ over divergence-free no-slip flows $\uvec$, with a weight $\WPB$ that depends only on the equilibrium.
+\item \emph{Enclosed pores have universal ceilings} (Theorem~\ref{thm:enclosed}). For counter-ions alone, $\LamPB \le 8$ on every simply connected cross-section other than the whole plane, also with a fractal boundary, and on every concentric annulus with two no-slip walls. The constant $8$ is sharp in the limit of highly charged planar slits. For symmetric salts of every concentration, $\LamPB \le 16$ on convex and $\LamPB \le 25$ on simply connected cross-sections. In three-dimensional pores whose distance to the wall is superharmonic on the periodic cover, $\LamPB \le 4C_3 < 48$ with the explicit constant $C_3 \approx 10.717$ for counter-ions alone, and $\LamPB \le 96$ for symmetric salts. When the equilibrium also has finite conductance (on a bounded cross-section, or with bounded $\psi$ in three dimensions), these constants bound $\betaEK$ and $\etaEK$.
+\item \emph{Without an outer no-slip wall the efficiency can approach $100\%$} (Theorem~\ref{thm:escape}). For a charged wire of radius $a$ in a Kuwabara cell of radius $R$, that is, with zero shear stress and zero electric field at the outer boundary, every radial counter-ion state of finite charge obeys $\betaEK \le (m/z_c^2)[\ln(R/a)+4]$. For an explicit family of charges at the threshold of Manning condensation, $\betaEK$ grows in proportion to $\ln(R/a)$, and the migration figure of merit $\beta_{\mathrm{migr}} \ge \betaEK$, which leaves out the electro-osmotic conductance, attains the leading coefficient $m/z_c^2$ of the bound. On the two-dimensional periodic lattice of wires, without any cell approximation, $\betaEK$ also grows logarithmically at each fixed line-charge parameter $\xi \in (0,1)$. In a spherical cell with zero outer vorticity, a prescribed family of charges gives $\betaEK = (m/z_c^2)[\ln(R/a) - O(\ln\ln(R/a))]$. In all three cases $\etaEK \to 100\%$ as $a \to 0$, with zero slip.
+\item \emph{Slip and finite ion size} (Theorem~\ref{thm:slip_steric}). Navier slip of length $b$ adds one explicit term to the bound, proportional to $b$ on straight ducts and corrected for wall curvature otherwise, and the bound is attained to leading order in a slit in a joint limit. For ions of finite size (Bikerman's model with constant counter-ion diffusivity), the enclosed ceilings persist up to the factor $1+\theta$ as long as the saturation parameter stays below $\theta < 1$. Below saturation, finite ion size stops the growth for thin wires if the shear plane sits at the ion-exclusion radius; if an ion-free shell inside this radius can still be sheared, the growth persists.
+\item \emph{Salt differences} (Theorem~\ref{thm:onsager3x3}). For a symmetric salt and three driving forces (pressure, voltage, salt), the bound $\gamma = \frac{\mamb}{2z^2}\LamPB$ of Theorem~\ref{thm:master} also limits the figure of merit for the combined electrical and osmotic output. Convection raises every quadratic form of the electrical--osmotic conductance matrix by at most the factor $1+\gamma$, and the electroviscous effect raises the apparent viscosity by at most the same factor.
+\end{enumerate}
+
+\begin{table}[!t]
+\centering
+\caption{The bounds and laws of Theorems~\ref{thm:master}--\ref{thm:onsager3x3}. The bounds on $\LamPB$ hold for every interior solution of the equilibrium equation. The bounds on $\betaEK$ and $\beta_{\mathrm{migr}}$ need in addition a finite equilibrium conductance; on a cross-section they need a bounded cross-section, and in Theorems~\ref{thm:master}, \ref{thm:enclosed}(b) and~\ref{thm:onsager3x3} a bounded $\psi$. ``Counter-ions'' means that no other ion is present, ``salt'' means a symmetric $z{:}z$ salt of any concentration. Further, $p = m/z_c^2$, $\ell = \ln(R/a)$, $D = 1 + pc_0/4$ with $c_0 = 2.109\dots$, $\tilde{c}_{\max}$ is the scaled packing limit of the ions, and $\lambda_1$ is the first Stokes eigenvalue of the pore.}
+\label{tab:summary}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}P{0.085\textwidth}P{0.285\textwidth}P{0.335\textwidth}P{0.235\textwidth}@{}}
+\toprule
+Theorem & Pore or cell & Bound or law & Sharpness, main tool \\
+\midrule
+\ref{thm:master} & Percolating 3D Lipschitz pore, no slip, no imposed salt difference & $\betaEK \le \frac{\mamb}{2z^2}\LamPB$ (salt); $\betaEK \le \frac{m}{2z_c^2}\LamPB$ (counter-ions) & Subtraction of the bulk salt, Korn's identity \\
+\midrule
+\ref{thm:enclosed}(a1) & Simply connected cross-section, counter-ions & $\LamPB \le 8$, \ $\betaEK \le \beta_{\mathrm{migr}} \le 4m/z_c^2$ & $8$ is sharp; McKean's spectral gap \\
+\ref{thm:enclosed}(a2) & Annulus with two no-slip walls, counter-ions & $\LamPB \le 8$, \ $\betaEK \le \beta_{\mathrm{migr}} \le 4m/z_c^2$ & Uniform in $a/R$; trigonometric Hardy inequality \\
+\ref{thm:enclosed}(a3) & Convex cross-section, salt & $\LamPB \le 16$, \ $\betaEK \le \beta_{\mathrm{migr}} \le 8\mamb/z^2$ & Study--Loewner bound \\
+\ref{thm:enclosed}(a4) & Simply connected cross-section, salt & $\LamPB \le 25$, \ $\betaEK \le \beta_{\mathrm{migr}} \le \frac{25}{2}\mamb/z^2$ & Bieberbach bound \\
+\ref{thm:enclosed}(b) & 3D pore with $\Delta d_\Sigma \le 0$ on the periodic cover & $\LamPB \le 4C_3 < 48$, \ $\betaEK \le 2C_3m/z_c^2$ (counter-ions); $\LamPB \le 96$, \ $\betaEK \le 48\mamb/z^2$ (salt) & Keller--Osserman barriers, superharmonic Hardy inequality \\
+\midrule
+\ref{thm:escape}(a1) & 2D Kuwabara wire cell, radial counter-ion states & $\LamPB^{\mathrm{mix}} \le 2\ell + 8$, \ $\betaEK \le \beta_{\mathrm{migr}} \le p(\ell + 4)$ & Coefficient $1$ is attained by (a2) \\
+\ref{thm:escape}(a2) & The same cell, critical Manning profile & $\beta_{\mathrm{migr}} = p[\ell - 2\ln(1+\ell) + O(1)]$, \ $\betaEK \sim (p/D)\,\ell$ & Closed-form profile \\
+\ref{thm:escape}(a3) & 2D periodic square lattice of wires, fixed $\xi \in (0,1)$ & $\beta_{\mathrm{migr}} = \xi p\ln(L/a) + O_\xi(1)$, \ $\betaEK = \Theta_{\xi,m}(\ln(L/a))$ & No cell approximation; conical metrics \\
+\ref{thm:escape}(a4) & 2D Kuwabara wire cell, salt, $0 < \kappa R \le 1$ & $\betaEK = \Theta_{m_-,D_+/D_-}\big((m_-/z^2)\,\ell\big)$ & Matched wall potential \\
+\ref{thm:escape}(b) & 3D spherical Kuwabara cell, zero outer vorticity, prescribed charge & $\betaEK = p[\ell - O(\ln\ell)]$, \ the same for $\beta_{\mathrm{migr}}$ & Leading coefficient $1$ \\
+\midrule
+\ref{thm:slip_steric}(a) & 3D pore with $C^2$ wall, Navier slip $b$, uniform wall potential, counter-ions & $\betaEK \le \frac{m}{2z_c^2}\LamPB^{\mathrm{scal},(0)} + \frac{m}{z_c^2}\,b_{\mathrm{eff}}/\lGC^{\min}$ & $b\kappa_{\max} < 1$, or every $b$ on straight ducts; attained by plug flow \\
+\ref{thm:slip_steric}(b) & Ions of finite size (Bikerman), counter-ions, constant $D_c$ & Ceilings of Theorem~\ref{thm:enclosed} times $(1+\theta)$ below saturation $\theta < 1$; \ $\betaEK \le \frac{m}{2z_c^2}\,\tilde{c}_{\max}/\lambda_1$ & Cap by a displaced shear plane, growth with an ion-free shell \\
+\midrule
+\ref{thm:onsager3x3} & Three driving forces, salt; 3D no-slip pore or axial Kuwabara cell & $\beta_{\mathrm{DO}} \le \beta_{3\times 3}^{\mathrm{mech}} \le \gamma$, \ $\Mmat_{ee} \preceq (1+\gamma)\Mmat_{ee}^{(0)}$, \ $\mu_{\mathrm{app}}/\mu \le 1+\gamma$ & Saddle-point argument; $\gamma^{\mathrm{mix}}$ on the Kuwabara cell \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What makes the difference.}
+The contrast between Theorems~\ref{thm:enclosed} and~\ref{thm:escape} comes from the outer no-slip wall and not from the topology of the cross-section. An annulus with two no-slip walls is doubly connected and still obeys $\LamPB \le 8$ for every ratio $a/R$. If the outer wall is replaced by a boundary with zero shear stress and zero electric field, the bound for radial counter-ion states becomes a logarithm, and $\beta_{\mathrm{migr}}$ attains it to leading order.
+
+\paragraph{Methods.}
+The bound of Theorem~\ref{thm:master} uses that a divergence-free flow does not see a constant bulk concentration, so the bulk salt can be subtracted before the Cauchy--Schwarz inequality is applied. The ceilings combine known sharp tools: conformal uniformization and Ahlfors's comparison lemma~\cite{ahlfors1938}, McKean's spectral gap of the hyperbolic plane~\cite{mckean1970}, the Study--Loewner and Bieberbach coefficient bounds~\cite{duren1983}, Keller--Osserman barriers~\cite{keller1957,osserman1957}, and the Hardy inequality for superharmonic wall distance~\cite{lewis1988,marcus1998,barbatis2004,lewis2012}. The barriers for symmetric salts hold uniformly in the salt concentration. The lattice result uses conical metrics on the torus~\cite{troyanov1991}. Slip and ion size enter through Navier's condition~\cite{ren2008} and Bikerman's model~\cite{bikerman1942,borukhov1997,kornyshev2007}, and the three-force formulation follows Peters et al.~\cite{peters2016} and Jiang~\cite{jiang2014}.
+
+\paragraph{What is not proved.}
+We do not have a ceiling for general multiply connected cross-sections, or for three-dimensional pores whose wall distance is not superharmonic. We prove logarithmic growth on the two-dimensional periodic lattice and in a spherical cell, not on the three-dimensional cubic lattice. All statements concern the linear response of a mean-field continuum model. Section~\ref{sec:conclusion} discusses these limits and four open questions. Section~\ref{sec:numerics} compares the bounds with numerical solutions in one, two and three dimensions and with published measurements, and Appendix~\ref{app:numerics} describes the numerical methods.
+
+\section{Governing Equations and Exact 3D Master Law}\label{sec:master}
+
+\subsection{Domain Classes, Equilibrium PB State, and Linearized 3D PNP--Stokes}
+Let $\Omega \subset \R^d$ ($d \in \{2,3\}$) be a connected Lipschitz fluid domain with nonempty solid charged impermeable walls $\Sigma \subset \partial\Omega$ (unit outward normal $\nvec$ pointing out of $\Omega$) that is \emph{longitudinally percolating} along $\hat{\evec}_1$ (admitting a smooth fluid path winding across the period in $\hat{\evec}_1$, ensuring $L_{11}^{(0)} > 0$ and positive-definiteness of the macroscopic conductance matrices), satisfying one of two standard macroscopic transport boundary configurations:
+\begin{itemize}
+    \item \textbf{(BC-Per) Periodic porous unit cell:} $\Omega = \mathcal{C} \setminus \overline{K}$, where $\mathcal{C} = \prod_{k=1}^d [0,L_k)$ is a flat $d$-torus cell, $K \subset \mathcal{C}$ is a nonempty closed Lipschitz solid obstacle with $\Sigma = \partial K$, and macroscopic forcing along $\hat{\evec}_1$ is imposed via $\mathcal{C}$-periodic velocity $\uvec$ and mean-zero $\mathcal{C}$-periodic correctors $\tilde{p}_{\mathrm{per}} := \tilde{p} + \frac{\Delta\tilde{p}}{L_1}x_1$ and $\delta\mu_{i,\mathrm{per}} := \delta\mu_i + \frac{\Delta\mu_i}{L_1}x_1$ (posed in the standard weak form on the periodic manifold $\Omega$).
+    \item \textbf{(BC-Ch) Port-matched finite channel:} $\Omega$ connects congruent planar inlet and outlet ports $\Gamma_{\mathrm{in}}, \Gamma_{\mathrm{out}}$ orthogonal to $\hat{\evec}_1$ with $\partial\Omega = \Sigma \cup \Gamma_{\mathrm{in}} \cup \Gamma_{\mathrm{out}}$, where the weak formulation is posed on the glued periodic manifold $\Omega/\!\sim$ so that potentials and normal fluxes $(\psi,\partial_{x_1}\psi,\uvec,\partial_{x_1}\uvec,\tilde{p}+\frac{\Delta\tilde{p}}{L}x_1,\delta\mu_i+\frac{\Delta\mu_i}{L}x_1,\Jvec_i\cdot\hat{\evec}_1)$ match periodically between $\Gamma_{\mathrm{in}}$ and $\Gamma_{\mathrm{out}}$ (with mean-zero gauges on the periodic correctors; $\psi$ extends smoothly across ports to the periodic cover $\widetilde{\Omega}$).
+\end{itemize}
+For a straight prismatic duct $\Omega = \omega \times [0,L]$ with bounded cross-section $\omega \subset \R^2$ and unidirectional flow $\uvec = u(x_2,x_3)\hat{\evec}_1$, all volume integrals reduce to cross-sectional integrals over $\omega$ per unit length $L$, and we report straight-duct conductances on a per-unit-length basis (i.e., $L=1$, which cancels identically in all dimensionless ratios $\betaEK, \beta_{\mathrm{migr}}, \gamma$).
+
+In equilibrium ($\Delta P = \Delta V = \Delta\mu_s = 0$), an electrolyte at temperature $T$, dielectric permittivity $\varepsilon>0$, and dynamic viscosity $\mu>0$ with ionic species $i \in \mathcal{I}$ of valence $z_i \in \mathbb{Z}\setminus\{0\}$ and diffusivity $D_i>0$ has dimensionless potential $\psi := e\phi_0/(k_B T)$ and Boltzmann concentrations $c_{i,0}(\xvec) = c_i^\infty e^{-z_i\psi(\xvec)}$ solving the nonlinear Poisson--Boltzmann (PB) equation
+\begin{equation}\label{eq:pb_general}
+-\frac{\varepsilon k_B T}{e^2}\,\Delta\psi = \sum_{i\in\mathcal{I}} z_i c_{i,0}(\xvec) \quad \text{in }\Omega, \qquad \rho_0(\xvec) := \sum_{i\in\mathcal{I}} z_i e c_{i,0}(\xvec).
+\end{equation}
+Crucially, the interior Rayleigh eigenvalue bounds of Theorem~\ref{thm:enclosed} impose \emph{no restriction} on the equilibrium wall boundary condition on $\Sigma$: $\psi \in C^2(\Omega)$ may be spatially heterogeneous, sign-changing (bipolar), charge-regulated, or arbitrarily large (even explosive on $\partial\Omega$). For the macroscopic 3D transport theorems (Theorems~\ref{thm:master}, \ref{thm:enclosed}(b), and~\ref{thm:onsager3x3}), to guarantee finite equilibrium conductance and well-posed elliptic--saddle solvability of~\eqref{eq:lin_stokes}--\eqref{eq:lin_np}~\cite{looker2006,allaire2010}, we assume $\psi \in C^2(\Omega) \cap L^\infty(\Omega)$ (so $c_{i,0}, c_{i,0}^{-1} \in L^\infty(\Omega)$ and $\int_\Omega \sigma_{\mathrm{cond}}\dd V < \infty$). In straight ducts and axial Kuwabara cells (Corollary~\ref{cor:straight_asym}, Theorem~\ref{thm:enclosed}(a), Theorem~\ref{thm:escape}(a)), the interior weighted Rayleigh estimates require only an interior $C^2(\omega)$ PB solution, whereas the macroscopic transport efficiency conclusions require \emph{both} finite equilibrium conductance $\int_\omega \sigma_{\mathrm{cond}}\dd A < \infty$ and finiteness of the weighted Rayleigh quotient $\gamma_{\mathrm{asym}} < \infty$ (or $\gamma_{\mathrm{asym}}^{\mathrm{mix}} < \infty$). Geometry alone does not guarantee finite conductance---for instance, the maximal counter-ion solution $v(r)=\ln\frac{8}{(1-r^2)^2}$ on the unit disk $B_1$ satisfies $\LamPB(B_1,v) \le 8$ yet has $\int_{B_1} e^v\dd A = \infty$---so Theorem~\ref{thm:enclosed}(a) (respectively Theorem~\ref{thm:escape}(a1)) supplies the required finite weighted quotient in its specified electrolyte regime, while $\psi \in L^\infty(\omega)$ guarantees both conditions simultaneously. We analyze two canonical regimes:
+\begin{itemize}
+    \item \textbf{(R-Sym) Symmetric $z{:}z$ electrolyte} ($z_+ = +z, z_- = -z$, $z \ge 1$, bulk salt concentration $c_+^\infty = c_-^\infty = c_\infty > 0$, equal or unequal diffusivities $D_+, D_- > 0$, with species numbers $m_\pm := 2\varepsilon(k_B T/e)^2/(\mu D_\pm)$):
+    \begin{align}\label{eq:pb_sym}
+    \Delta(z\psi) &= \kappa^2\sinh(z\psi), &
+    \kappa^2 &:= \frac{2z^2 e^2 c_\infty}{\varepsilon k_B T}, \\
+    \Damb &:= \frac{2D_+D_-}{D_+ + D_-}, &
+    \mamb &:= \frac{2\varepsilon(k_B T/e)^2}{\mu \Damb} = \frac{m_+ + m_-}{2}. \nonumber
+    \end{align}
+    \item \textbf{(R-Ctr) Counter-ion-only (salt-free / ideal Donnan) regime} ($c_{\mathrm{co}} \equiv 0$, single counter-ion species of signed valence $z_{\mathrm{ctr}} \in \mathbb{Z}\setminus\{0\}$, valence magnitude $z_c := |z_{\mathrm{ctr}}| \ge 1$, and diffusivity $D_c > 0$; without loss of generality we fix the sign convention $z_{\mathrm{ctr}} = +z_c > 0$ with walls of negative net charge, so that a uniformly charged wall has $\sigma < 0$ and $|\sigma| = -\sigma > 0$, writing $c_{+,0} = c_{\mathrm{ref}} e^{-z_c\psi}$ with reference scale $c_{\mathrm{ref}} > 0$):
+    \begin{align}\label{eq:pb_ctr}
+    \Delta v &= e^v, &
+    v &:= -z_c\psi + \ln\!\left(\frac{z_c^2 e^2 c_{\mathrm{ref}}}{\varepsilon k_B T}\right), \\
+    c_{+,0} &= \frac{\varepsilon k_B T}{z_c^2 e^2}\,e^v, &
+    m &:= \frac{2\varepsilon(k_B T/e)^2}{\mu D_c}. \nonumber
+    \end{align}
+\end{itemize}
+
+Linearizing the steady 3D PNP--Stokes equations around equilibrium ($\mu_{i,0} = k_B T\ln c_{i,0} + z_i e\phi_0 = \mathrm{const}$) in terms of $(\uvec, \tilde{p}, \delta\mu_i)$, where $\delta\mu_i := k_B T\,\delta c_i/c_{i,0} + z_i e\,\delta\phi$ and $\tilde{p} := \delta p - k_B T\sum_i \delta c_i$, yields the exact linear elliptic--saddle system~\cite{looker2006,allaire2010,peters2016}
+\begin{align}
+-\mu\Delta\uvec + \nabla\tilde{p} &= -\sum_{i\in\mathcal{I}} c_{i,0}\nabla(\delta\mu_i), \qquad \nabla\cdot\uvec = 0 \quad \text{in }\Omega, \label{eq:lin_stokes}\\
+\Jvec_i &= c_{i,0}\uvec - \frac{D_i c_{i,0}}{k_B T}\nabla(\delta\mu_i), \qquad \nabla\cdot\Jvec_i = 0 \quad \text{in }\Omega, \qquad \Jvec_i\cdot\nvec|_\Sigma = 0. \label{eq:lin_np}
+\end{align}
+Notice that $\delta\phi$ cancels identically from~\eqref{eq:lin_stokes}--\eqref{eq:lin_np}, while full three-dimensional concentration polarization ($\delta\mu_s$ unconstrained, reducing to $\delta\mu_s \equiv 0$ in straight prismatic ducts with axially uniform equilibrium and $\Delta\mu_s = 0$) is retained without approximation. Unless specified otherwise (Theorem~\ref{thm:slip_steric}(a)), walls are no-slip: $\uvec|_\Sigma = \mathbf{0}$. Across any transverse cross-section $S$ oriented along $\hat{\evec}_1$, the macroscopic volume flux, electric current, and (in regime (R-Sym) with $\Delta\mu_\pm = \pm z e\Delta V + \frac{1}{2}\Delta\mu_s$ and $\Delta\tilde{p} = \Delta P - c_\infty\Delta\mu_s$) excess salt flux are
+\begin{equation}\label{eq:flux_defs}
+Q := \int_S \uvec\cdot\hat{\evec}_1\dd S, \qquad I := \sum_{i\in\mathcal{I}} z_i e \int_S \Jvec_i\cdot\hat{\evec}_1\dd S, \qquad J_s^{\mathrm{ex}} := \frac{1}{2}\int_S (\Jvec_+ + \Jvec_-)\cdot\hat{\evec}_1\dd S - c_\infty Q.
+\end{equation}
+
+Four distinct PB-weighted Rayleigh quotients appear across Sections~\ref{sec:master}--\ref{sec:slip_steric} depending on velocity space and wall boundary conditions; for clarity they are collected in Table~\ref{tab:rayleigh}.
+
+\begin{table}[t]
+\centering
+\caption{Summary of PB-weighted Rayleigh quotients used across Theorems~\ref{thm:master}--\ref{thm:onsager3x3}. On straight prismatic ducts $\Omega = \omega\times[0,L]$ with unidirectional no-slip flow $\uvec = u(x_2,x_3)\hat{\evec}_1$, $\LamPB(\omega,\psi) = \LamPB^{\mathrm{scal},(0)}(\omega,\psi)$.}
+\label{tab:rayleigh}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}P{0.15\textwidth}P{0.25\textwidth}P{0.33\textwidth}P{0.19\textwidth}@{}}
+\toprule
+Symbol & Velocity Space & Boundary Condition & Where Used \\
+\midrule
+$\LamPB(\Omega,\psi)$ & $H^1_{\mathrm{div}}(\Omega)$ (solenoidal) & No-slip $\uvec|_\Sigma = \mathbf{0}$ (ports periodic) & Thms.~\ref{thm:master}, \ref{thm:enclosed}, \ref{thm:onsager3x3} \\
+$\LamPB^{\mathrm{scal},(0)}(\Omega,\psi)$ & $H_0^1(\Omega/\!\sim)$ (scalar Dirichlet) & $v|_\Sigma = 0$ (ports periodic); $\LamPB \le \LamPB^{\mathrm{scal},(0)}$ & Thms.~\ref{thm:enclosed}, \ref{thm:slip_steric}(a), \S\ref{sec:numerics} \\
+$\LamPB^{\mathrm{mix}}(B_R\setminus\overline{B_a},\psi)$ & $V_a = \{u\in H^1 : u|_{\partial B_a}=0\}$ & Inner no-slip, natural outer Neumann $\partial_r u|_{\partial B_R}=0$ & Cor.~\ref{cor:straight_asym}, Thms.~\ref{thm:escape}(a1), \ref{thm:onsager3x3} \\
+$\LamPB^{(b)}(\Omega,\psi)$ / $\LamPB^{\mathrm{ax},(b)}$ & $H^1_{\mathrm{div}}$ ($\uvec\cdot\nvec|_\Sigma=0$) / $H^1(\omega)$ & Navier slip $2(\Eten\nvec)_t = -\frac{1}{b}\uvec_t$ (Robin denom.) & Thm.~\ref{thm:slip_steric}(a) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Theorem~\ref{thm:master}: Exact 3D Dissipation--Coupling Master Law}
+
+\begin{theorem}[Exact 3D Linearized PNP--Stokes Power--Efficiency Law]\label{thm:master}
+Let $\Omega \subset \R^d$ ($d \in \{2,3\}$) be longitudinally percolating and satisfy \textbf{(BC-Per)} or \textbf{(BC-Ch)} with no-slip walls $\uvec|_\Sigma = \mathbf{0}$, and let $\psi \in C^2(\Omega)\cap L^\infty(\Omega)$ be any bounded equilibrium PB solution of~\eqref{eq:pb_general} with arbitrary inhomogeneous or bipolar surface charge $\sigma(\xvec)$. Define the PB--Stokes Rayleigh eigenvalue
+\begin{equation}\label{eq:LamPB_def}
+\LamPB(\Omega,\psi) := \sup_{\substack{\uvec\in H^1_{\mathrm{div}}(\Omega)\setminus\{\mathbf{0}\}\\ \uvec|_\Sigma = \mathbf{0}}} \frac{\int_\Omega \WPB|\uvec|^2\dd V}{\int_\Omega |\nabla\uvec|^2\dd V},
+\quad
+\WPB(\xvec) := \begin{cases} 2\kappa^2\big(\cosh(z\psi) - 1\big), & \text{(R-Sym)},\\ e^{v(\xvec)}, & \text{(R-Ctr)}, \end{cases}
+\end{equation}
+where $H^1_{\mathrm{div}}(\Omega)$ denotes divergence-free $H^1$ fields obeying the periodic or channel port conditions. Then the exact 3D electrokinetic figure of merit and maximum efficiency at $\Delta\mu_s = 0$ satisfy
+\begin{equation}\label{eq:thm1_bound}
+\betaEK \le \gamma(\Omega,\psi), \qquad \etaEK \le \frac{\sqrt{1+\gamma(\Omega,\psi)} - 1}{\sqrt{1+\gamma(\Omega,\psi)} + 1},
+\end{equation}
+where $\gamma(\Omega,\psi) := \frac{\mamb}{2z^2}\LamPB(\Omega,\psi)$ in regime \textbf{(R-Sym)} and $\gamma(\Omega,\psi) := \frac{m}{2z_c^2}\LamPB(\Omega,v)$ in regime \textbf{(R-Ctr)}.
+\end{theorem}
+
+\begin{corollary}[Straight-Channel Multivalent Asymmetric Extension]\label{cor:straight_asym}
+In a straight prismatic duct $\Omega = \omega \times [0,L]$ with bounded cross-section $\omega \subset \R^2$, axially uniform (possibly heterogeneous or bipolar in $(x_2,x_3)$) surface charge $\sigma(x_2,x_3)$, finite equilibrium conductance $\int_\omega \sigma_{\mathrm{cond}}\dd A < \infty$, and finite weighted quotient $\gamma_{\mathrm{asym}}(\omega,\psi) < \infty$ (where $\gamma_{\mathrm{asym}} < \infty$ is supplied in regimes \textbf{(R-Ctr)} and \textbf{(R-Sym)} by Theorem~\ref{thm:enclosed}(a) for the cross-sections covered there, and both finiteness conditions hold automatically whenever $\psi \in L^\infty(\omega)$; together they ensure $\rho_0 \in H^{-1}(\omega)$ via $|\int_\omega \rho_0 u\dd A| \le (\mu\gamma_{\mathrm{asym}}\int_\omega\sigma_{\mathrm{cond}}\dd A)^{1/2}\|\nabla u\|_{L^2(\omega)}$ so $-\mu\Delta u = \Delta P/L + \rho_0 \Delta V/L$ admits a unique weak solution $u \in H_0^1(\omega)$), filled with an arbitrary multivalent asymmetric electrolyte $\{z_i, D_i, c_i^\infty\}_{i\in\mathcal{I}}$, unidirectional flow $\uvec = u(x_2,x_3)\hat{\evec}_1$ enforces $\nabla\cdot(c_{i,0}\uvec) = 0$ identically and hence $\nabla(\delta\mu_i) = -z_i e (\Delta V/L)\hat{\evec}_1$ with zero concentration polarization. Defining the enclosed Dirichlet functional
+\begin{equation}\label{eq:cor1_asym}
+\gamma_{\mathrm{asym}}(\omega,\psi) := \frac{1}{\mu}\sup_{u\in H_0^1(\omega)\setminus\{0\}} \frac{\int_\omega \big(\rho_0^2 / \sigma_{\mathrm{cond}}\big)\,u^2\dd A}{\int_\omega |\nabla u|^2\dd A}, \qquad \sigma_{\mathrm{cond}} := \sum_{i\in\mathcal{I}} \frac{D_i}{k_B T} z_i^2 e^2 c_{i,0},
+\end{equation}
+and decomposing total electrical conductance at $\Delta P = \Delta\mu_s = 0$ into its stagnant Ohmic (migrative) part $L_{22}^{\mathrm{migr}} := L_{22}|_{\uvec\equiv\mathbf{0}}$ and electro-osmotic convective part $L_{22}^{\mathrm{conv}} := L_{22} - L_{22}^{\mathrm{migr}} \ge 0$, the migration-only figure of merit
+\begin{equation}\label{eq:beta_migr_def}
+\beta_{\mathrm{migr}} := \frac{L_{12}^2}{L_{11} L_{22}^{\mathrm{migr}}}
+\end{equation}
+satisfies the exact ordering $\betaEK \le \beta_{\mathrm{migr}} \le \gamma_{\mathrm{asym}}(\omega,\psi)$; moreover, $\gamma_{\mathrm{asym}}(\omega,\psi) \le \frac{\mamb}{2z^2}\LamPB(\omega,\psi)$ in regime \textbf{(R-Sym)} and $\gamma_{\mathrm{asym}}(\omega,v) = \frac{m}{2z_c^2}\LamPB(\omega,v)$ in regime \textbf{(R-Ctr)}. On an axial Kuwabara cell $\omega = B_R\setminus\overline{B_a}$ with inner no-slip $u|_{\partial B_a}=0$, natural outer zero-stress $\partial_r u|_{\partial B_R}=0$, and outer zero-field $\partial_r\psi|_{\partial B_R}=0$ in the mixed-boundary space $V_a := \{u \in H^1(B_R\setminus\overline{B_a}) : u|_{\partial B_a} = 0\}$, assuming finite equilibrium conductance $\int_\omega\sigma_{\mathrm{cond}}\dd A < \infty$ and $\gamma_{\mathrm{asym}}^{\mathrm{mix}}(\omega,\psi) := \frac{1}{\mu}\sup_{u\in V_a\setminus\{0\}}\frac{\int_\omega(\rho_0^2/\sigma_{\mathrm{cond}})u^2\dd A}{\int_\omega|\nabla u|^2\dd A} < \infty$ (where $\gamma_{\mathrm{asym}}^{\mathrm{mix}} < \infty$ is supplied for radial counter-ion states by Theorem~\ref{thm:escape}(a1), and both finiteness conditions hold automatically whenever $\psi\in L^\infty(\omega)$), the arbitrary-electrolyte mixed ordering $\betaEK \le \beta_{\mathrm{migr}} \le \gamma_{\mathrm{asym}}^{\mathrm{mix}}(\omega,\psi)$ holds (distinct from the doubly no-slip $H_0^1$ quotient of~\eqref{eq:cor1_asym}); specifically in regime \textbf{(R-Sym)}, $\gamma_{\mathrm{asym}}^{\mathrm{mix}}(\omega,\psi) \le \frac{\mamb}{2z^2}\LamPB^{\mathrm{mix}}(\omega,\psi)$, and specifically in regime \textbf{(R-Ctr)}, $\gamma_{\mathrm{asym}}^{\mathrm{mix}}(\omega,v) = \frac{m}{2z_c^2}\LamPB^{\mathrm{mix}}(\omega,v)$. In a binary electrolyte with signed valences $z_{\mathrm{ctr}}$ and opposite-sign $z_{\mathrm{co}}$ ($z_{\mathrm{co}}/z_{\mathrm{ctr}} = -|z_{\mathrm{co}}|/z_c < 0$, $z_c := |z_{\mathrm{ctr}}|$), setting $r := c_{\mathrm{co},0}/c_{c,0}$ gives
+\[
+\frac{\rho_0^2}{\sigma_{\mathrm{cond}}} = \frac{\mu m}{2z_c^2}\,e^v\,\frac{\big(1 + (z_{\mathrm{co}}/z_{\mathrm{ctr}})r\big)^2}{1 + (D_{\mathrm{co}}/D_c)(z_{\mathrm{co}}/z_{\mathrm{ctr}})^2 r} = \frac{\mu m}{2z_c^2}\,e^v\,\frac{\big(1 - (|z_{\mathrm{co}}|/z_c)r\big)^2}{1 + (D_{\mathrm{co}}/D_c)(|z_{\mathrm{co}}|/z_c)^2 r},
+\]
+which converges uniformly in relative error to $\frac{\mu m}{2z_c^2} e^v$ in the counter-ion-dominated limit $\sup_\omega r \to 0$. Consequently, across matched dimensionless counter-ion PB profiles $v$ (and hence across any valence-independent admissible profile family, including the optimal slit and cylinder migration benchmarks), $\beta_{\mathrm{migr}}$ and $\gamma_{\mathrm{asym}}$ obey exact $m/z_c^2$ valence scaling (whereas the full conversion objective $\betaEK$ retains a material-dependent convective denominator, and fixing physical wall charge $\sigma$ shifts $h/\lGC \propto z_c$).
+\end{corollary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:master} and Corollary~\ref{cor:straight_asym}]
+We proceed in seven numbered steps.
+
+\textbf{Step 1 (Exact Korn identity with port cancellation).} Let $\Eten(\uvec) = \frac{1}{2}(\nabla\uvec + (\nabla\uvec)^T)$. Since $\nabla\cdot\uvec = 0$, the pointwise identity $2|\Eten(\uvec)|^2 = |\nabla\uvec|^2 + \nabla\cdot((\uvec\cdot\nabla)\uvec)$ holds. Integrating over $\Omega$ via the divergence theorem (holding on Lipschitz domains by density of smooth divergence-free fields vanishing near $\Sigma$), the wall integral vanishes because $\uvec|_\Sigma = \mathbf{0}$, and the periodic/channel port integrals cancel identically because $\uvec$ and $\nabla\uvec$ agree on opposite ports with opposite outward normals ($\nvec_{\mathrm{out}} = -\nvec_{\mathrm{in}}$). Thus $\Phi_{\mathrm{visc}} := 2\mu\int_\Omega |\Eten(\uvec)|^2\dd V = \mu\int_\Omega |\nabla\uvec|^2\dd V$.
+
+\textbf{Step 2 (Exact Stokes power balance).} Testing~\eqref{eq:lin_stokes} against $\uvec$ at $\Delta\mu_s = 0$ ($\Delta\tilde{p} = \Delta P$, $\Delta\mu_i = z_i e\Delta V$) and integrating by parts gives $\int_\Omega \uvec\cdot\nabla\tilde{p}\dd V = -Q\Delta P$ and therefore
+\[
+\Phi_{\mathrm{visc}} = Q\Delta P - C, \qquad C := \sum_{i\in\mathcal{I}} \int_\Omega c_{i,0}\,\uvec\cdot\nabla(\delta\mu_i)\dd V.
+\]
+
+\textbf{Step 3 (Exact Nernst--Planck dissipation balance).} Multiplying $\nabla\cdot\Jvec_i = 0$ by $\delta\mu_i$, integrating by parts using $\Jvec_i\cdot\nvec|_\Sigma = 0$ and $\delta\mu_i|_{\Gamma_{\mathrm{out}}} - \delta\mu_i|_{\Gamma_{\mathrm{in}}} = -\Delta\mu_i$, and summing over $i\in\mathcal{I}$ yields $-\sum_i \int_\Omega \Jvec_i\cdot\nabla(\delta\mu_i)\dd V = +\sum_i J_i \Delta\mu_i = +I\Delta V$. Substituting~\eqref{eq:lin_np} gives
+\[
+\Phi_{\mathrm{diff}} := \sum_{i\in\mathcal{I}} \int_\Omega \frac{D_i c_{i,0}}{k_B T}\,|\nabla(\delta\mu_i)|^2\dd V = C + I\Delta V.
+\]
+
+\textbf{Step 4 (Exact bulk-salt cancellation).} For any constants $\{\bar{c}_i\}_{i\in\mathcal{I}}$ obeying bulk electroneutrality $\sum_i z_i \bar{c}_i = 0$, integrating by parts using $\nabla\cdot\uvec = 0$ and $\uvec|_\Sigma = \mathbf{0}$ gives
+\[
+\sum_{i\in\mathcal{I}} \bar{c}_i \int_\Omega \uvec\cdot\nabla(\delta\mu_i)\dd V = -Q\sum_{i\in\mathcal{I}} \bar{c}_i\Delta\mu_i = -Q e\Delta V\sum_{i\in\mathcal{I}} z_i\bar{c}_i = 0.
+\]
+Choosing $\bar{c}_\pm = c_\infty$ in \textbf{(R-Sym)} and $\bar{c}_+ = 0$ in \textbf{(R-Ctr)} gives $C = \sum_i \int_\Omega (c_{i,0} - \bar{c}_i)\,\uvec\cdot\nabla(\delta\mu_i)\dd V$.
+
+\textbf{Step 5 (Species-by-species Cauchy--Schwarz and exact weight reduction).} Applying Cauchy--Schwarz across both species and space in Step~4:
+\[
+|C| \le \left(\sum_{i\in\mathcal{I}} \int_\Omega \frac{k_B T}{D_i}\frac{(c_{i,0} - \bar{c}_i)^2}{c_{i,0}}\,|\uvec|^2\dd V\right)^{1/2} \Phi_{\mathrm{diff}}^{1/2}.
+\]
+In \textbf{(R-Sym)}, $(c_{\pm,0} - c_\infty)^2/c_{\pm,0} = c_\infty(e^{\mp z\psi} - 2 + e^{\pm z\psi}) = 2c_\infty(\cosh(z\psi)-1)$; summing over $i=\pm$ and using $c_\infty = \frac{\varepsilon k_B T}{2z^2 e^2}\kappa^2$ and $D_+^{-1}+D_-^{-1} = 2\Damb^{-1}$ gives
+\[
+\sum_{i=\pm}\frac{k_B T}{D_i}\frac{(c_{i,0} - c_\infty)^2}{c_{i,0}} = \frac{2k_B T}{\Damb}\cdot\frac{\varepsilon k_B T}{z^2 e^2}\kappa^2\big(\cosh(z\psi)-1\big) = \frac{\mu\mamb}{2z^2}\,\WPB(\xvec).
+\]
+In \textbf{(R-Ctr)}, $\frac{k_B T}{D_c}c_{+,0} = \frac{\varepsilon(k_B T)^2}{z_c^2 e^2 D_c} e^v = \frac{\mu m}{2z_c^2}\WPB(\xvec)$. Invoking Step~1 and~\eqref{eq:LamPB_def} yields $|C| \le \sqrt{\gamma\,\Phi_{\mathrm{visc}}\Phi_{\mathrm{diff}}}$ in both regimes.
+
+\textbf{Step 6 (Exact efficiency maximization).} If $\gamma = 0$, then $|C| \le 0$ forces $P_{\mathrm{out}} = -\Phi_{\mathrm{diff}} \le 0$ and hence $\betaEK = \etaEK = 0$ immediately. Assume $\gamma > 0$; at any power-generation point with $P_{\mathrm{in}} = Q\Delta P = \Phi_{\mathrm{visc}} + C > 0$ and $P_{\mathrm{out}} = -I\Delta V = C - \Phi_{\mathrm{diff}} > 0$, we have $C > \Phi_{\mathrm{diff}} \ge 0$ and $\Phi_{\mathrm{visc}} > 0$. Setting $t := \sqrt{\Phi_{\mathrm{diff}}/\Phi_{\mathrm{visc}}} \ge 0$ and $s := \sqrt{\gamma}\,t$, monotonicity of $C \mapsto (C-\Phi_{\mathrm{diff}})/(\Phi_{\mathrm{visc}}+C)$ yields
+\[
+\frac{P_{\mathrm{out}}}{P_{\mathrm{in}}} = \frac{C - \Phi_{\mathrm{diff}}}{\Phi_{\mathrm{visc}} + C} \le \frac{\sqrt{\gamma}\,t - t^2}{1 + \sqrt{\gamma}\,t} = \frac{s - s^2/\gamma}{1+s} \le \frac{\sqrt{1+\gamma} - 1}{\sqrt{1+\gamma} + 1},
+\]
+attained uniquely at $s_* = \sqrt{1+\gamma} - 1$. Strict monotonicity of $x \mapsto (\sqrt{1+x}-1)/(\sqrt{1+x}+1)$ on $[0,\infty)$ together with~\eqref{eq:beta_eta_def} implies $\betaEK \le \gamma(\Omega,\psi)$.
+
+\textbf{Step 7 (Proof of Corollary~\ref{cor:straight_asym}).} For unidirectional flow in $\omega \times [0,L]$ (in $V = H_0^1(\omega)$ for an enclosed duct, or $V = V_a$ for an axial Kuwabara cell where $\partial_r u|_{\partial B_R}=0$ is natural and $\int_{\partial B_R} u\partial_r u\dd s = 0$), $\nabla(\delta\mu_i) = -z_i e E\hat{\evec}_1$ ($E = \Delta V/L$) solves~\eqref{eq:lin_np} identically, so $C = -E\int_\omega \rho_0 u\dd A$ and $\Phi_{\mathrm{diff}} = E^2\int_\omega \sigma_{\mathrm{cond}}\dd A$. Whenever $\gamma_{\mathrm{asym}} < \infty$ (respectively $\gamma_{\mathrm{asym}}^{\mathrm{mix}} < \infty$) and $\int_\omega \sigma_{\mathrm{cond}}\dd A < \infty$, the bound $|\int_\omega \rho_0 u\dd A| \le (\mu\gamma_{\mathrm{asym}}\int_\omega\sigma_{\mathrm{cond}}\dd A)^{1/2}\|\nabla u\|_{L^2}$ yields $\rho_0 \in V^*$ and existence/uniqueness of weak solutions $u_P, u_{\mathrm{EO}} \in V$. Cauchy--Schwarz gives $|C| \le (\int_\omega (\rho_0^2/\sigma_{\mathrm{cond}}) u^2\dd A)^{1/2}\Phi_{\mathrm{diff}}^{1/2}$, and Step~6 yields $\betaEK \le \gamma_{\mathrm{asym}}$ (respectively $\gamma_{\mathrm{asym}}^{\mathrm{mix}}$). In \textbf{(R-Sym)}, writing $\rho_0 = z e[(c_{+,0}-c_\infty) - (c_{-,0}-c_\infty)]$ and applying species Cauchy--Schwarz to $\rho_0^2/\sigma_{\mathrm{cond}} \le \sum_{i=\pm} \frac{k_B T}{D_i}\frac{(c_{i,0}-c_\infty)^2}{c_{i,0}} = \frac{\mu\mamb}{2z^2}\WPB$ yields $\gamma_{\mathrm{asym}} \le \gamma$ directly (and equality holds in \textbf{(R-Ctr)}). Furthermore, for the Poiseuille response $u_P \in V$ ($L_{11} = \mu\int_\omega |\nabla u_P|^2\dd A$, $L_{12} = \int_\omega \rho_0 u_P\dd A$, $L_{22}^{\mathrm{migr}} = \int_\omega \sigma_{\mathrm{cond}}\dd A$), Cauchy--Schwarz gives $L_{12}^2 \le L_{11} L_{22}^{\mathrm{conv}}$ (whence $\betaEK = L_{12}^2/[L_{11}L_{22}^{\mathrm{migr}} + (L_{11}L_{22}^{\mathrm{conv}} - L_{12}^2)] \le \beta_{\mathrm{migr}}$) and $L_{12}^2 \le (\int_\omega \frac{\rho_0^2}{\sigma_{\mathrm{cond}}} u_P^2\dd A) L_{22}^{\mathrm{migr}} \le \gamma_{\mathrm{asym}} L_{11} L_{22}^{\mathrm{migr}}$ (with $\gamma_{\mathrm{asym}}^{\mathrm{mix}}$ on $V_a$), proving the stated orderings.
+\end{proof}
+
+\begin{remark}[Asymmetric salts, zero coupling, and non-percolating directions]
+For an asymmetric $z_+ : |z_-|$ electrolyte ($z_+ \neq |z_-|$) in a non-prismatic 3D pore with nonzero 3D concentration polarization ($\delta\mu_s \neq 0$), subtracting constant $c_{\mathrm{co}}^\infty$ makes the depleted negative co-ion weight $(c_{\mathrm{co},0} - c_{\mathrm{co}}^\infty)^2/c_{\mathrm{co},0} \sim c_{\mathrm{co}}^\infty e^{+|z_-||\psi|}$ grow faster than counter-ion density as $\psi \to -\infty$ when $|z_-| > z_+$. Accordingly, Theorem~\ref{thm:master} is stated cleanly for arbitrary 3D pores in \textbf{(R-Sym)} (equal or unequal $D_+, D_-$) and \textbf{(R-Ctr)}, while Corollary~\ref{cor:straight_asym} covers arbitrary multivalent asymmetric salts in straight ducts. In \textbf{(R-Sym)}, $\sigma \equiv 0$ gives $\psi \equiv 0$ and $\gamma = \betaEK = 0$ (whereas a positive-density \textbf{(R-Ctr)} equilibrium requires nonzero wall charge by Gauss's law); in a non-percolating direction (e.g., a fluid domain blocked by a transverse solid slab or a trapped cavity), $Q = I = J_s^{\mathrm{ex}} = 0$ identically (so the conversion ratios are undefined and taken as $0$ by convention); on disconnected domains, $\LamPB$ equals the supremum over connected components.
+\end{remark}
+
+\section{Universal No-Slip Ceilings for Enclosed and Convex Pores}\label{sec:enclosed}
+
+We now prove that for every interior $C^2$ PB solution on a nonempty simply connected 2D cross-section (both regimes), a doubly no-slip enclosed concentric annulus (counter-ion regime), or a 3D pore whose periodic cover has weakly superharmonic wall distance, $\LamPB(\Omega,\psi)$ admits an exact universal ceiling completely independent of pore size, pore shape, surface charge magnitude or sign pattern $\sigma(\xvec)$, and (in symmetric $z{:}z$ electrolytes) bulk salt concentration $\kappa$; whenever the equilibrium additionally has finite conductance (on bounded 2D cross-sections, or $\psi \in L^\infty(\Omega)$ in 3D), the same universal constants cap $\betaEK$ and $\etaEK$. (Heuristically, multiply connected 2D boxes enclosing an $N\times N$ array of thin charged wires should inherit the periodic wire-lattice escape of Section~\ref{sec:escape} as $N\to\infty$, underscoring that the dichotomy separates low-connectivity enclosed pores and $\Delta d_\Sigma \le 0$ channels from immersed thin-obstacle arrays.)
+
+\begin{theorem}[Universal Geometry-, Charge-, and Salinity-Independent No-Slip Ceilings]\label{thm:enclosed}
+Let $\Omega$ have no-slip walls $\uvec|_\Sigma = \mathbf{0}$, arbitrary equilibrium surface charge $\sigma(\xvec)$ (uniform, heterogeneous, or bipolar, including $|\sigma| \to \infty$), and, in regime \textbf{(R-Sym)}, arbitrary bulk salinity $\kappa \in (0,\infty)$.
+\begin{enumerate}
+    \item[\textbf{(a)}] \textbf{Two-dimensional enclosed cross-sections ($\Omega = \omega \times [0,L]$, axially uniform $\sigma(x_2,x_3)$):}
+    \begin{enumerate}
+        \item[(a1)] For every nonempty simply connected proper open domain $\omega \subsetneq \R^2$ (including arbitrary non-convex, re-entrant, or fractal boundaries) in regime \textbf{(R-Ctr)}, $\LamPB(\omega, v) \le 8$ (with supremum $8$ attained in the planar-slit limit); whenever $\omega$ is bounded with finite equilibrium counter-ion charge ($\int_\omega e^v\dd A < \infty$),
+        \begin{equation}\label{eq:thm2_2d_ctr}
+        \LamPB(\omega, v) \le 8, \qquad \betaEK \le \beta_{\mathrm{migr}} \le \frac{4m}{z_c^2}.
+        \end{equation}
+        \item[(a2)] For every enclosed concentric annulus $\omega = B_R \setminus \overline{B_a}$ ($0 < a < R$, no-slip on both $\partial B_a$ and $\partial B_R$) in regime \textbf{(R-Ctr)}, every interior PB solution $v \in C^2(\omega)$ (including non-radial, heterogeneous, or bipolar states) obeys $\LamPB(\omega,v) \le 8$ uniformly for all $a/R \in (0,1)$; whenever $\int_\omega e^v\dd A < \infty$, the transport bound $\betaEK \le \beta_{\mathrm{migr}} \le 4m/z_c^2$ holds.
+        \item[(a3)] For every convex domain $\omega \subsetneq \R^2$ in symmetric $z{:}z$ regime \textbf{(R-Sym)} (all $\kappa > 0$, arbitrary positive diffusivities $D_+, D_- > 0$), letting $e^{v_{\max}}$ denote the maximal explosive Liouville density solving $\Delta v_{\max} = e^{v_{\max}}$ on $\omega$, we have $\WPB(\xvec) \le 2 e^{v_{\max}(\xvec)}$ (sharp on the half-plane) and $\LamPB(\omega,\psi) \le 16$; whenever $\omega$ is bounded with finite equilibrium conductance,
+        \begin{align}\label{eq:thm2_2d_conv}
+        \WPB(\xvec) &\le 2 e^{v_{\max}(\xvec)} \quad (\text{limiting sharpness on half-plane}), \\
+        \LamPB(\omega,\psi) &\le 16, \qquad \betaEK \le \beta_{\mathrm{migr}} \le \frac{8\mamb}{z^2}. \nonumber
+        \end{align}
+        \item[(a4)] For every nonempty simply connected proper open domain $\omega \subsetneq \R^2$ in regime \textbf{(R-Sym)} (all $\kappa > 0$, arbitrary positive diffusivities $D_+, D_- > 0$), $\WPB(\xvec) \le \frac{25}{8} e^{v_{\max}(\xvec)}$ and $\LamPB(\omega,\psi) \le 25$; whenever $\omega$ is bounded with finite equilibrium conductance,
+        \begin{equation}\label{eq:thm2_2d_sc}
+        \WPB(\xvec) \le \frac{25}{8} e^{v_{\max}(\xvec)}, \qquad \LamPB(\omega,\psi) \le 25, \qquad \betaEK \le \beta_{\mathrm{migr}} \le \frac{25}{2}\,\frac{\mamb}{z^2}.
+        \end{equation}
+    \end{enumerate}
+    \item[\textbf{(b)}] \textbf{Three-dimensional pores with weakly superharmonic wall distance on the periodic cover ($\Delta d_\Sigma \le 0$ in $\mathcal{D}'(\widetilde{\Omega})$):}
+    Let $\Omega \subset \R^3$ be longitudinally percolating and satisfy \textbf{(BC-Per)} or \textbf{(BC-Ch)} with periodic cover $\widetilde{\Omega} \subset \R^3$ and solid wall cover $\widetilde{\Sigma} = \partial\widetilde{\Omega}$, such that $d_\Sigma(\xvec) := \dist(\xvec,\widetilde{\Sigma})$ obeys $\Delta d_\Sigma \le 0$ in $\mathcal{D}'(\widetilde{\Omega})$ (satisfied by every straight duct with convex 2D cross-section, every periodic channel whose periodic cover $\widetilde{\Omega}$ is convex, and every smooth periodic pore whose enclosing wall $\widetilde{\Sigma}$ has nonnegative mean curvature $H_{\widetilde{\Sigma}} \ge 0$ (with the sign that makes $H$ positive on a fluid-filled ball, as in Theorem~\ref{thm:slip_steric}(a)) without re-entrant port seams~\cite{gilbarg2001,barbatis2004}). The Rayleigh bounds below hold for every interior $C^2(\Omega)$ PB solution, and the $\betaEK$ bounds hold whenever $\psi \in C^2(\Omega)\cap L^\infty(\Omega)$:
+    \begin{enumerate}
+        \item[(b1)] In regime \textbf{(R-Ctr)}, with the exact 3D unit-ball Keller--Osserman constant $C_3 := e^{V_1(0)} < 12$, where $V_1$ is the radial solution of $\Delta V_1 = e^{V_1}$ on the unit ball of $\R^3$ that tends to $+\infty$ at the boundary (evaluated numerically via radial shooting as $C_3 \approx 10.71702882$):
+        \begin{equation}\label{eq:thm2_3d_ctr}
+        e^{v(\xvec)} \le \frac{C_3}{d_\Sigma(\xvec)^2} < \frac{12}{d_\Sigma(\xvec)^2}, \qquad \LamPB(\Omega,v) \le 4 C_3 < 48, \qquad \betaEK \le 2 C_3\,\frac{m}{z_c^2} < 24\,\frac{m}{z_c^2}.
+        \end{equation}
+        \item[(b2)] In regime \textbf{(R-Sym)} for all $\kappa \in (0,\infty)$ and arbitrary positive diffusivities $D_+, D_- > 0$:
+        \begin{equation}\label{eq:thm2_3d_sym}
+        2\kappa^2\big(\cosh(z\psi(\xvec)) - 1\big) \le \frac{24}{d_\Sigma(\xvec)^2}, \qquad \LamPB(\Omega,\psi) \le 96, \qquad \betaEK \le 48\,\frac{\mamb}{z^2}.
+        \end{equation}
+    \end{enumerate}
+    \item[\textbf{(c)}] \textbf{Canonical symmetric benchmarks and spectral sharpness:} Within the canonical symmetric 1D planar-slit family ($v(-x)=v(x)$ on $(-h,h)$, parameterized by $\theta \in (0,\pi/2)$) and radial 2D circular-capillary family ($v=v(r)$ on $B_R$, parameterized by $s \in (0,1)$) in regime \textbf{(R-Ctr)}, the exact closed-form migration objectives $F_{\mathrm{slit}}(\theta) := \frac{3(\int_0^\theta x\tan x\dd x)^2}{\theta^3\tan\theta}$ and $F_{\mathrm{cyl}}(s) := \frac{2(1-s)(-s-\ln(1-s))^2}{s^3}$ vanish at both endpoints and are strictly unimodal, attaining unique global interior maxima $C_{\mathrm{slit}} := F_{\mathrm{slit}}(\theta_*)$ and $C_{\mathrm{cyl}} := F_{\mathrm{cyl}}(s_*)$ (evaluated numerically at optimizer tolerance $10^{-12}$ as $C_{\mathrm{slit}} \approx 0.6640253292$ at $\theta_* \approx 1.43769207$ and $C_{\mathrm{cyl}} \approx 0.5418179840$ at $s_* \approx 0.88341397$). Moreover, $\sup_{\theta\in(0,\pi/2)}\LamPB((-h,h),v_\theta) = 8$, proving the constant $8$ in~\eqref{eq:thm2_2d_ctr} is sharp.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We establish Parts~(a1)--(a4), (b1)--(b2), and~(c) in eleven numbered steps.
+
+\textbf{Step 1 (Conformal uniformization and Ahlfors--Schwarz--Pick comparison).} For simply connected $\omega \subsetneq \R^2 \cong \C$, the Riemann Mapping Theorem furnishes a biholomorphism $f: \D \to \omega$. The complete hyperbolic metric density of Gaussian curvature $K = -1/2$ on $\omega$,
+\[
+e^{v_{\max}(f(w))} := \frac{8}{(1 - |w|^2)^2\,|f'(w)|^2},
+\]
+solves $\Delta v_{\max} = e^{v_{\max}}$ in $\omega$ with $v_{\max}(\xvec) \to +\infty$ as $\xvec \to \partial\omega$~\cite{ahlfors1938,bandle1980,bandle1996}. For any $v \in C^2(\omega)$ solving $\Delta v = e^v$, the pullback $\tilde{v}(w) := v(f(w)) + 2\ln|f'(w)|$ solves $\Delta_w\tilde{v} = e^{\tilde{v}}$ on $\D$. Comparing $\tilde{v}$ on each exhausting disk $B_r(0) \Subset \D$ against $V_r(w) := \ln\frac{8r^2}{(r^2-|w|^2)^2}$ via the elliptic comparison principle~\cite{gilbarg2001} and letting $r \uparrow 1$ yields $v \le v_{\max}$ pointwise in $\omega$.
+
+\textbf{Step 2 (Conformal invariance, McKean's spectral theorem, and weak-form extension to fractal boundaries).} For any $u \in C_c^\infty(\omega)$, let $\tilde{u} := u \circ f \in C_c^\infty(\D)$. By conformal invariance of the 2D Dirichlet integral and area pullback, $\int_\omega |\nabla u|^2\dd A = \int_\D |\nabla\tilde{u}|^2\dd A_w$ and $\int_\omega e^{v_{\max}} u^2\dd A = \int_{\HH^2} \tilde{u}^2\dd\mathrm{vol}_g$, where $(\HH^2,g) = (\D, e^{V_1}|dw|^2)$ has constant curvature $K = -1/2$. By McKean's spectral theorem~\cite{mckean1970}, $\lambda_1(-\Delta_g) = \frac{(2-1)^2}{4}|K| = \frac{1}{8}$. Hence $\int_\omega e^v u^2\dd A \le \int_\omega e^{v_{\max}} u^2\dd A \le 8\int_\omega |\nabla u|^2\dd A$ for all $u \in H_0^1(\omega)$, establishing $\LamPB(\omega,v) \le 8$ on every nonempty simply connected proper open domain $\omega \subsetneq \R^2$. Whenever $\omega$ is bounded with finite equilibrium conductance, unidirectional flow $\uvec = u(x_2,x_3)\hat{\evec}_1$ with $u \in H_0^1(\omega)$ obeys $2|\Eten(\uvec)|^2 = |\nabla u|^2$ pointwise without boundary traces, the weak Stokes equation $-\mu\Delta u = \Delta P/L + \rho_0\Delta V/L$ in $H^{-1}(\omega)$ gives $\mu\int_\omega |\nabla u|^2\dd A = Q\Delta P/L - C/L$ directly by testing against $u \in H_0^1(\omega)$, and $\nabla(\delta\mu_i) = -z_i e(\Delta V/L)\hat{\evec}_1$ solves~\eqref{eq:lin_np} identically; thus $\betaEK \le \beta_{\mathrm{migr}} \le \gamma$ follows without Lipschitz boundary regularity, proving~\eqref{eq:thm2_2d_ctr}.
+
+\textbf{Step 3 (Exact annulus hyperbolic metric).} On $\omega = B_R \setminus \overline{B_a}$ in log-polar coordinates $s := \ln(r/a) \in (0,L)$ with $L := \ln(R/a)$, the exact explosive solution of $\Delta v_{\max} = e^{v_{\max}}$ blowing up on both $\partial B_a$ and $\partial B_R$ is $e^{v_{\max}(r)} = \frac{2\pi^2}{L^2 r^2 \sin^2(\pi s/L)}$ (since $r^2\Delta v_{\max} = \partial_s^2(-2\ln\sin(\pi s/L)) = \frac{2\pi^2}{L^2\sin^2(\pi s/L)} = r^2 e^{v_{\max}}$). Comparison on exhausting sub-annuli gives $v \le v_{\max}$ pointwise.
+
+\textbf{Step 4 (Exact trigonometric Hardy inequality on the annulus).} For $u \in C_c^\infty(B_R\setminus\overline{B_a})$, $|\nabla u|^2\dd A = (u_s^2 + u_\varphi^2)\dd s\dd\varphi \ge u_s^2\dd s\dd\varphi$. Setting $\theta := \pi s/L \in (0,\pi)$ and strictly positive ground state $w(\theta) := \sqrt{\sin\theta}$, we have $-w''/w = \frac{1}{4}(1 + \sin^{-2}\theta) \ge \frac{1}{4}\sin^{-2}\theta$. By the Agmon--Allegretto--Piepenbrink identity~\cite{allegretto1974} $\int_0^\pi (u_\theta^2 - (-w''/w)u^2)\dd\theta = \int_0^\pi w^2(\partial_\theta(u/w))^2\dd\theta \ge 0$, integrating in $\varphi \in [0,2\pi)$ gives $\int_\omega e^v u^2\dd A \le 8\int_\omega |\nabla u|^2\dd A$ uniformly in $a/R \in (0,1)$, proving~(a2).
+
+\textbf{Step 5 (Bieberbach and Study--Loewner gradient bounds on $v_{\max}$).} Fix $z_0 \in \omega$ and let $f: \D \to \omega$ be the unique Riemann map with $f(0)=z_0$, $f'(0)>0$, and Taylor series $f(w) = z_0 + f'(0)(w + a_2 w^2 + \dots)$. Differentiating $v_{\max}(f(w)) = \ln 8 - 2\ln(1-|w|^2) - 2\ln|f'(w)|$ at $w=0$ gives $|\nabla v_{\max}(z_0)| = 4|a_2|/|f'(0)| = \sqrt{2}\,|a_2|\,e^{v_{\max}(z_0)/2}$. By Bieberbach's theorem ($|a_2| \le 2$ for all univalent maps) and the Study--Loewner bound ($|a_2| \le 1$ for convex domains)~\cite{duren1983}, $|\nabla v_{\max}|^2 \le M e^{v_{\max}}$ everywhere in $\omega$, with $M = 2$ (convex) and $M = 8$ (general simply connected).
+
+\textbf{Step 6 (Right-sign 2D symmetric-salt supersolution).} For $A > 0$, define $y(\xvec) := (A/\kappa)e^{v_{\max}(\xvec)/2} > 0$ and $\Psi(\xvec) := 2\arsinh(y(\xvec)) > 0$, so $\Psi \to +\infty$ on $\partial\omega$ and $\kappa^2\sinh\Psi = 2\kappa^2 y\sqrt{1+y^2}$. Using $\Delta y = y(\frac{1}{2}e^{v_{\max}} + \frac{1}{4}|\nabla v_{\max}|^2)$, $|\nabla y|^2 = \frac{1}{4}y^2|\nabla v_{\max}|^2$, $|\nabla v_{\max}|^2 \le M e^{v_{\max}}$, and $e^{v_{\max}} = (\kappa^2/A^2)y^2$, direct differentiation gives (with $t := y^2 > 0$):
+\[
+\frac{\Delta\Psi}{\kappa^2\sinh\Psi} = \frac{e^{v_{\max}} + \frac{1}{2(1+y^2)}|\nabla v_{\max}|^2}{2\kappa^2(1+y^2)} \le \frac{1}{A^2}\cdot\frac{t\big(1 + \frac{M}{2} + t\big)}{2(1+t)^2}.
+\]
+For $M = 2$ (convex), $\sup_{t>0} \frac{t(2+t)}{2(1+t)^2} = \frac{1}{2}$, so $A^2 = \frac{1}{2}$ yields $\Delta\Psi \le \kappa^2\sinh\Psi$ for all $\kappa > 0$. For $M = 8$ (simply connected), $g(t) := \frac{t(5+t)}{2(1+t)^2}$ attains its global maximum at $t_* = 5/3$ with $g(5/3) = \frac{25}{32}$, so $A^2 = \frac{25}{32}$ yields $\Delta\Psi \le \kappa^2\sinh\Psi$ for all $\kappa > 0$.
+
+\textbf{Step 7 (Kato's inequality and comparison).} Let $u := |z\psi| \ge 0$. Since $\Delta(z\psi) = \kappa^2\sinh(z\psi)$, Kato's inequality~\cite{kato1972} gives $\Delta u \ge \kappa^2\sinh u$ in $\mathcal{D}'(\omega)$. For each $r \in (0,1)$, consider the bounded smooth subdomain $\omega_r := f(B_r(0)) \Subset \omega$ equipped with its blowing-up hyperbolic density $v_{\max,r}$ and $\Psi_r := 2\arsinh((A/\kappa)e^{v_{\max,r}/2}) \to +\infty$ on $\partial\omega_r$. Because $w \mapsto f(rw)$ is univalent (and convex whenever $\omega$ is convex) on $\D$, $v_{\max,r}$ satisfies the identical Step~5--6 bound $\Delta\Psi_r \le \kappa^2\sinh\Psi_r$ in $\omega_r$, while $u \in C(\overline{\omega_r})$ implies $u - \Psi_r \to -\infty$ on $\partial\omega_r$. Strict monotonicity of $\sinh$ implies $|z\psi| \le \Psi_r$ in $\omega_r$; letting $r \uparrow 1$ yields $|z\psi| \le \Psi$ pointwise in $\omega$, hence $\WPB(\xvec) = 4\kappa^2\sinh^2(z\psi/2) \le 4\kappa^2 y^2 = 4 A^2 e^{v_{\max}(\xvec)}$. Substituting $4A^2 = 2$ (convex; limiting sharpness attained on the half-plane $x>0$ as $\kappa x \to 0^+$) and $4A^2 = 25/8$ (simply connected) into Step~2 and Theorem~\ref{thm:master} proves~\eqref{eq:thm2_2d_conv}--\eqref{eq:thm2_2d_sc}.
+
+\textbf{Step 8 (3D pointwise counter-ion bound).} Fix $\xvec_0 \in \Omega$ and set $R := d_\Sigma(\xvec_0) > 0$, so $B_R(\xvec_0)$ lies in $\Omega$ (or in the periodic universal cover $\widetilde{\Omega} \subset \R^3$). On each exhausting ball $B_{R_\delta}(\xvec_0)$ ($R_\delta := R - \delta$, $\delta \downarrow 0$, $r = |\xvec-\xvec_0|$), $W_\delta(r) := \ln\frac{12 R_\delta^2}{(R_\delta^2 - r^2)^2}$ satisfies $\Delta W_\delta = \frac{12 R_\delta^2 - 4r^2}{(R_\delta^2-r^2)^2} < e^{W_\delta(r)}$ for $r > 0$ in $d=3$ with $W_\delta(r) \to +\infty$ as $r \uparrow R_\delta$, giving $e^{v(\xvec_0)} \le 12/R^2$ as $\delta \downarrow 0$. Comparing instead against the unique maximal radial explosive solution $V_{R_\delta}(r) = V_1(r/R_\delta) - 2\ln R_\delta$ of $\Delta V_1 = e^{V_1}$ on $B_1(0) \subset \R^3$~\cite{keller1957,osserman1957} sharpens $12$ to $C_3 := e^{V_1(0)}$ (strict comparison against the strict supersolution $W_1$ proves $C_3 < 12$ analytically, and radial shooting yields $C_3 \approx 10.71702882$).
+
+\textbf{Step 9 (3D uniform-in-$\kappa$ symmetric-salt supersolution).} On $B_{R-\delta}(\xvec_0)$ ($\delta \downarrow 0$, setting $R_\delta := R - \delta$), define $y_\delta(r) := \frac{\sqrt{6}\,R_\delta}{\kappa(R_\delta^2-r^2)}$ and $\Psi_\delta(r) := 2\arsinh(y_\delta(r))$. Setting $\rho := r/R_\delta \in [0,1)$ and $s := y_\delta^2/(1+y_\delta^2) \in (0,1)$, direct differentiation in $d=3$ ($\Delta y_\delta = \frac{6+2\rho^2}{(1-\rho^2)^2 R_\delta^2} y_\delta$, $\kappa^2 R_\delta^2(1-\rho^2)^2 y_\delta^2 = 6$) yields
+\[
+\frac{\Delta\Psi_\delta}{\kappa^2\sinh\Psi_\delta} = \frac{1}{6}\big[6s + 2\rho^2 s(1-2s)\big] \le 1 \qquad \forall (\rho, s) \in [0,1]^2,
+\]
+since $1-2s \le 0$ gives $6s \le 6$ for $s \ge \frac{1}{2}$, whereas $s < \frac{1}{2}$ gives $6s + 2s(1-2s) = 8s - 4s^2 \le 3 < 6$. Hence $\Delta\Psi_\delta \le \kappa^2\sinh\Psi_\delta$ identically for all $\kappa > 0$ with $\Psi_\delta(r) \to +\infty$ as $r \uparrow R_\delta$; Kato comparison and letting $\delta \downarrow 0$ give $\WPB(\xvec_0) \le 4\kappa^2 y_0(0)^2 = 24/d_\Sigma(\xvec_0)^2$.
+
+\textbf{Step 10 (Superharmonic 3D Hardy inequality).} For $\uvec \in H^1_{\mathrm{div}}(\Omega)$ with $\uvec|_\Sigma = \mathbf{0}$, $|\nabla d_\Sigma| = 1$ a.e., $\Delta d_\Sigma \le 0$ in $\mathcal{D}'(\widetilde{\Omega})$, and periodic ports (testing first on compactly supported smooth approximants on the periodic quotient so $\int_{\Gamma_{\mathrm{in}}\cup\Gamma_{\mathrm{out}}} \frac{|\uvec|^2}{d_\Sigma+\delta}\partial_n d_\Sigma\dd S = 0$), testing $-\Delta d_\Sigma \ge 0$ against $|\uvec|^2/(d_\Sigma + \delta)$ and letting $\delta \downarrow 0$~\cite{lewis1988,davies1995,marcus1998,barbatis2004,lewis2012} yields
+\[
+\int_\Omega \frac{|\uvec|^2}{d_\Sigma^2}\dd V \le 2\int_\Omega \frac{u_k \nabla u_k \cdot \nabla d_\Sigma}{d_\Sigma}\dd V \le 2\left(\int_\Omega \frac{|\uvec|^2}{d_\Sigma^2}\dd V\right)^{1/2}\left(\int_\Omega |\nabla\uvec|^2\dd V\right)^{1/2},
+\]
+whence $\int_\Omega (|\uvec|^2/d_\Sigma^2)\dd V \le 4\int_\Omega |\nabla\uvec|^2\dd V$. Combining with Steps~8--9 and Theorem~\ref{thm:master} proves~\eqref{eq:thm2_3d_ctr}--\eqref{eq:thm2_3d_sym}.
+
+\textbf{Step 11 (Global uniqueness of canonical benchmarks and spectral sharpness, Part~(c)).} Direct evaluation of the symmetric slit ($e^{v_\theta} = 2\theta^2/[h^2\cos^2(\theta x/h)]$) and radial cylinder ($e^v = 8s/[R^2(1 - s r^2/R^2)^2]$) PB--Stokes integrals yields $F_{\mathrm{slit}}(\theta)$ and $F_{\mathrm{cyl}}(s)$. To prove global uniqueness of each maximizer: for the cylinder, since $s + \ln(1-s) < 0$ on $(0,1)$, $\frac{\mathrm{d}}{\mathrm{d}s}\ln F_{\mathrm{cyl}}(s)$ has the exact sign of $G(s) := \frac{2s^2}{3-2s} + s + \ln(1-s)$, which obeys $G(0)=0$, $G(1^-)=-\infty$, and $G'(s) = \frac{s(3-4s)}{(1-s)(3-2s)^2}$ (positive on $(0,\frac{3}{4})$ and negative on $(\frac{3}{4},1)$), forcing a unique zero $s_* \in (\frac{3}{4},1)$. For the slit ($I_1(\theta) := \int_0^\theta x\tan x\dd x > 0$), $\frac{\mathrm{d}}{\mathrm{d}\theta}\ln F_{\mathrm{slit}}(\theta) = \frac{3\tan\theta+\theta\sec^2\theta}{\theta\tan\theta\,I_1(\theta)} H(\theta)$ where $H(\theta) := \frac{2\theta^2\tan^2\theta}{3\tan\theta+\theta\sec^2\theta} - I_1(\theta)$ satisfies $H(0^+)=0$, $H(\frac{\pi}{2}^-)=-\infty$, and
+\[
+H'(\theta) = \frac{4\theta^3\tan\theta}{(2\theta + 3\sin 2\theta)^2}\,q(\theta), \qquad q(\theta) := 4\cos^2\theta - 1 + 2\,\frac{\sin 2\theta}{2\theta} + 3\left(\frac{\sin 2\theta}{2\theta}\right)^2.
+\]
+On $(0,\frac{\pi}{2})$, both $\cos^2\theta$ and $\frac{\sin 2\theta}{2\theta} > 0$ are strictly decreasing, so $q(\theta)$ decreases strictly from $q(0^+)=8$ to $q(\frac{\pi}{2}^-)=-1$; hence $H$ rises strictly to a single positive peak and falls strictly to $-\infty$, crossing zero at a unique $\theta_* \in (0,\frac{\pi}{2})$. Finally, for spectral sharpness, $e^{v_\theta(x)} \uparrow e^{v_{\max}(x)} = \frac{\pi^2}{2h^2\cos^2(\pi x/(2h))}$ monotonically as $\theta \uparrow \pi/2$, and testing against $u_\epsilon(x) := \cos^{\frac{1}{2}+\epsilon}(\frac{\pi x}{2h}) \in H_0^1(-h,h)$ ($\epsilon > 0$) yields $\int_{-h}^h e^{v_{\max}} u_\epsilon^2 / \int_{-h}^h (u_\epsilon')^2 = \frac{8}{1+2\epsilon} \to 8$ as $\epsilon \downarrow 0$; by monotone convergence, $\sup_{\theta \in (0,\pi/2)} \LamPB((-h,h),v_\theta) = 8$.
+\end{proof}
+
+\section{No-Slip Escape for Periodic Nanowire Arrays and Spherical Cells}\label{sec:escape}
+
+Notice the geometric and boundary-enclosure mechanism behind Theorem~\ref{thm:enclosed}: an enclosing wall with $\Delta d_\Sigma \le 0$, or a doubly no-slip concentric annulus $B_R \setminus \overline{B_a}$ (whose inner boundary already has $\Delta d_\Sigma > 0$ near $r=a$, yet whose outer no-slip wall enforces the Hardy penalty of Step~4), obeys the universal ceiling. By contrast, removing the outer no-slip confinement wall---replacing it with an unconfined periodic lattice of thin immersed charged obstacles or an outer Kuwabara cell boundary (zero shear stress $\partial_r u|_{r=R}=0$ in 2D axial flow; zero vorticity $\boldsymbol{\omega}|_{r=R}=\mathbf{0}$ in 3D axisymmetric spherical flow)---eliminates the outer Dirichlet penalty. Classical cell-model studies of fibrous and multiparticle electrokinetics~\cite{levine1974,kozak1989} analyzed fixed-wall-potential regimes (whereas holding $\psi_w$ and $\kappa R$ fixed as $a/R \to 0$ drives $\kappa a \to 0$ and leaves the double-layer charge vanishing while bulk co-ion conductance stays finite, driving $\betaEK \to 0$; matching the wall potential to the Manning threshold as in Theorem~\ref{thm:escape}(a4) instead maintains $\betaEK \to \infty$ even at fixed $\kappa R \in (0,1]$; salt-free fibrous and spherical cell models were also studied in~\cite{su2019,ohshima2002}). In the counter-ion-dominated / thin-fiber Manning regime, unconfined thin-obstacle arrays bypass the enclosed ceilings---driving $\etaEK \to 100\%$ with \emph{zero hydrodynamic slip} ($b=0$).
+
+\begin{theorem}[No-Slip Escape to Unit Efficiency at $b=0$]\label{thm:escape}
+Let obstacles of radius $0 < a < R$ (with asymptotics taken as $a/R \to 0$) carry no-slip walls ($b=0$) in an unconfined periodic lattice or Kuwabara cell (outer zero shear stress $\partial_r u|_{r=R}=0$ for 2D axial flow; outer zero vorticity $\boldsymbol{\omega}|_{r=R}=\mathbf{0}$ for 3D spherical flow; no outer no-slip confinement wall).
+\begin{enumerate}
+    \item[\textbf{(a)}] \textbf{Two-dimensional periodic nanowire arrays (flow parallel to wires):}
+    \begin{enumerate}
+        \item[(a1)] \emph{Exact Kuwabara upper bound (arbitrary radial PB states and non-radial $\uvec$):} On the cylindrical Kuwabara cell $B_R \setminus \overline{B_a}$ in the mixed-boundary velocity space $V_a = \{u\in H^1(B_R\setminus\overline{B_a}) : u|_{\partial B_a}=0\}$ ($\partial_r u|_{\partial B_R}=0$ natural, $\partial_r v|_{\partial B_R}=0$) in regime \textbf{(R-Ctr)}, every interior radial PB solution $v(r) \in C^2((a,R])$ obeys $\LamPB^{\mathrm{mix}}(B_R\setminus\overline{B_a}, v) \le 2\ln(R/a) + 8$; whenever the equilibrium has finite wall charge / finite equilibrium conductance ($\int_{B_R\setminus\overline{B_a}} e^v\dd A < \infty$, i.e., $0 < |\sigma| < \infty$),
+        \begin{equation}\label{eq:thm3_kuw_ub}
+        \LamPB^{\mathrm{mix}}(B_R\setminus\overline{B_a}, v) \le 2\ln\!\left(\frac{R}{a}\right) + 8, \qquad \betaEK \le \beta_{\mathrm{migr}} \le \frac{m}{z_c^2}\left[\ln\!\left(\frac{R}{a}\right) + 4\right].
+        \end{equation}
+        \item[(a2)] \emph{Exact closed-form attainment by the critical Manning profile ($\etaEK \to 100\%$ at $b=0$):} On $B_R \setminus \overline{B_a}$ ($\ell := \ln(R/a) > 0$, $p := m/z_c^2 > 0$, $D := 1 + \frac{p c_0}{4}$), the exact elementary critical Manning PB solution~\cite{fuoss1951,manning1969} $e^{v(r)} = 2/[r^2(1 + \ln(R/r))^2]$ (line-charge parameter $\xi := -\frac{1}{2}a v'(a) = \frac{\ell}{1+\ell} \uparrow 1$) attains, for every fixed $p > 0$,
+        \begin{align}\label{eq:thm3_kuw_lb}
+        \beta_{\mathrm{migr}} &= p\big[\ell - 2\ln(1+\ell) + O(1)\big], \\
+        \betaEK(m) &= \frac{p}{D}\,\ell + \frac{p^2}{D^2}\,\ln^2\ell + O_p(\ln\ell) \longrightarrow +\infty, \nonumber
+        \end{align}
+        with exact constant $c_0 := 5 - 8 e^2 E_1(2) = 2.109371\dots$ (where $E_1(x) := \int_x^\infty t^{-1}e^{-t}\dd t$), proving $\etaEK \to 100\%$ at $b=0$ and matching the upper bound~\eqref{eq:thm3_kuw_ub} to leading coefficient $1$ in $\beta_{\mathrm{migr}}$ (for this critical Manning family, full $\betaEK(m)$ attains leading slope $p/D$, e.g.\ $0.6547\dots$ at $p = 1$, without claiming global optimality of $p/D$ over all radial profiles).
+        \item[(a3)] \emph{Genuine periodic square lattice $\Omega_a := \T_L^2 \setminus \overline{B_a(0)}$ (no cell approximation):} For every fixed $\xi \in (0,1)$, let $v_\xi^*$ be the unique solution of $\Delta v = e^v$ on $\T_L^2\setminus\{0\}$ with $v(\xvec) = -2\xi\ln|\xvec| + O_\xi(1)$ at $0$ (a conical PB metric). Restricting $v_\xi^*$ to $\Omega_a$ induces a finite-radius PB equilibrium on $\Omega_a$ with asymptotically matched wire charge $\xi_a := \frac{1}{4\pi}\int_{\Omega_a} e^{v_\xi^*}\dd A = \xi - O_\xi(a^{2-2\xi}) \uparrow \xi$ satisfying $\beta_{\mathrm{migr}}(\Omega_a; v_\xi^*|_{\Omega_a}) = \xi\frac{m}{z_c^2}\ln(L/a) + O_\xi(1)$ and $\betaEK(\Omega_a; v_\xi^*|_{\Omega_a}, m) = \Theta_{\xi,m}(\ln(L/a)) \to +\infty$, yielding $\liminf_{a\to 0}\frac{\sup_v \beta_{\mathrm{migr}}(\Omega_a;v)}{(m/z_c^2)\ln(L/a)} \ge 1$ and $\etaEK \to 100\%$ at $b=0$.
+        \item[(a4)] \emph{Finite symmetric $z{:}z$ salt extension:} In regime \textbf{(R-Sym)} on $B_R \setminus \overline{B_a}$ with outer zero-field boundary condition $\psi'(R) = 0$ and any $\kappa \in (0, 1/R]$ (uniformly down to $\kappa R \to 0$), choosing the Manning-matched positive wall potential $z\psi_w = 2\ln\frac{2}{\kappa a(1+\ell)}$ ($\ell = \ln(R/a)$, anion counter-ion) satisfies $e^{v_M} \le \frac{1}{2}\kappa^2 e^{z\psi} \le (1 - \kappa^4 R^4/16)^{-1} e^{v_M}$ pointwise on $[a,R]$ (where $v_M$ is the critical Manning profile of~(a2)) and maintains $\betaEK = \Theta_{m_-,D_+/D_-}(\frac{m_-}{z^2}\ln(R/a)) \to +\infty$ as $a/R \to 0$ (and symmetrically for negative $z\psi_w$ with $m_+, D_-/D_+$).
+    \end{enumerate}
+    \item[\textbf{(b)}] \textbf{Three-dimensional zero-vorticity spherical Kuwabara cell ($B_R \setminus \overline{B_a}$, $b=0$):}
+    In a dilute three-dimensional spherical Kuwabara cell~\cite{kuwabara1959} $\Omega = B_R \setminus \overline{B_a}$ ($0 < a < R$, $a/R \to 0$, cell volume $|\Omega_{\mathrm{cell}}| = \frac{4\pi}{3}R^3$) with radial equilibrium PB state $v = v(r)$ ($c_{+,0} = \frac{\varepsilon k_B T}{z_c^2 e^2}e^v$, $v'(R) = 0$) and prescribed normalized charge-length $q := -a^2 v'(a) = \int_a^R e^{v(r)} r^2\dd r = 3a\ln(R/a) - 2a\ln\ln(R/a)$ (units of length, with dimensionless $q/a$) in regime \textbf{(R-Ctr)}, impose a no-slip insulating sphere ($\uvec|_{\partial B_a} = \mathbf{0}$, $\Jvec\cdot\nvec|_{\partial B_a} = 0$) and work-conjugate outer cell forcings:
+    \begin{itemize}
+        \item \emph{Mechanical pair $(P_{\mathrm{eff}}, Q)$:} outer Kuwabara zero-vorticity velocity ($u_r|_{r=R} = U\cos\theta$, $\boldsymbol{\omega}|_{r=R} = \mathbf{0}$), volume flux $Q := \frac{4\pi}{3}R^3 U$, and generalized effective pressure gradient $P_{\mathrm{eff}} := F_D/(\frac{4\pi}{3}R^3)$, where $F_D := -\int_{S_R} \tilde{p}\cos\theta\dd S$ is the generalized cell force defined by the outer mechanical work $P_{\mathrm{eff}} Q = F_D U$. In the uncharged hydrodynamic reference problem (obtained by setting the ionic density and body force to zero, $c_{+,0} \equiv 0$, $q=0$), $F_D$ reduces to the Kuwabara hydrodynamic Stokes drag $\frac{6\pi\mu a}{K}U$ with $K = 1 - \frac{9}{5}\frac{a}{R} + \frac{a^3}{R^3} - \frac{1}{5}\frac{a^6}{R^6}$ (distinct from the coupled short-circuit $E=0$ problem, where pressure forcing induces a nonzero electrochemical corrector), and in general satisfies the Kuwabara vorticity-dissipation balance $\Phi_{\mathrm{visc}}^{\mathrm{Kuw}} = \mu\int_\Omega |\boldsymbol{\omega}|^2\dd V = P_{\mathrm{eff}} Q - C_{\mathrm{el}}$ with $C_{\mathrm{el}} := \int_\Omega c_{+,0}\uvec\cdot\nabla\delta\mu\dd V$. (Note that on a curved sphere $S_R$, Kuwabara's zero-vorticity condition $\omega_\varphi = 0$ differs from zero tangential shear stress $E_{r\theta} = 0$, with $2E_{r\theta}|_{S_R} = \frac{2}{R}(\partial_\theta u_r - u_\theta) \not\equiv 0$ and the viscous integrals differing by the outer-surface curvature work $\frac{2\mu}{R}\int_{S_R}|\uvec_t - R\nabla_S u_r|^2\dd S$.)
+        \item \emph{Electrical pair $(E, \mathcal{I})$:} imposed outer electrochemical potential $\delta\mu|_{r=R} = -z_c e E x_1$ (macroscopic field $E$ in $\mathrm{V\,m^{-1}}$) and work-conjugate dipole-current flux $\mathcal{I} := z_c e\int_\Omega \Jvec\cdot\hat{\evec}_1\dd V$ (units $\mathrm{A\cdot m}$), whose exact boundary work is $-\int_{S_R}\delta\mu(\Jvec\cdot\nvec)\dd S = E\,\mathcal{I}$.
+    \end{itemize}
+    Let $\Lmat^{\mathrm{dim}}$ denote the resulting symmetric positive-definite $2\times 2$ response matrix mapping $(P_{\mathrm{eff}}, E)^T \mapsto (Q, \mathcal{I})^T$, with stagnant Ohmic conductance $L_{22}^{\mathrm{migr,dim}} := L_{22}^{\mathrm{dim}}|_{\uvec\equiv\mathbf{0}}$. Then the stagnant-polarization migration observable $\beta_{\mathrm{migr}}^{\mathrm{stag}}$ (built from uncharged $\uvec_P$ and stagnant $\delta\mu^{(0)}$), the coupled migration ratio $\beta_{\mathrm{migr}} := (L_{12}^{\mathrm{dim}})^2/(L_{11}^{\mathrm{dim}} L_{22}^{\mathrm{migr,dim}})$, and the \emph{full} coupled figure of merit $\betaEK(m) := (L_{12}^{\mathrm{dim}})^2/[L_{11}^{\mathrm{dim}} L_{22}^{\mathrm{dim}} - (L_{12}^{\mathrm{dim}})^2]$ (for any fixed $m>0$, accounting for insulating-sphere $\delta\mu$ polarization and electro-osmotic back-coupling) all diverge with leading coefficient $1$:
+    \begin{align}\label{eq:thm3_3d_sph}
+    \beta_{\mathrm{migr}}^{\mathrm{stag}},\;\beta_{\mathrm{migr}},\;\betaEK(m) &= \frac{m}{z_c^2}\left[\ln\!\left(\frac{R}{a}\right) - O\!\left(\ln\ln\frac{R}{a}\right)\right] \longrightarrow +\infty, \\
+    \etaEK &\longrightarrow 100\% \quad \text{at } b=0. \nonumber
+    \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We establish Parts~(a1)--(a4) and~(b) in eight numbered steps (nondimensionalizing length by $R = 1$ unless indicated otherwise).
+
+\textbf{Step 1 (Kuwabara axial-cell energy balance and split-at-$s_m$ proof of~\eqref{eq:thm3_kuw_ub}).} On the cylindrical Kuwabara cell $\omega = B_R \setminus \overline{B_a}$ with axial flow $\uvec = u(r,\varphi)\hat{\evec}_1$, $u \in V_a = \{u\in H^1(\omega) : u|_{\partial B_a}=0\}$ ($\partial_r u|_{\partial B_R} = 0$ natural, $\partial_r\delta\mu_i|_{\partial B_R} = 0$), the outer-boundary shear traction and ion flux vanish identically, so integrating $-\mu\Delta u = \Delta P/L + \rho_0\Delta V/L$ against $u \in V_a$ gives $\Phi_{\mathrm{visc}} = \mu\int_\omega |\nabla u|^2\dd A = Q\Delta P/L - C/L$; hence Corollary~\ref{cor:straight_asym} over $V_a$ yields $\betaEK \le \beta_{\mathrm{migr}} \le \gamma^{\mathrm{mix}} = \frac{m}{2z_c^2}\LamPB^{\mathrm{mix}}(\omega,v)$. Set $s := \ln(r/R) \in [-\ell, 0]$ ($\ell = \ln(R/a)$) and $w(s) := v(s) + 2s + 2\ln R$, so $w'' = e^w > 0$ with $w'(0) = 2$. Fix $\varphi \in [0,2\pi)$ and let $f(s) := u(s,\varphi)$ be any component of $\uvec$ ($f(-\ell)=0$).
+\emph{Sub-Manning case ($w'(-\ell) \ge 0$):} $M := \int_{-\ell}^0 e^w\dd s = w'(0) - w'(-\ell) \le 2$, and $|f(s)|^2 \le (s+\ell)\int_{-\ell}^0 (f')^2\dd s \le \ell\int_{-\ell}^0 (f')^2\dd s$, so $\int_{-\ell}^0 e^w f^2\dd s \le 2\ell\int_{-\ell}^0 (f')^2\dd s$.
+\emph{Super-Manning case ($w'(-\ell) < 0$):} Since $w'(0)=2>0$ and $w''>0$, $w'$ vanishes at a unique $s_m \in (-\ell,0)$. On $[s_m,0]$, $\int_{s_m}^0 e^w\dd s = 2$ gives $\int_{s_m}^0 e^w f^2\dd s \le 2\ell\int_{-\ell}^0 (f')^2\dd s$. On $[-\ell, s_m]$, $w'(s_m)=0$ yields the exact first integral $e^{w(s)} = \frac{\alpha^2}{2\cos^2(\frac{\alpha}{2}(s-s_m))}$ ($\alpha^2/2 = e^{w(s_m)}$, $\frac{\alpha}{2}(s_m+\ell)\le \frac{\pi}{2}$, with equality for explosive interior solutions, handled by density of smooth functions vanishing near $\partial B_a$ in $V_a$). With positive ground state $g(s) := \sqrt{\cos(\frac{\alpha}{2}(s-s_m))}$, we have $-g''/g \ge \frac{1}{8}e^w$, $f(-\ell)=0$, and $g'(s_m)=0$, so integrating $\int_{-\ell}^{s_m} g^2((f/g)')^2\dd s \ge 0$ by parts produces zero boundary terms at both endpoints and proves $\int_{-\ell}^{s_m} e^w f^2\dd s \le 8\int_{-\ell}^{s_m}(f')^2\dd s$. Adding both intervals and integrating over $\varphi$ proves~\eqref{eq:thm3_kuw_ub}.
+
+\textbf{Step 2 (Exact critical Manning solution).} On $s \in [-\ell, 0]$ (setting $R=1$), $w(s) := \ln 2 - 2\ln(1-s)$ satisfies $w'(s) = 2/(1-s)$, $w'(0)=2$, $w''(s) = 2/(1-s)^2 = e^{w(s)}$, and finite wall charge $\xi = -\frac{1}{2}v'(-\ell) = \frac{\ell}{1+\ell} < 1$. The exact parallel Poiseuille and electro-osmotic profiles ($u(-\ell)=0$, $u'(0)=0$) are $u_P(s) = \frac{1}{2}(s+\ell) - \frac{1}{4}(e^{2s} - e^{-2\ell})$ and $u_{\mathrm{EO}}(s) = v(-\ell) - v(s) = 2(\ell+s) - 2\ln\frac{1+\ell}{1-s}$.
+
+\textbf{Step 3 (Exact transport integrals).} Dividing out $2\pi R^2$:
+\begin{align*}
+C_{\mathrm{oh}} &= \int_{-\ell}^0 \frac{2}{(1-s)^2}\dd s = \frac{2\ell}{1+\ell}, \\
+L_{11} &= \int_{-\ell}^0 u_P e^{2s}\dd s = \frac{\ell}{4} - \frac{3}{16} + \frac{1}{4}e^{-2\ell} - \frac{1}{16}e^{-4\ell},\\
+L_{12} &= \int_{-\ell}^0 u_{\mathrm{EO}} e^{2s}\dd s = \ell - \ln(1+\ell) - \frac{1}{2} + I_0 + O(\ell e^{-2\ell}), \\
+B &= \int_{-\ell}^0 (u_{\mathrm{EO}}')^2\dd s = 4\ell - 8\ln(1+\ell) + \frac{4\ell}{1+\ell},
+\end{align*}
+where $I_0 := 2\int_0^\infty \ln(1+u)e^{-2u}\dd u = e^2 E_1(2) \approx 0.3613286$.
+
+\textbf{Step 4 (Exact cancellation and subleading expansion in $B-A$).} Setting $A := L_{12}^2/L_{11}$, $L := \ln(1+\ell)$, $p := m/z_c^2$, and $D := 1 + \frac{p c_0}{4}$, polynomial division of $L_{12}^2$ by $L_{11}$ yields
+\[
+B - A = c_0 - \frac{4}{1+\ell} - \frac{4(L - I_0 - \frac{1}{4})^2}{\ell - \frac{3}{4}} + O(\ell e^{-2\ell}),
+\]
+cancelling both $4\ell$ and $-8\ln(1+\ell)$. Substituting into $\beta_{\mathrm{migr}} = \frac{p}{2}\frac{A}{C_{\mathrm{oh}}}$ and full $\betaEK(m) = \frac{\frac{p}{2}A}{C_{\mathrm{oh}} + \frac{p}{2}(B-A)} = \frac{2p\ell + O_p(\ln\ell)}{2D - 2p L^2/\ell + O_p(\ell^{-1}\ln\ell)} = \frac{p}{D}\ell + \frac{p^2}{D^2}\ln^2\ell + O_p(\ln\ell)$ proves~\eqref{eq:thm3_kuw_lb}.
+
+\textbf{Step 5 (Genuine periodic square lattice $\Omega_a = \T_L^2 \setminus \overline{B_a(0)}$).} Fix $\xi \in (0,1)$. By Theorem~A of Troyanov~\cite{troyanov1991} on the genus-one torus $\T_L^2$ (since $\chi(\T_L^2) - \xi = -\xi < 0$ and $\xi < 1$; see also~\cite{mcowen1988} for higher-genus surfaces), there exists a unique smooth solution $v_\xi^*$ of $\Delta v_\xi^* = e^{v_\xi^*}$ on $\T_L^2\setminus\{0\}$ with local conical singularity $v_\xi^*(\xvec) = -2\xi\ln|\xvec| + O_\xi(1)$ near $0$ and total mass $\int_{\T_L^2} e^{v_\xi^*}\dd A = 4\pi\xi$, obeying distributionally $\Delta v_\xi^* = e^{v_\xi^*} - 4\pi\xi\,\delta_0$ on $\T_L^2$. Let $G_{\T}$ be the zero-mean periodic Green's function solving $-\Delta G_{\T} = \delta_0 - L^{-2}$ on $\T_L^2$ ($G_{\T}(\xvec) = \frac{1}{2\pi}\ln(L/|\xvec|) + R_{\T}(\xvec)$ with $R_{\T}$ smooth near $0$), and define the periodic function
+\[
+F := -v_\xi^* + 4\pi\xi\,G_{\T} \qquad \text{on } \T_L^2.
+\]
+The $\ln|\xvec|$ singularities cancel identically at $0$, and distributionally $-\Delta F = \Delta v_\xi^* + 4\pi\xi(\delta_0 - L^{-2}) = e^{v_\xi^*} - \frac{4\pi\xi}{L^2} \in L^q(\T_L^2)$ for every $q \in (1, 1/\xi)$. By 2D elliptic regularity on $\T_L^2$, $F \in W^{2,q}(\T_L^2) \hookrightarrow H^1(\T_L^2) \cap C^{0,\alpha}(\T_L^2)$ for every $\alpha \in (0, \min(1, 2 - 2\xi))$ (and $F \in C^{1,\alpha}(\T_L^2)$ for every $\alpha \in (0, 1 - 2\xi)$ when $\xi < \frac{1}{2}$; only $F \in H^1(\T_L^2) \cap L^\infty(\T_L^2)$ is needed below, since choosing $q \in (1,\min(2,1/\xi))$ gives $2q/(2-q) > 2$ and $\nabla F \in L^2(\T_L^2)$). Restricting $v_\xi^*$ to $\Omega_a = \T_L^2\setminus\overline{B_a}$ induces wire charge $\xi_a := \frac{1}{4\pi}\int_{\Omega_a} e^{v_\xi^*}\dd A = \xi - O_\xi(a^{2-2\xi})$ and $C_{\mathrm{oh}} = 4\pi\xi - O_\xi(a^{2-2\xi})$. With $u_P \in H_0^1(\Omega_a)$ solving $-\Delta u_P = 1$ and $u_{\mathrm{EO}} \in H_0^1(\Omega_a)$ solving $-\Delta u_{\mathrm{EO}} = e^{v_\xi^*}$, set $c_a := \frac{1}{2\pi}\ln(L/a) + R_{\T}(0)$ so $G_{\T}(\xvec) = c_a + O(a/L)$ on $\partial B_a$. Since $h_a := u_P - L^2(c_a - G_{\T})$ is harmonic in $\Omega_a$ with $h_a|_{\partial B_a} = O(a L)$, the maximum principle gives $u_P(\xvec) = L^2(c_a - G_{\T}(\xvec)) + O(a L)$ uniformly on $\Omega_a$. Using $\int_{\T_L^2} G_{\T}\dd A = 0$, $\int_{B_a}|G_{\T}|\dd A = O(a^2\ln(L/a))$, and $e^{v_\xi^*} G_{\T} \in L^1(\T_L^2)$ (as $|\xvec|^{-2\xi}\ln(L/|\xvec|) \in L^1$ for $\xi < 1$), integrating gives directly
+\[
+L_{11} = \int_{\Omega_a} u_P\dd A = \frac{L^4}{2\pi}\big(\ln(L/a)+O(1)\big), \qquad L_{12} = \int_{\Omega_a} e^{v_\xi^*} u_P\dd A = 2\xi L^2\ln(L/a) + O_\xi(L^2).
+\] To bound the convective mismatch $B - A = \min_{\alpha\in\R}\int_{\Omega_a} |\nabla(u_{\mathrm{EO}} - \alpha u_P)|^2\dd A$, test $\alpha = 4\pi\xi/L^2$ and set $w := u_{\mathrm{EO}} - \frac{4\pi\xi}{L^2} u_P \in H_0^1(\Omega_a)$. Inside $\Omega_a$, $-\Delta w = e^{v_\xi^*} - \frac{4\pi\xi}{L^2} = -\Delta F$; testing against $w \in H_0^1(\Omega_a)$ (where $w|_{\partial B_a}=0$ and periodic exterior boundary terms cancel) yields
+\begin{align*}
+\int_{\Omega_a} |\nabla w|^2\dd A &= \int_{\Omega_a} \nabla F \cdot \nabla w\dd A \le \|\nabla F\|_{L^2(\Omega_a)}\,\|\nabla w\|_{L^2(\Omega_a)} \\
+&\implies B - A \le \|\nabla w\|_{L^2(\Omega_a)}^2 \le \|\nabla F\|_{L^2(\T_L^2)}^2 = O_\xi(1),
+\end{align*}
+uniformly as $a \to 0$. Thus $\beta_{\mathrm{migr}} = \xi\frac{m}{z_c^2}\ln(L/a) + O_\xi(1)$ and $\betaEK(\Omega_a;v_\xi^*|_{\Omega_a},m) = \Theta_{\xi,m}(\ln(L/a)) \to \infty$; letting $\xi \uparrow 1$ proves~(a3).
+
+\textbf{Step 6 (Finite symmetric salt extension).} For any $\kappa R \in (0, 1]$, set $\tilde{v} := z\psi + \ln(\kappa^2/2)$, so $\Delta\tilde{v} = e^{\tilde{v}} - \frac{1}{4}\kappa^4 e^{-\tilde{v}} \le e^{\tilde{v}}$ with $\tilde{v}'(R) = 0$. Choosing positive wall potential $z\psi_w = 2\ln\frac{2}{\kappa a(1+\ell)}$ (anion counter-ion) matches $\tilde{v}(a) = v_M(a)$ identically (where $v_M$ is the critical Manning solution of Step~2). By elliptic comparison ($\Delta(\tilde{v}-v_M) \le e^{\tilde{v}} - e^{v_M}$), $\tilde{v} \ge v_M \ge \ln(2/R^2)$ everywhere on $[a,R]$, whence $e^{-2z\psi} = \frac{1}{4}\kappa^4 e^{-2\tilde{v}} \le \varepsilon_\kappa := \kappa^4 R^4/16 \le \frac{1}{16}$. Hence $\Delta\tilde{v} \ge (1-\varepsilon_\kappa)e^{\tilde{v}}$, and comparison against $v_M - \ln(1-\varepsilon_\kappa)$ yields the uniform two-sided sandwich
+\[
+e^{v_M(r)} \le \frac{1}{2}\kappa^2 e^{z\psi(r)} \le (1-\varepsilon_\kappa)^{-1} e^{v_M(r)} \qquad \forall r \in [a, R], \;\forall \kappa R \in (0, 1].
+\]
+In log-radius $s = \ln(r/R) \in [-\ell, 0]$ ($R=1$), the magnitude of the radial charge density $|\rho(s)| := r^2\cdot\frac{1}{2}\kappa^2(e^{z\psi} - e^{-z\psi})$ obeys $(1-\varepsilon_\kappa)e^{w_M(s)} \le |\rho(s)| \le (1-\varepsilon_\kappa)^{-1}e^{w_M(s)}$, giving $|L_{12}| \ge (1-\varepsilon_\kappa)(\ell - O(\ln\ell))$, $A = L_{12}^2/L_{11} \ge 4(1-\varepsilon_\kappa)^2\ell - O(\ln\ell)$, and cation co-ion Ohmic migration at most $(D_+/D_-)\varepsilon_\kappa$ times anion counter-ion migration ($C_{\mathrm{oh}} \le (1 + \frac{D_+}{D_-}\varepsilon_\kappa)(1-\varepsilon_\kappa)^{-1}\frac{2\ell}{1+\ell}$). To bound the convective mismatch $B - A = (L_{11}L_{22}^{\mathrm{conv}} - L_{12}^2)/L_{11} = \min_{\alpha\in\R}\int_{-\ell}^0 (|u_{\mathrm{EO}}'(s)| - \alpha u_P'(s))^2\dd s$, note that $|u_{\mathrm{EO}}'(s)| = Q_{\mathrm{tot}} - \int_{-\ell}^s |\rho(\tau)|\dd\tau$ (with $Q_{\mathrm{tot}} := \int_{-\ell}^0 |\rho(\tau)|\dd\tau \le (1-\varepsilon_\kappa)^{-1}\cdot 2 \le \frac{32}{15}$) and $u_P'(s) = \frac{1}{2}(1 - e^{2s})$. Testing $\alpha = 2Q_{\mathrm{tot}}$ cancels $Q_{\mathrm{tot}}$ identically, leaving $|u_{\mathrm{EO}}'(s)| - 2Q_{\mathrm{tot}}u_P'(s) = Q_{\mathrm{tot}}e^{2s} - \int_{-\ell}^s |\rho(\tau)|\dd\tau$, where $0 \le \int_{-\ell}^s |\rho(\tau)|\dd\tau \le \frac{32}{15(1-s)}$; hence $(a-b)^2 \le a^2+b^2$ for $a,b\ge 0$ yields $B - A \le (\frac{32}{15})^2\int_{-\ell}^0 (e^{4s} + (1-s)^{-2})\dd s \le \frac{5}{4}(\frac{32}{15})^2 < 6$ uniformly in $\ell > 0$ and $\kappa R \in (0,1]$. Substituting into $\betaEK$ proves $\betaEK = \Theta_{m_-,D_+/D_-}(\frac{m_-}{z^2}\ln(R/a))$ uniformly down to $\kappa R \to 0$.
+
+\textbf{Step 7 (3D spherical counter-ion condensation threshold and global excess-mass estimate).} On $B_R\setminus\overline{B_a} \subset \R^3$, shooting backward from $r=R$ with $v(R) = v_0 \in \R$ and $v'(R)=0$ solves $(r^2 v')' = r^2 e^v > 0$ uniquely up to the finite blow-up threshold $v_0^* \in \R$ where $v(a;v_0) \to +\infty$; by ODE comparison, both $v(r;v_0)$ and the total charge-length $Q(v_0) := \int_a^R e^{v(r;v_0)} r^2\dd r = -a^2 v'(a;v_0)$ are continuous and strictly increasing in $v_0 \in (-\infty, v_0^*)$ with $Q(-\infty) = 0$ and $Q(v_0^{*-}) = +\infty$ (since $(r^2 v')' = r^2 e^v$ integrated twice shows bounded $Q$ forces bounded $v(a)$), guaranteeing a unique smooth radial PB solution $v(r)$ on $[a,R]$ for every prescribed $q > 0$. Setting $q := 3a\ell - 2a\ln\ell$ ($\ell = \ln(R/a)$), we have $v'(r) < 0$ on $[a,R)$ and $-r^2 v'(r) \le q$ on $[a,R]$, whence $0 \le v(r) - v(R) = \int_r^R (-v'(\rho))\dd\rho \le q(\frac{1}{r} - \frac{1}{R}) \le q/r$ for all $r \in [a,R]$. Letting $e^{v_0} := e^{v(R)}$ be the true outer-boundary density and splitting $[a,R]$ at $r_* := q\ell \sim 3a\ell^2 \ll R$:
+\begin{align*}
+\int_a^{r_*} \big(e^{q/r} - 1\big) r^2\dd r &\le q^3\int_{1/\ell}^{q/a} \frac{e^u}{u^4}\dd u \le q^3\left(\frac{e^{q/a}}{(q/a)^4}\big(1+O(\ell^{-1})\big) + e\ell^3\right) = O\!\left(\frac{R^3}{\ell^3}\right),\\
+\int_{r_*}^R \big(e^{q/r} - 1\big) r^2\dd r &\le 2q\int_{r_*}^R r\dd r \le q R^2 = O\!\left(a\ell R^2\right) \ll \frac{R^3}{\ell^3},
+\end{align*}
+since $e^{q/a} = (R/a)^3\ell^{-2}$ and $q/r \le 1/\ell \ll 1$ on $[r_*,R]$. Adding both intervals gives $0 \le \int_a^R (e^{v(r)} - e^{v_0}) r^2\dd r \le e^{v_0}\cdot O(R^3/\ell^3)$. Since $q = \int_a^R e^{v(r)} r^2\dd r = \frac{1}{3}(R^3-a^3)e^{v_0} + \int_a^R (e^{v(r)} - e^{v_0}) r^2\dd r$, we obtain both $e^{v(R)} = \frac{3q}{R^3}(1 - O(\ell^{-3}))$ and the global excess-mass bound $Q_{\mathrm{exc}} := \int_\Omega (e^v - e^{v(R)})\dd V = O(q/\ell^3)$.
+
+\textbf{Step 8 (Dimensional-to-dimensionless reduction, Kuwabara vorticity-dissipation balance, and coupled response).} \emph{(8a)~Boundary work and scaling.} On $\Omega = B_R \setminus \overline{B_a}$ with $\Jvec\cdot\nvec|_{\partial B_a} = 0$ and $\delta\mu|_{r=R} = -z_c e E x_1$, integrating $\nabla\cdot\Jvec = 0$ against $\delta\mu$ gives exact electrical boundary work $-\int_{S_R} \delta\mu(\Jvec\cdot\nvec)\dd S = z_c e E \int_{S_R} x_1(\Jvec\cdot\nvec)\dd S = z_c e E \int_\Omega \Jvec\cdot\hat{\evec}_1\dd V = E\,\mathcal{I}$ and $\Phi_{\mathrm{diff}} := \int_\Omega \frac{D_c c_{+,0}}{k_B T}|\nabla\delta\mu|^2\dd V = C_{\mathrm{el}} + E\,\mathcal{I}$ (where $C_{\mathrm{el}} := \int_\Omega c_{+,0}\uvec\cdot\nabla\delta\mu\dd V$). Nondimensionalize coordinates by $\tilde{\xvec} := \xvec/R \in \tilde{\Omega} := B_1\setminus\overline{B_{\tilde{a}}}$ ($\tilde{a} := a/R$, $\tilde{q} := q/R$), equilibrium density by $\tilde{v}(\tilde{\xvec}) := v(R\tilde{\xvec}) + 2\ln R$ (so $\tilde{\Delta}\tilde{v} = e^{\tilde{v}}$ and $c_{+,0} = \frac{\varepsilon k_B T}{z_c^2 e^2 R^2} e^{\tilde{v}}$), and potentials by a fixed nonzero reference electric-field scale $E_0 > 0$, $\delta\tilde{\mu} := \delta\mu/(z_c e R E_0)$ (so $\delta\tilde{\mu}|_{\tilde{r}=1} = -(E/E_0)\tilde{x}_1$, giving $\delta\tilde{\mu}|_{\tilde{r}=1}=0$ regularly at $E=0$ and $\delta\tilde{\mu}|_{\tilde{r}=1}=-\tilde{x}_1$ at $E=E_0$). At $P_{\mathrm{eff}}=1, E=0$, scaling $\uvec = (R^2/\mu)\tilde{\uvec}$ gives $L_{11}^{\mathrm{dim}} = \frac{R^5}{\mu}\tilde{L}_{11}^{\mathrm{true}}$; at $P_{\mathrm{eff}}=0, E=E_0$, scaling $\uvec = U_E\tilde{\uvec}$ with $U_E := \frac{\varepsilon k_B T}{\mu z_c e} E_0$ yields $L_{12}^{\mathrm{dim}} = \frac{\varepsilon k_B T R^3}{\mu z_c e}\tilde{L}_{12}^{\mathrm{true}}$, diffusive dissipation $\Phi_{\mathrm{diff}} = (\varepsilon D_c R)E_0^2\int_{\tilde{\Omega}} e^{\tilde{v}}|\tilde{\nabla}\delta\tilde{\mu}|^2\dd\tilde{V}$, and viscous dissipation $\Phi_{\mathrm{visc}}^{\mathrm{Kuw}} = \frac{\varepsilon^2(k_B T)^2 R}{\mu z_c^2 e^2}E_0^2\int_{\tilde{\Omega}} |\tilde{\boldsymbol{\omega}}|^2\dd\tilde{V}$. Since $\frac{\varepsilon D_c R}{\varepsilon^2(k_B T)^2 R/(\mu z_c^2 e^2)} = \frac{2z_c^2}{m}$, the electrical diagonal entry is $L_{22}^{\mathrm{dim}} = \frac{\varepsilon^2(k_B T)^2 R}{\mu z_c^2 e^2}\tilde{L}_{22}^{\mathrm{true}}$ with stagnant Ohmic conductance $L_{22}^{\mathrm{migr,dim}} = (\varepsilon D_c R) C_{\mathrm{oh}}^{\mathrm{true}} = \frac{\varepsilon^2(k_B T)^2 R}{\mu z_c^2 e^2}(\frac{2z_c^2}{m}C_{\mathrm{oh}}^{\mathrm{true}})$, so all physical prefactors cancel identically in
+\[
+\beta_{\mathrm{migr}}^{\mathrm{stag}} := \frac{m}{2z_c^2}\frac{(\tilde{L}_{12}^{\mathrm{stag}})^2}{\tilde{L}_{11}^{(0)} C_{\mathrm{oh}}^{\mathrm{true}}}, \qquad
+\beta_{\mathrm{migr}} = \frac{m}{2z_c^2}\frac{(\tilde{L}_{12}^{\mathrm{true}})^2}{\tilde{L}_{11}^{\mathrm{true}} C_{\mathrm{oh}}^{\mathrm{true}}}, \qquad
+\betaEK(m) = \frac{(\tilde{L}_{12}^{\mathrm{true}})^2}{\tilde{L}_{11}^{\mathrm{true}}\tilde{L}_{22}^{\mathrm{true}} - (\tilde{L}_{12}^{\mathrm{true}})^2}.
+\]
+
+\emph{(8b)~Stagnant conductance.} Dropping tildes henceforth (working on $\Omega = B_1\setminus\overline{B_a}$ with $q = \tilde{q}$), the stagnant Ohmic conductance is $C_{\mathrm{oh}}^{\mathrm{true}} = \min_{\delta\mu|_{r=1}=-x_1}\int_\Omega e^v|\nabla\delta\mu|^2\dd V$ (for which $\partial_n\delta\mu|_{\partial B_a}=0$ is the natural Neumann condition). Testing $\delta\mu_{\mathrm{trial}} = -x_1$ gives $C_{\mathrm{oh}}^{\mathrm{true}} \le \int_\Omega e^v\dd V = 4\pi q$, while $e^{v(r)} \ge e^{v(1)}$ pointwise on $\Omega$ and the exact harmonic Maxwell dipole $\delta\mu_{\mathrm{Max}} = -\frac{r + a^3/(2r^2)}{1+\frac{1}{2}a^3}\cos\theta$ ($\partial_n|_{r=a}=0$) with weight $e^{v(1)}$ yield
+\[
+4\pi q \ge C_{\mathrm{oh}}^{\mathrm{true}} \ge \frac{4\pi}{3} e^{v(1)}\,\frac{1-a^3}{1+\frac{1}{2}a^3} = 4\pi q\big(1 - O(\ell^{-3})\big).
+\]
+By variational orthogonality of $\phi_{\mathrm{rem}} := \delta\mu^{(0)} - (-x_1)$ ($\phi_{\mathrm{rem}}|_{r=1}=0$), $\int_\Omega e^v|\nabla\phi_{\mathrm{rem}}|^2\dd V = 4\pi q - C_{\mathrm{oh}}^{\mathrm{true}} = O(q/\ell^3)$.
+
+\emph{(8c)~Uncharged flow and stagnant coupling.} In Kuwabara's zero-vorticity spherical cell model~\cite{kuwabara1959,happel1983} ($\uvec|_{r=a} = \mathbf{0}$, $u_r|_{r=1} = U\cos\theta$, $\boldsymbol{\omega}|_{r=1} = \mathbf{0}$), testing $-\Delta\uvec + \nabla\tilde{p} = \mathbf{f}$ via $-\Delta\uvec = \nabla\times\boldsymbol{\omega}$ eliminates the outer boundary vorticity integral identically and defines the standard Kuwabara vorticity-dissipation bilinear form $\Phi_{\mathrm{visc}}^{\mathrm{Kuw}}(\uvec) := \int_\Omega |\boldsymbol{\omega}|^2\dd V$ (matching Kuwabara's drag power $F_D U_P = \frac{6\pi a}{K} U_P^2$, whereas the symmetric-strain integral $2\int_\Omega |\Eten(\uvec)|^2\dd V$ differs by the outer-surface traction work $\frac{2}{R}\int_{S_R}|\uvec_t - R\nabla_S u_r|^2\dd S$). Unit pressure gradient drives uncharged Stokes flow $\uvec_P$ with $U_P = \frac{2K}{9a}$ ($K = 1 - \frac{9}{5}a + a^3 - \frac{1}{5}a^6 = 1 - O(a)$), spherical average $\langle u_{P,1}/U_P\rangle_S(r) = 1 - \frac{a}{r} + O(a)$, and $L_{11}^{(0)} = \frac{4\pi}{3} U_P$. Setting $L_{12,\mathrm{unif}} := \int_\Omega e^v u_{P,1}\dd V = 4\pi q U_P(1 - O(\ell^{-1}))$, the stagnant-polarization coupling $L_{12}^{\mathrm{stag}} := -\int_\Omega e^v\uvec_P\cdot\nabla\delta\mu^{(0)}\dd V$ satisfies $L_{12}^{\mathrm{stag}} = L_{12,\mathrm{unif}} - \int_\Omega e^v\uvec_P\cdot\nabla\phi_{\mathrm{rem}}\dd V = 4\pi q U_P(1 - O(\ell^{-1}))$.
+
+\emph{(8d)~Weighted bound and short-circuit hydraulic conductance.} Next, for every divergence-free $\uvec \in H^1(\Omega)$ with $\uvec|_{r=a} = \mathbf{0}$ and $u_r|_{r=1} = U\cos\theta$, integrating $|\nabla\uvec|^2 - |\boldsymbol{\omega}|^2 = \nabla\cdot((\uvec\cdot\nabla)\uvec)$ over $\Omega$ and integrating by parts on $S_1$ (where $\partial_r u_r = -2u_r - \nabla_S\cdot\uvec_t$ and $-\Delta_{S_1} u_r = 2u_r$ cancels $|\nabla_S u_r|^2 - 2u_r^2$ identically) yields
+\[
+\int_\Omega |\nabla\uvec|^2\dd V - \int_\Omega |\boldsymbol{\omega}|^2\dd V = -\int_{S_1} |\uvec_t - \nabla_S u_r|^2\dd S \le 0.
+\]
+Hence radial Cauchy--Schwarz ($|\uvec(r,\omega)|^2 \le a^{-1}\int_a^1 \rho^2|\nabla\uvec|^2\dd\rho$) yields
+\[
+\int_\Omega e^v|\uvec|^2\dd V \le \frac{q}{a}\int_\Omega |\nabla\uvec|^2\dd V \le \frac{q}{a}\,\Phi_{\mathrm{visc}}^{\mathrm{Kuw}}(\uvec) \qquad (q/a < 3\ell \text{ for } \ell > 1).
+\]
+Under $\Phi_{\mathrm{visc}}^{\mathrm{Kuw}}$, the coupled short-circuit hydraulic conductance $L_{11}^{\mathrm{true}}$ (with dimensionless short-circuit gauge $\nabla\cdot(e^v\uvec - \frac{2z_c^2}{m}e^v\nabla\delta\mu^*) = 0$ and $\delta\mu^*|_{r=1}=0$) satisfies
+\[
+L_{11}^{\mathrm{true}} = \max_{\uvec}\left[2Q(\uvec) - \Phi_{\mathrm{visc}}^{\mathrm{Kuw}}(\uvec) - \frac{2z_c^2}{m}\int_\Omega e^v|\nabla\delta\mu^*(\uvec)|^2\dd V\right] \le L_{11}^{(0)};
+\]
+testing $\uvec = \uvec_P$---for which the constant $e^{v(1)}$ integrates out against $\nabla\delta\mu^*$ leaving only $\delta\rho := e^v - e^{v(1)} \ge 0$ of global mass $Q_{\mathrm{exc}} = O(q/\ell^3)$ from Step~7---gives $\frac{2z_c^2}{m}\int_\Omega e^v|\nabla\delta\mu^*(\uvec_P)|^2\dd V \le \frac{m}{2z_c^2}\int_\Omega \delta\rho\,|\uvec_P|^2\dd V = O_m(U_P^2 Q_{\mathrm{exc}}) = O_m(\ell^{-2}) L_{11}^{(0)}$, so $L_{11}^{(0)}(1 - O_m(\ell^{-2})) \le L_{11}^{\mathrm{true}} \le L_{11}^{(0)}$.
+
+\emph{(8e)~Fully coupled response.} Finally, for the fully coupled electro-osmotic response $(\uvec_2, \delta\mu_2)$ at $P_{\mathrm{eff}} = 0$, $\delta\mu_2|_{r=1} = -x_1$, write $\delta\mu_2 = \delta\mu^{(0)} + \eta$ ($\eta|_{r=1}=0$, $D_\eta := \int_\Omega e^v|\nabla\eta|^2\dd V$). Testing the $\uvec_2$ Kuwabara Stokes equation against $\uvec_P$ yields the exact coupled reciprocity identity $L_{12}^{\mathrm{true}} := Q(\uvec_2) = \int_\Omega \boldsymbol{\omega}_2\cdot\boldsymbol{\omega}_P\dd V = -\int_\Omega e^v\uvec_P\cdot\nabla\delta\mu_2\dd V = L_{12,\mathrm{unif}} - \int_\Omega \delta\rho\,\uvec_P\cdot\nabla(\phi_{\mathrm{rem}} + \eta)\dd V$, whence $|L_{12}^{\mathrm{true}} - L_{12,\mathrm{unif}}| \le C U_P\sqrt{Q_{\mathrm{exc}}}(\sqrt{O(q/\ell^3)} + \sqrt{D_\eta})$. Simultaneously, $\delta\mu_2$ minimizes the strictly convex Kuwabara-cell reduced functional $\widetilde{\mathcal{J}}(\delta\mu) := \frac{2z_c^2}{m}\int_\Omega e^v|\nabla\delta\mu|^2\dd V + \Phi_{\mathrm{visc}}^{\mathrm{Kuw}}(\uvec^*(\delta\mu))$ over $\delta\mu|_{r=1} = -x_1$. Testing $\widetilde{\mathcal{J}}$ at $-x_1$, orthogonally decomposing $\uvec^*(-x_1) = \frac{L_{12,\mathrm{unif}}}{L_{11}^{(0)}}\uvec_P + \uvec_{\mathrm{rem}}$ in the $\Phi_{\mathrm{visc}}^{\mathrm{Kuw}}$-inner product (where $Q(\uvec_{\mathrm{rem}}) = 0$ removes the uniform $e^{v(1)}\hat{\evec}_1$ body force identically, leaving $\Phi_{\mathrm{visc}}^{\mathrm{Kuw}}(\uvec_{\mathrm{rem}}) = \int_\Omega \delta\rho\,u_{\mathrm{rem},1}\dd V \le \sqrt{Q_{\mathrm{exc}}\int_\Omega \delta\rho|\uvec_{\mathrm{rem}}|^2\dd V} \le \sqrt{(q/a)Q_{\mathrm{exc}}\Phi_{\mathrm{visc}}^{\mathrm{Kuw}}(\uvec_{\mathrm{rem}})} \Rightarrow \Phi_{\mathrm{visc}}^{\mathrm{Kuw}}(\uvec_{\mathrm{rem}}) \le (q/a)Q_{\mathrm{exc}} = O(q/\ell^2)$) gives $L_{22}^{\mathrm{true}} = \widetilde{\mathcal{J}}(\delta\mu_2) \le \frac{2z_c^2}{m}(4\pi q) + L_{12,\mathrm{unif}}^2/L_{11}^{(0)} + O(q/\ell^2)$, while $\Phi_{\mathrm{visc}}^{\mathrm{Kuw}}(\uvec_2) \ge (L_{12}^{\mathrm{true}})^2/L_{11}^{(0)}$ gives $L_{22}^{\mathrm{true}} \ge \frac{2z_c^2}{m}(C_{\mathrm{oh}}^{\mathrm{true}} + D_\eta) + (L_{12}^{\mathrm{true}})^2/L_{11}^{(0)}$. Subtracting the two bounds gives
+\[
+\frac{2z_c^2}{m}D_\eta \le \frac{2z_c^2}{m}\big(4\pi q - C_{\mathrm{oh}}^{\mathrm{true}}\big) + \frac{2L_{12,\mathrm{unif}}}{L_{11}^{(0)}}\,\big|L_{12,\mathrm{unif}} - L_{12}^{\mathrm{true}}\big| + O\!\left(\frac{q}{\ell^2}\right),
+\]
+where $4\pi q - C_{\mathrm{oh}}^{\mathrm{true}} = O(q/\ell^3)$, $L_{12,\mathrm{unif}}/L_{11}^{(0)} = O(q)$ and $qU_P\sqrt{Q_{\mathrm{exc}}} = O(\sqrt{q/\ell})$. This forces $\frac{2z_c^2}{m}D_\eta \le C'\sqrt{q/\ell}\sqrt{D_\eta} + O_m(q/\ell^2)$, hence $\sqrt{D_\eta} = O_m(\sqrt{q/\ell})$ and $|L_{12}^{\mathrm{true}} - L_{12,\mathrm{unif}}| = O_m(\ell^{-2}) L_{12,\mathrm{unif}}$. Combining the upper and lower bounds on $L_{22}^{\mathrm{true}}$ with $L_{11}^{\mathrm{true}} = L_{11}^{(0)}(1 - O_m(\ell^{-2}))$, $L_{12}^{\mathrm{true}} = L_{12,\mathrm{unif}}(1 - O_m(\ell^{-2}))$, and $L_{12,\mathrm{unif}}^2/L_{11}^{(0)} = 12\pi q^2 U_P(1 - O(\ell^{-1})) = O(q\ell)$ cancels the $O(q\ell)$ leading term to give the explicit Schur-complement and numerator estimates
+\[
+L_{22}^{\mathrm{true}} - \frac{(L_{12}^{\mathrm{true}})^2}{L_{11}^{\mathrm{true}}} = \frac{2z_c^2}{m}\,4\pi q + O_m\!\left(\frac{q}{\ell}\right), \qquad
+\frac{(L_{12}^{\mathrm{true}})^2}{L_{11}^{\mathrm{true}}} = 12\pi q^2 U_P\big(1 + O_m(\ell^{-1})\big) = \frac{8\pi q^2}{3a}\big(1 + O_m(\ell^{-1})\big).
+\]
+Dividing $(L_{12}^{\mathrm{true}})^2/L_{11}^{\mathrm{true}}$ by the Schur complement yields $\betaEK(m) = \frac{m}{z_c^2}\frac{q}{3a}(1 + O_m(\ell^{-1})) = \frac{m}{z_c^2}[\ell - \frac{2}{3}\ln\ell + O_m(1)]$; thus $\beta_{\mathrm{migr}}^{\mathrm{stag}}$, coupled $\beta_{\mathrm{migr}}$, and full coupled $\betaEK(m)$ all diverge as $\frac{m}{z_c^2}[\ell - O(\ln\ell)]$ with leading coefficient $1$ for every fixed $m>0$, proving~\eqref{eq:thm3_3d_sph}. (In a genuine 3D periodic cubic lattice $\T_L^3 \setminus \overline{B_a}$, Hasimoto's periodic Stokes solution~\cite{hasimoto1959} yields the identical leading Stokes drag $6\pi\mu a U_P$; extending the singular PB--Stokes expansion rigorously to $\T_L^3\setminus\overline{B_a}$ is recorded in Open Question~8.3.)
+\end{proof}
+
+\section{Finite Navier Slip and Two-Regime Bikerman Steric Crowding}\label{sec:slip_steric}
+
+\begin{theorem}[Exact 3D Navier Slip and Bikerman Steric-Crowding Laws]\label{thm:slip_steric}\leavevmode
+\begin{enumerate}
+    \item[\textbf{(a)}] \textbf{Exact 3D Robin--Hardy--Green Navier slip law ($b>0$):}
+    Assume $\Omega$ is longitudinally percolating with bounded equilibrium $\psi \in C^2(\Omega)\cap L^\infty(\Omega)$, $\Sigma$ is $C^2$ (or piecewise $C^2$ on the $H^1_{\mathrm{div}}$-closure of smooth admissible fields vanishing in neighborhoods of codimension-two ridges/corners), and replace no-slip on $\Sigma$ by Navier slip $\uvec\cdot\nvec|_\Sigma = 0$, $2(\Eten(\uvec)\nvec)_t = -\frac{1}{b}\uvec_t$ ($b>0$), with viscous dissipation $\Phi_{\mathrm{visc}}^{(b)} := 2\mu\int_\Omega |\Eten(\uvec)|^2\dd V + \frac{\mu}{b}\int_\Sigma |\uvec_t|^2\dd S$. Let $\phi_{\mathrm{aux}} \in H^2(\Omega)$ solve $-\Delta\phi_{\mathrm{aux}} = \WPB$ in $\Omega$, $\phi_{\mathrm{aux}}|_\Sigma = 0$, with finite boundary flux $S_{\mathrm{eff}} := \sup_\Sigma(-\partial_n\phi_{\mathrm{aux}}) < \infty$, and let $\LamPB^{\mathrm{scal},(0)}(\Omega,\psi) := \sup_{v\in H_0^1(\Omega/\!\sim)\setminus\{0\}}\frac{\int_\Omega \WPB v^2}{\int_\Omega |\nabla v|^2}$ (which obeys each universal constant of Theorem~\ref{thm:enclosed} whenever $\Omega$ satisfies the corresponding geometric hypothesis of Theorem~\ref{thm:enclosed}).
+    \begin{itemize}
+        \item \emph{General 3D flow ($b\kappa_{\max} < 1$):} Let $\mathrm{II}$ denote the second fundamental form of $\Sigma$ with respect to the outward unit normal $\nvec$ pointing out of $\Omega$ (so $\mathrm{II} > 0$ on a fluid-filled ball), $\kappa_{\max} := \sup_{\Sigma,|\mathbf{t}|=1}\mathrm{II}(\mathbf{t},\mathbf{t})$, $b_{\mathrm{eff}} := (b^{-1}-\kappa_{\max})^{-1}$, and full 3D Navier-slip Rayleigh eigenvalue $\LamPB^{(b)}(\Omega,\psi) := \sup_{\uvec\in H^1_{\mathrm{div}}(\Omega)\setminus\{\mathbf{0}\},\,\uvec\cdot\nvec|_\Sigma=0} \frac{\int_\Omega \WPB|\uvec|^2\dd V}{\mu^{-1}\Phi_{\mathrm{visc}}^{(b)}(\uvec)}$,
+        \begin{equation}\label{eq:thm4_slip}
+        \LamPB^{(b)}(\Omega,\psi) \le \LamPB^{\mathrm{scal},(0)}(\Omega,\psi) + b_{\mathrm{eff}}\,S_{\mathrm{eff}}.
+        \end{equation}
+        \item \emph{Unidirectional axial flow in straight prismatic ducts (arbitrary $b > 0$):} For $\Omega = \omega\times[0,L]$ with axially uniform $\sigma$ and unidirectional flow $\uvec = u(x_2,x_3)\hat{\evec}_1$, $\mathrm{II}(\hat{\evec}_1,\hat{\evec}_1) \equiv 0$, so the axial Rayleigh eigenvalue $\LamPB^{\mathrm{ax},(b)}(\omega,\psi) := \sup_{u\in H^1(\omega)\setminus\{0\}} \frac{\int_\omega \WPB u^2\dd A}{\int_\omega |\nabla u|^2\dd A + b^{-1}\int_{\partial\omega} u^2\dd s}$ obeys~\eqref{eq:thm4_slip} with $b_{\mathrm{eff}} = b$ unconditionally for \emph{all} $b > 0$ (even $b \gg R$).
+    \end{itemize}
+    In regime \textbf{(R-Ctr)} with uniform wall potential ($\phi_{\mathrm{aux}} = v_w - v$, $S_{\mathrm{eff}} = 2/\lGC^{\min}$, where $\lGC := \frac{2\varepsilon k_B T}{z_c e|\sigma|}$ is the Gouy--Chapman length and $\lGC^{\min}$ its minimum over $\Sigma$),
+    \begin{equation}\label{eq:thm4_slip_ctr}
+    \betaEK(b) \le \frac{m}{2z_c^2}\,\LamPB^{\mathrm{scal},(0)}(\Omega,v) + \frac{m}{z_c^2}\,\frac{b_{\mathrm{eff}}}{\lGC^{\min}},
+    \end{equation}
+    whose migration bound $\beta_{\mathrm{migr}}(b) \sim \frac{m}{z_c^2}\frac{b}{\lGC}$ attains leading coefficient $1$ in the plug-flow limit $b/h \to \infty$ of a 1D slit~\cite{ren2008} (with full $\betaEK(b)$ attaining the same coefficient $1$ in the joint limit $b/h \to \infty$, $h/\lGC \to 0$, and $\betaEK \to \infty$, $\etaEK \to 100\%$ whenever additionally $b/\lGC \to \infty$). (In regime \textbf{(R-Sym)} with uniform $\psi|_\Sigma = \psi_w > 0$, $S_{\mathrm{eff}} \le 4/\lGC^{\min}$.)
+
+    \item[\textbf{(b)}] \textbf{Two-regime Bikerman steric-crowding law ($a_{\mathrm{ion}} > 0$, counter-ion regime \textbf{(R-Ctr)}):}
+    In regime \textbf{(R-Ctr)} under the standard Bikerman steric-modified PB--PNP constitutive law~\cite{bikerman1942,borukhov1997,kornyshev2007} (chemical potential $\mu_c = k_B T[\ln c_c - \ln(1 - c_c/c_{\max})] + z_c e\phi$ and constant-diffusivity linear transport mobility $\Jvec_c = c_{c,0}\uvec - \frac{D_c c_{c,0}}{k_B T}\nabla(\delta\mu_c)$), with Bjerrum length $\ell_B := e^2/(4\pi\varepsilon k_B T)$ and packing limit $c_{\max} := a_{\mathrm{ion}}^{-3}$ ($\tilde{c}_{\max} := \frac{4\pi z_c^2\ell_B}{a_{\mathrm{ion}}^3}$, $\alpha_s := \tilde{c}_{\max}^{-1}$), define the dimensionless mobile counter-ion density $n(\xvec) := \frac{e^{v(\xvec)}}{1+\alpha_s e^{v(\xvec)}} \le \tilde{c}_{\max}$ solving $\Delta v = n(\xvec)$ and the steric PB-weighted Rayleigh eigenvalue $\LamPB^{\mathrm{steric}}(\Omega) := \sup_{\uvec \in H^1_{\mathrm{div}}(\Omega)\setminus\{\mathbf{0}\},\,\uvec|_\Sigma=\mathbf{0}} \frac{\int_\Omega n(\xvec)|\uvec|^2\dd V}{\int_\Omega |\nabla\uvec|^2\dd V}$ (and its mixed-boundary analog on $V_a$ in~(b3)):
+    \begin{enumerate}
+        \item[(b1)] \emph{Universal steric Poincar\'e ceiling:} On any 3D domain with principal Stokes eigenvalue $\lambda_1^{\mathrm{Stokes}}(\Omega) \ge \lambda_1^{\mathrm{Dir}}(\Omega) > 0$, $\LamPB^{\mathrm{steric}}(\Omega) \le \tilde{c}_{\max}/\lambda_1^{\mathrm{Stokes}}(\Omega) \le \tilde{c}_{\max}/\lambda_1^{\mathrm{Dir}}(\Omega)$ and $\betaEK^{\mathrm{steric}} \le \frac{m}{2z_c^2}\frac{\tilde{c}_{\max}}{\lambda_1^{\mathrm{Stokes}}(\Omega)}$.
+        \item[(b2)] \emph{Sub-saturation preservation vs.\ ultra-high-voltage slit steric thickening:} Whenever $\sup_\Omega \alpha_s e^v \le \theta < 1$, Theorem~\ref{thm:enclosed}'s applicable weighted Rayleigh bounds and derived universal enclosed ceilings persist up to the factor $(1+\theta)$. Conversely, in a slit $(-h,h)$ at strongly counter-ion-enriching wall potential ($v_w - \frac{1}{2}\tilde{c}_{\max}h^2 - \ln\tilde{c}_{\max} \to +\infty$, i.e., large negative $z_c\psi_w$), a uniform condensed steric layer fills the pore and drives $\beta_{\mathrm{migr}}/m \to \frac{1}{6}\tilde{c}_{\max} h^2/z_c^2$, surpassing the point-ion slit benchmark $C_{\mathrm{slit}}/z_c^2$ whenever $\tilde{c}_{\max} h^2 > 6 C_{\mathrm{slit}} \approx 3.98415$ (e.g., $\tilde{c}_{\max} h^2 > 3.985$).
+        \item[(b3)] \emph{Sub-saturation displaced shear-plane cap vs.\ fixed-line-charge exclusion-shell escape:} On radial Kuwabara cells $B_R\setminus\overline{B_a}$ with outer zero-field $v'(R)=0$ in the sub-saturation regime $\sup_\Omega \alpha_s e^v \le \theta < 1$, if the hydrodynamic no-slip shear plane coincides with the outer Helmholtz ion-exclusion radius $r = a_{\mathrm{eff}} \ge a + a_{\mathrm{ion}}/2$ ($\uvec|_{r=a_{\mathrm{eff}}} = \mathbf{0}$), then the split-at-$s_m$ comparison on $B_R\setminus\overline{B_{a_{\mathrm{eff}}}}$ caps radial Kuwabara escape at $\betaEK^{\mathrm{steric}} \le \frac{m}{z_c^2}[\ln(2R/a_{\mathrm{ion}}) + 4(1+\theta)]$ (with zero $(1+\theta)$ penalty on the leading logarithm, finite for fixed $R/a_{\mathrm{ion}}$; ultra-high-voltage saturated Kuwabara cells are governed by the mixed-boundary analog of~(b1) with $\lambda_1^{\mathrm{mix}}$ replacing $\lambda_1^{\mathrm{Dir}}$). Conversely, in a two-region cell where no-slip remains at $r=a$ while mobile ions occupy $[a_{\mathrm{eff}}, R]$ (fixed $0 < a_{\mathrm{eff}} < R$, outer zero-field $v'(R)=0$) separated by an ion-free dielectric exclusion shell $(a, a_{\mathrm{eff}})$ carrying an admissible Bikerman equilibrium of fixed positive mobile line charge $\int_{a_{\mathrm{eff}}}^R r\,n(r)\dd r = 2\xi > 0$ (satisfying the packing feasibility condition $2\xi < \frac{1}{2}\tilde{c}_{\max}(R^2 - a_{\mathrm{eff}}^2)$, and in sub-saturation $\alpha_s e^v \le \theta$ requiring $2\xi \le \frac{\theta}{1+\theta}\frac{\tilde{c}_{\max}}{2}(R^2 - a_{\mathrm{eff}}^2)$; transmitted across $(a,a_{\mathrm{eff}})$ by Gauss's law $r v' = -2\xi$ independently of $a$), the shell shear flow drives $\betaEK(m) = \Theta_{\xi,m}(\ln(a_{\mathrm{eff}}/a)) \to +\infty$ as $a \to 0^+$ (whereas holding physical surface-charge density $|\sigma|$ fixed sends $\xi = O(a) \to 0$ and $\betaEK \to 0$). Meanwhile, on the critical Manning profile of Theorem~\ref{thm:escape}(a2), the dimensionless surface saturation parameter is $\alpha_s e^{v(a)} = \frac{a_{\mathrm{ion}}^3}{2\pi z_c^2\ell_B a^2(1+\ell)^2}$, which remains $\ll 1$ whenever $a(1+\ell) \gg a_{\mathrm{ion}}^{3/2}/\sqrt{2\pi z_c^2\ell_B}$ (e.g., aqueous monovalent nanowires with $a \gtrsim 1\text{ nm}$, $a_{\mathrm{ion}} \le 0.7\text{ nm}$, and $\ell \gtrsim 4.6$).
+    \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We give the five numbered proof steps.
+
+\textbf{Step 1 (Curved-boundary Korn identity for Navier slip).} Integrating $2|\Eten(\uvec)|^2 = |\nabla\uvec|^2 + \nabla\cdot((\uvec\cdot\nabla)\uvec)$ over $\Omega$ yields $2\int_\Omega |\Eten(\uvec)|^2\dd V = \int_\Omega |\nabla\uvec|^2\dd V + \int_\Sigma n_i u_j \partial_j u_i\dd S$. Differentiating $\uvec\cdot\nvec = 0$ tangentially along $\uvec = \uvec_t$ on $\Sigma$ gives $n_i u_j \partial_j u_i = -\mathrm{II}(\uvec_t,\uvec_t)$~\cite{einzel1990}, hence
+\[
+\frac{1}{\mu}\Phi_{\mathrm{visc}}^{(b)} = \int_\Omega |\nabla\uvec|^2\dd V + \int_\Sigma \left(\frac{1}{b} - \mathrm{II}(\hat{\uvec}_t,\hat{\uvec}_t)\right)|\uvec_t|^2\dd S \ge \int_\Omega |\nabla\uvec|^2\dd V + \frac{1}{b_{\mathrm{eff}}}\int_\Sigma |\uvec_t|^2\dd S.
+\]
+
+\textbf{Step 2 (Harmonic lift decomposition).} Decompose $\uvec = \uvec_0 + \uvec_h$, where $\Delta\uvec_h = \mathbf{0}$ in $\Omega$ (periodic on ports), $\uvec_h|_\Sigma = \uvec_t$, and $\uvec_0|_\Sigma = \mathbf{0}$. Green's identity gives $\int_\Omega \nabla\uvec_0 : \nabla\uvec_h\dd V = 0$, so $\int_\Omega |\nabla\uvec|^2\dd V = \int_\Omega |\nabla\uvec_0|^2\dd V + \int_\Omega |\nabla\uvec_h|^2\dd V \ge \int_\Omega |\nabla\uvec_0|^2\dd V$.
+
+\textbf{Step 3 (Subharmonic Green's-identity trace bound).} Since $\Delta\uvec_h = \mathbf{0}$, $\Delta(|\uvec_h|^2) = 2|\nabla\uvec_h|^2 \ge 0$. By the maximum principle, $\phi_{\mathrm{aux}} \ge 0$ in $\Omega$ and $-\partial_n\phi_{\mathrm{aux}} \ge 0$ on $\Sigma$. Green's second identity gives
+\begin{align*}
+\int_\Omega \WPB|\uvec_h|^2\dd V &= \int_\Omega (-\Delta\phi_{\mathrm{aux}})|\uvec_h|^2\dd V \\
+&= -\int_\Omega \phi_{\mathrm{aux}}\Delta(|\uvec_h|^2)\dd V + \int_\Sigma (-\partial_n\phi_{\mathrm{aux}})|\uvec_t|^2\dd S \le S_{\mathrm{eff}}\int_\Sigma |\uvec_t|^2\dd S.
+\end{align*}
+
+\textbf{Step 4 (Zero-loss composition and exact plug-flow attainment).} By the $L^2(\Omega,\WPB\dd V)$ triangle inequality and Steps~1--3:
+\begin{align*}
+\left(\int_\Omega \WPB|\uvec|^2\dd V\right)^{1/2}
+&\le \sqrt{\LamPB^{\mathrm{scal},(0)}}\left(\int_\Omega |\nabla\uvec_0|^2\dd V\right)^{1/2} + \sqrt{b_{\mathrm{eff}}S_{\mathrm{eff}}}\left(\frac{1}{b_{\mathrm{eff}}}\int_\Sigma |\uvec_t|^2\dd S\right)^{1/2}\\
+&\le \left(\LamPB^{\mathrm{scal},(0)} + b_{\mathrm{eff}}S_{\mathrm{eff}}\right)^{1/2}\left(\frac{1}{\mu}\Phi_{\mathrm{visc}}^{(b)}\right)^{1/2}.
+\end{align*}
+Squaring and applying Theorem~\ref{thm:master} Steps~5--6 yields~\eqref{eq:thm4_slip}--\eqref{eq:thm4_slip_ctr}. (In \textbf{(R-Sym)} with uniform $\psi|_\Sigma = \psi_w > 0$, the maximum principle gives $\psi > 0$ in $\Omega$, so $\WPB = 2\kappa^2(\cosh(z\psi)-1) \le 2\kappa^2\sinh(z\psi) = 2\Delta(z\psi)$ implies $0 \le \phi_{\mathrm{aux}} \le 2z(\psi_w-\psi)$ and $S_{\mathrm{eff}} \le 4/\lGC^{\min}$.)
+
+To verify exact plug-flow attainment in the 1D counter-ion slit $(-1,1)$ ($h=1$, $B := b/h$, $e^v = 2\theta^2/\cos^2(\theta x)$, $h/\lGC = \theta\tan\theta$), direct integration of $u_P(x) = \frac{1}{2}(1-x^2)+B$ and $u_{\mathrm{EO}}(x) = 2\ln\frac{\cos(\theta x)}{\cos\theta} + 2B\theta\tan\theta$ yields $L_{11} = \frac{2}{3}(1+3B)$, $C_{\mathrm{oh}} = 4\theta\tan\theta$, and $L_{12} = 4\theta\tan\theta(B + y(\theta))$ with $y(\theta) := \frac{I_1(\theta)}{\theta^2\tan\theta} \in (0,\frac{1}{2})$, whence
+\[
+\frac{\beta_{\mathrm{migr}}}{(m/z_c^2)(b/\lGC)} = \frac{3(B + y(\theta))^2}{B(1+3B)} \longrightarrow 1 \qquad \text{uniformly in } \theta \in (0,\pi/2) \text{ as } B \to \infty.
+\]
+For the full figure of merit $\betaEK = \beta_{\mathrm{migr}}/[1 + \frac{p}{2}(\Delta_{\mathrm{conv}}/C_{\mathrm{oh}})]$, the convective mismatch
+\[
+\Delta_{\mathrm{conv}} := L_{22}^{\mathrm{conv}} - \frac{L_{12}^2}{L_{11}} = \inf_{\alpha\in\R}\left[\int_{-1}^1 (u_{\mathrm{EO}}'-\alpha u_P')^2\dd x + \frac{2}{B}\big(u_{\mathrm{EO}}(1)-\alpha u_P(1)\big)^2\right]
+\]
+evaluated at $\alpha = 2\theta\tan\theta$ cancels the boundary slip term $u_{\mathrm{EO}}(1)-\alpha u_P(1) = 0$ identically, leaving $\Delta_{\mathrm{conv}} \le \int_{-1}^1 [2\theta g(x)]^2\dd x$ where $g(x) := \tan(\theta x) - x\tan\theta$. On $[0,1]$, $g(0)=g(1)=0$ and $0 \le g''(x) = 2\theta^2\sec^2(\theta x)\tan(\theta x) \le 2\theta^3\sec^4\theta$ (since $\tan(\theta x) = \int_0^{\theta x}\sec^2 t\dd t \le \theta\sec^2\theta$). Comparing $g$ with the concave quadratic $\frac{1}{2}M x(1-x)$ ($M := 2\theta^3\sec^4\theta$) gives $|g(x)| \le \frac{1}{8}M = \frac{1}{4}\theta^3\sec^4\theta$ on $[0,1]$ (and by oddness on $[-1,1]$). Hence, for every $\theta \in (0,\pi/2)$ and every $B > 0$,
+\[
+\Delta_{\mathrm{conv}} \le 4\theta^2\cdot 2\left(\frac{1}{4}\theta^3\sec^4\theta\right)^2 = \frac{1}{2}\theta^8\sec^8\theta, \qquad
+\frac{\Delta_{\mathrm{conv}}}{C_{\mathrm{oh}}} \le \frac{\theta^6\sec^8\theta}{8} \longrightarrow 0
+\]
+as $\theta \to 0^+$ \emph{uniformly in all $B > 0$} (using $C_{\mathrm{oh}} = 4\theta\tan\theta \ge 4\theta^2$). Consequently, the ratio $\betaEK / [(m/z_c^2)(b/\lGC)]$ tends to $1$ in the joint limit $B \to \infty$, $\theta \to 0^+$, and whenever additionally $b/\lGC = B\theta\tan\theta \to \infty$ we obtain $\betaEK \to \infty$ and $\etaEK \to 100\%$.
+
+\textbf{Step 5 (Proof of Part~(b)).} Since $W_{\mathrm{PB}}^{\mathrm{steric}} \le \tilde{c}_{\max}$, the Stokes/Dirichlet Poincar\'e inequality gives~(b1). In a slit $(-h,h)$, $v'' \le \tilde{c}_{\max}$ gives $v(x) \ge v_w - \frac{1}{2}\tilde{c}_{\max}(h^2 - x^2) \ge v_w - \frac{1}{2}\tilde{c}_{\max}h^2$, so when $v_w - \frac{1}{2}\tilde{c}_{\max}h^2 - \ln\tilde{c}_{\max} \to +\infty$ we have $\alpha_s e^{v(x)} \to +\infty$ uniformly on $(-h,h)$, driving $c_+ \to c_{\max}$ uniformly with $L_{11}=\frac{2}{3}h^3$, $L_{12}=\tilde{c}_{\max}\frac{2}{3}h^3$, $C_{\mathrm{oh}}=2h\tilde{c}_{\max}$, and $\beta_{\mathrm{migr}}/(m/z_c^2) \to \frac{1}{6}\tilde{c}_{\max}h^2$; in sub-saturation $\alpha_s e^v \le \theta < 1$, $\tilde{v}:=v-\ln(1+\theta)$ satisfies $\Delta\tilde{v} = \frac{e^v}{1+\alpha_s e^v} \ge e^{\tilde{v}}$, so comparison gives $e^v \le (1+\theta)e^{v_{\max}}$, proving~(b2).
+
+For~(b3) with displaced shear plane $\uvec|_{r=a_{\mathrm{eff}}} = \mathbf{0}$ ($\ell_{\mathrm{eff}} := \ln(R/a_{\mathrm{eff}})$), if $w'(-\ell_{\mathrm{eff}}) \ge 0$ (the sub-Manning branch, where no interior zero $s_m$ exists), Theorem~\ref{thm:escape} Step~1 directly gives $\int_{-\ell_{\mathrm{eff}}}^0 \frac{e^w}{1+\alpha_s e^v}f^2\dd s \le 2\ell_{\mathrm{eff}}\int_{-\ell_{\mathrm{eff}}}^0 (f')^2\dd s$. Otherwise ($w'(-\ell_{\mathrm{eff}}) < 0$, unique zero $s_m \in (-\ell_{\mathrm{eff}}, 0)$), on $[s_m,0]$ we retain $\int_{s_m}^0 \frac{e^w}{1+\alpha_s e^v}\dd s = w'(0) - w'(s_m) \le 2$ with zero $(1+\theta)$ factor. On $[-\ell_{\mathrm{eff}}, s_m]$ (length $d := s_m + \ell_{\mathrm{eff}} > 0$), $\tilde{w} := w - \ln(1+\theta)$ satisfies $\tilde{w}'' \ge e^{\tilde{w}}$ and $\tilde{w}'(s_m) = 0$. Compare $\tilde{w}$ against the explosive mixed-boundary barrier
+\[
+\overline{w}(s) := \ln\frac{\pi^2}{2d^2\cos^2\!\left(\frac{\pi(s-s_m)}{2d}\right)}, \qquad s \in (-\ell_{\mathrm{eff}}, s_m],
+\]
+which solves $\overline{w}'' = e^{\overline{w}}$ with $\overline{w}'(s_m) = 0$ and $\overline{w}(s) \to +\infty$ as $s \to -\ell_{\mathrm{eff}}^+$. The difference $\delta(s) := \tilde{w}(s) - \overline{w}(s)$ obeys $\delta'(s_m) = 0$, $\delta(s) \to -\infty$ as $s \to -\ell_{\mathrm{eff}}^+$, and $\delta''(s) \ge e^{\tilde{w}(s)} - e^{\overline{w}(s)} > 0$ on $\{\delta > 0\}$. Hence $\delta$ can attain neither a positive interior maximum on $(-\ell_{\mathrm{eff}}, s_m)$ (where $\delta'' \le 0$) nor a positive maximum at $s_m$ (where $\delta'(s_m)=0$ and $\delta''(s_m)>0$ would force a strict local minimum, contradicting $\delta(-\ell_{\mathrm{eff}}^+)=-\infty$ via an interior positive maximum). Therefore $\tilde{w}(s) \le \overline{w}(s)$ everywhere on $(-\ell_{\mathrm{eff}}, s_m]$, whence $e^{w(s)} \le (1+\theta)e^{\overline{w}(s)}$. Applying the trigonometric Hardy ground state $g(s) := \sqrt{\cos(\frac{\pi(s-s_m)}{2d})}$ ($-g''/g \ge \frac{1}{8}e^{\overline{w}}$, $f(-\ell_{\mathrm{eff}})=0$, $g'(s_m)=0$) yields $\int_{-\ell_{\mathrm{eff}}}^{s_m} \frac{e^w}{1+\alpha_s e^v} f^2\dd s \le 8(1+\theta)\int_{-\ell_{\mathrm{eff}}}^{s_m}(f')^2\dd s$ and $\LamPB^{\mathrm{steric}} \le 2\ln(R/a_{\mathrm{eff}}) + 8(1+\theta)$.
+
+Conversely, in the two-region exclusion-shell construction (no-slip at $r=a$, fixed $0 < a_{\mathrm{eff}} < R$, ion-free shell $(a,a_{\mathrm{eff}})$ carrying an admissible Bikerman equilibrium on $[a_{\mathrm{eff}}, R]$ of fixed positive mobile line charge $\int_{a_{\mathrm{eff}}}^R r\,n(r)\dd r = 2\xi > 0$ obeying the packing feasibility bound $2\xi < \frac{1}{2}\tilde{c}_{\max}(R^2 - a_{\mathrm{eff}}^2)$, transmitted across $(a,a_{\mathrm{eff}})$ via Gauss's law $r v' = -2\xi$ so the equilibrium on $[a_{\mathrm{eff}},R]$ is independent of $a$), solving $-(r u_P')' = r$ and $-(r u_{\mathrm{EO}}')' = r\,n(r)\mathbf{1}_{[a_{\mathrm{eff}},R]}$ with $u_P(a)=u_{\mathrm{EO}}(a)=0$ and $u_P'(R)=u_{\mathrm{EO}}'(R)=0$ gives $u_P(r) = \frac{R^2}{2}\ln(r/a) - \frac{r^2-a^2}{4}$ on $[a,R]$ and $u_{\mathrm{EO}}'(r) = 2\xi/r$ on $(a,a_{\mathrm{eff}})$. Testing $\alpha = 4\xi/R^2$ gives $u_{\mathrm{EO}}' - \alpha u_P' = 2\xi r/R^2$ on $(a,a_{\mathrm{eff}})$ (energy $\le \xi^2 a_{\mathrm{eff}}^4/R^4$) and $a$-independent energy on $[a_{\mathrm{eff}},R]$, so $B - A = O(1)$, while $L_{11} = \frac{R^4}{4}\ln(a_{\mathrm{eff}}/a) + O(1)$, $L_{12} = R^2\xi\ln(a_{\mathrm{eff}}/a) + O(1)$, and $C_{\mathrm{oh}} = 2\xi$, yielding $\betaEK(m) = \frac{(m/z_c^2)\xi\ln(a_{\mathrm{eff}}/a) + O(1)}{1 + \frac{m}{4z_c^2}\frac{B-A}{\xi}} \to +\infty$ as $a \to 0^+$. Finally, on Theorem~\ref{thm:escape}(a2)'s critical Manning profile $e^{v(a)} = 2/[a^2(1+\ell)^2]$, substituting $\alpha_s = a_{\mathrm{ion}}^3/(4\pi z_c^2\ell_B)$ yields $\alpha_s e^{v(a)} = a_{\mathrm{ion}}^3/[2\pi z_c^2\ell_B a^2(1+\ell)^2] \ll 1$ whenever $a(1+\ell) \gg a_{\mathrm{ion}}^{3/2}/\sqrt{2\pi z_c^2\ell_B}$, completing~(b3).
+\end{proof}
+
+\section{Exact 3D \texorpdfstring{$3\times 3$}{3x3} Onsager Electrokinetic--Osmotic and Electroviscous Matrix Laws}\label{sec:onsager3x3}
+
+Consider now the full three-port thermodynamic force triple $\Xvec = (\Delta P, \Delta V, \Delta\mu_s)^T$ in regime \textbf{(R-Sym)} (arbitrary 3D domain $\Omega$, equal or unequal $D_+, D_- > 0$, arbitrary $\sigma(\xvec)$, arbitrary $\kappa > 0$), extending the 1D space-charge formalism of Peters et al.~\cite{peters2016} (and general multiport linear-response optimization~\cite{jiang2014}) to arbitrary 3D porous media. Partition the symmetric positive-definite $3\times 3$ Onsager matrix mapping $\Xvec \mapsto (Q, I, J_s^{\mathrm{ex}})^T$ into the mechanical port ($1$) and the $2\times 2$ electrochemical--osmotic block ($e = \{2,3\}$):
+\begin{equation}\label{eq:L3_partition}
+\Lmat^{(3)} = \begin{pmatrix} L_{11} & \bvec^T \\ \bvec & \Mmat_{ee} \end{pmatrix}, \qquad
+\bvec = \begin{pmatrix} L_{12} \\ L_{13} \end{pmatrix}, \qquad
+\Mmat_{ee} = \begin{pmatrix} L_{22} & L_{23} \\ L_{23} & L_{33} \end{pmatrix}.
+\end{equation}
+Let $L_{11}^{(0)}$ denote the uncharged pure-Stokes hydraulic conductance ($\sigma \equiv 0$), let $\Mmat_{ee}^{(0)}$ denote the stagnant-fluid ($\uvec \equiv \mathbf{0}$) purely diffusive/migrative $2\times 2$ conductance matrix, let $L_{11}^{\mathrm{open}} := L_{11} - \bvec^T\Mmat_{ee}^{-1}\bvec$ denote the fully open-circuit hydraulic conductance ($I = J_s^{\mathrm{ex}} = 0$), and let $\gamma := \frac{\mamb}{2z^2}\LamPB(\Omega,\psi)$ be the parameter of Theorem~\ref{thm:master}.
+
+\begin{theorem}[Exact 3D $3\times 3$ Onsager Matrix and Electroviscous Laws]\label{thm:onsager3x3}
+Under the hypotheses of Theorem~\ref{thm:master} (longitudinally percolating $\Omega$, bounded $\psi \in C^2(\Omega)\cap L^\infty(\Omega)$, guaranteeing $\Lmat^{(3)} \succ 0$ and $\Mmat_{ee}^{(0)} \succ 0$) in regime \textbf{(R-Sym)}:
+\begin{enumerate}
+    \item[\textbf{(a)}] \textbf{Joint net mechanical-to-(electric + osmotic) and pure PRO / diffusio-osmotic ceiling:} Over admissible mechanical power-generation loads ($P_{\mathrm{in}} = Q\Delta P > 0$, net electrochemical output $P_{\mathrm{out}}^{\mathrm{net}} := -(I\Delta V + J_s^{\mathrm{ex}}\Delta\mu_s) > 0$),
+    \begin{align}\label{eq:thm5_do}
+    \beta_{\mathrm{DO}} &:= \frac{L_{13}^2}{L_{11} L_{33} - L_{13}^2} \le \beta_{3\times 3}^{\mathrm{mech}} := \frac{\bvec^T\Mmat_{ee}^{-1}\bvec}{L_{11} - \bvec^T\Mmat_{ee}^{-1}\bvec} \le \gamma, \\
+    \eta_{\mathrm{PRO/DO}} &\le \eta_{3\times 3}^{\mathrm{net}} = \frac{\sqrt{1+\beta_{3\times 3}^{\mathrm{mech}}}-1}{\sqrt{1+\beta_{3\times 3}^{\mathrm{mech}}}+1} \le \frac{\sqrt{1+\gamma} - 1}{\sqrt{1+\gamma} + 1}, \nonumber
+    \end{align}
+    where $\beta_{3\times 3}^{\mathrm{mech}}$ bounds net combined output (allowing one electrochemical port to supply and the other to extract power) and hence upper-bounds both individual single-port outputs ($\betaEK$, $\beta_{\mathrm{DO}}$) and any simultaneously nonnegative two-port extraction; if $\bvec = \mathbf{0}$ or $\gamma = 0$, all mechanical figures of merit vanish.
+    \item[\textbf{(b)}] \textbf{Exact 3D $2\times 2$ L\"owner matrix sandwich for osmotic--electric conductance:} In the positive-semidefinite L\"owner order on $\R^{2\times 2}$,
+    \begin{equation}\label{eq:thm5_loewner}
+    \Mmat_{ee}^{(0)} \preceq \Mmat_{ee} \preceq (1+\gamma)\,\Mmat_{ee}^{(0)}.
+    \end{equation}
+    \item[\textbf{(c)}] \textbf{Exact 3D electroviscous retardation ceiling (short-circuit and fully open-circuit):} For fully open ports ($I = J_s^{\mathrm{ex}} = 0$, with single-port open-circuit $I=0, \Delta\mu_s=0$ lying intermediate between $L_{11}^{\mathrm{open}}$ and $L_{11}$),
+    \begin{equation}\label{eq:thm5_electrovisc}
+    \frac{1}{1+\gamma}\,L_{11}^{(0)} \le L_{11}^{\mathrm{open}} \le L_{11} \le L_{11}^{(0)}, \qquad \text{i.e.,} \qquad \frac{\mu_{\mathrm{app}}}{\mu} := \frac{L_{11}^{(0)}}{L_{11}^{\mathrm{open}}} \le 1 + \gamma.
+    \end{equation}
+    \item[\textbf{(d)}] \textbf{Zero-pressure hydrodynamic dissipation bound:} For any $(\Delta V, \Delta\mu_s)$ at $\Delta P = 0$, $\Phi_{\mathrm{visc}} \le \gamma\,\Phi_{\mathrm{diff}}$.
+\end{enumerate}
+\emph{Axial Kuwabara mixed-boundary extension:} On an axial cylindrical Kuwabara cell $\omega = B_R\setminus\overline{B_a}$ with inner no-slip $u|_{\partial B_a}=0$, natural outer zero-stress $\partial_r u|_{\partial B_R}=0$, outer zero-flux $\partial_r\psi|_{\partial B_R} = \partial_r\delta\mu_i|_{\partial B_R} = 0$, and bounded equilibrium $\psi \in C^2(\omega)\cap L^\infty(\omega)$ in regime \textbf{(R-Sym)}, all four statements~(a)--(d) hold identically over the mixed-boundary velocity space $V_a = \{u \in H^1(\omega) : u|_{\partial B_a} = 0\}$ with $\gamma$ replaced by $\gamma^{\mathrm{mix}} := \frac{\mamb}{2z^2}\LamPB^{\mathrm{mix}}(\omega,\psi)$.
+\end{theorem}
+
+\begin{remark}[Reverse electrodialysis (RED) is not capped by $\gamma$]\label{rem:red}
+At $\Delta P = 0$, pure salinity-to-electricity RED efficiency $\eta_{\mathrm{RED}} = \sup \{(-I\Delta V)/(J_s^{\mathrm{ex}}\Delta\mu_s) : J_s^{\mathrm{ex}}\Delta\mu_s > 0,\,-I\Delta V > 0\}$ (taken as $0$ by convention when $L_{23}=0$ and the admissible set is empty) is \emph{not} capped below unity by $\gamma$: as the normalized electrochemical--osmotic coupling $L_{23}^2/(L_{22}L_{33}) \to 1$ in an ideal Donnan-selective pore ($c_- \to 0$), $\eta_{\mathrm{RED}} \to 1$ even in a stagnant fluid ($\uvec \equiv \mathbf{0}$). Rather, Theorem~\ref{thm:onsager3x3}(b) proves that hydrodynamic convection amplifies every quadratic form $\mathbf{x}_e^T\Mmat_{ee}\mathbf{x}_e$ (total osmotic--electric dissipation and diagonal conductances) by at most the universal factor $1+\gamma$ over stagnant diffusion $\mathbf{x}_e^T\Mmat_{ee}^{(0)}\mathbf{x}_e$ (note that L\"owner order bounds quadratic forms rather than individual off-diagonal entries $L_{23}$).
+\end{remark}
+
+\begin{proof}
+We proceed in four numbered steps.
+
+\textbf{Step 1 (Exact $3\times 3$ bulk-salt cancellation).} Repeating Theorem~\ref{thm:master} Steps~2--3 with $\Delta\tilde{p} = \Delta P - c_\infty\Delta\mu_s$ and $\Delta\mu_\pm = \pm z e\Delta V + \frac{1}{2}\Delta\mu_s$, the bulk term $\int_\Omega \uvec\cdot\nabla(\delta\mu_+ + \delta\mu_-)\dd V = -Q\Delta\mu_s$ cancels $c_\infty Q\Delta\mu_s$ identically in both balances when expressed via the excess coupling $C_{\mathrm{ex}}(\uvec,\delta\mu) := \sum_{i=\pm}\int_\Omega (c_{i,0} - c_\infty)\,\uvec\cdot\nabla(\delta\mu_i)\dd V$:
+\[
+Q\Delta P = \Phi_{\mathrm{visc}} + C_{\mathrm{ex}}, \qquad I\Delta V + J_s^{\mathrm{ex}}\Delta\mu_s = \Phi_{\mathrm{diff}} - C_{\mathrm{ex}}, \qquad |C_{\mathrm{ex}}(\uvec,\delta\mu)| \le \sqrt{\gamma\,\Phi_{\mathrm{visc}}(\uvec)\Phi_{\mathrm{diff}}(\delta\mu)}.
+\]
+
+\textbf{Step 2 (Proof of~(a)).} Maximizing $P_{\mathrm{out}}^{\mathrm{net}}/P_{\mathrm{in}} = -(I\Delta V + J_s^{\mathrm{ex}}\Delta\mu_s)/(Q\Delta P)$ over admissible loads ($Q\Delta P > 0$, $P_{\mathrm{out}}^{\mathrm{net}} > 0$) with $\mathbf{x}_e = (\Delta V,\Delta\mu_s)^T$ gives $(\sqrt{1+\beta_{3\times 3}^{\mathrm{mech}}}-1)/(\sqrt{1+\beta_{3\times 3}^{\mathrm{mech}}}+1)$ (attained along $\mathbf{x}_e \propto -\Mmat_{ee}^{-1}\bvec$ when $\bvec\neq\mathbf{0}$), while Step~1 and Theorem~\ref{thm:master} Step~6 bound the same ratio by $(\sqrt{1+\gamma}-1)/(\sqrt{1+\gamma}+1)$. Hence $\beta_{3\times 3}^{\mathrm{mech}} \le \gamma$; since $\Mmat_{ee} \succ 0$, Schur positivity yields $\bvec^T\Mmat_{ee}^{-1}\bvec - L_{13}^2/L_{33} = (L_{33}L_{12} - L_{23}L_{13})^2/(L_{33}\det\Mmat_{ee}) \ge 0$ and hence $\beta_{\mathrm{DO}} \le \beta_{3\times 3}^{\mathrm{mech}} \le \gamma$.
+
+\textbf{Step 3 (Proof of~(d) and~(b)).} Setting $\Delta P = 0$ in Step~1 gives $\Phi_{\mathrm{visc}} = -C_{\mathrm{ex}} \le \sqrt{\gamma\Phi_{\mathrm{visc}}\Phi_{\mathrm{diff}}} \Rightarrow \Phi_{\mathrm{visc}} \le \gamma\Phi_{\mathrm{diff}}$, proving~(d). For fixed $\mathbf{x}_e = (\Delta V,\Delta\mu_s)^T$ at $\Delta P = 0$, the exact saddle functional $\mathcal{J}(\delta\mu,\uvec) := \Phi_{\mathrm{diff}}(\delta\mu) - 2 C_{\mathrm{ex}}(\uvec,\delta\mu) - \Phi_{\mathrm{visc}}(\uvec)$ maximizes over $\uvec$ at the Stokes response $\uvec^*(\delta\mu)$ to give the strictly convex reduced functional $\widetilde{\mathcal{J}}(\delta\mu) = \Phi_{\mathrm{diff}}(\delta\mu) + \Phi_{\mathrm{visc}}(\uvec^*(\delta\mu))$, whose minimum over $[\delta\mu] = \mathbf{x}_e$ is $\mathbf{x}_e^T\Mmat_{ee}\mathbf{x}_e$. Since $0 \le \Phi_{\mathrm{visc}}(\uvec^*(\delta\mu)) \le \gamma\Phi_{\mathrm{diff}}(\delta\mu)$ for every $\delta\mu$, testing $\widetilde{\mathcal{J}}$ at the exact solution and at the stagnant minimizer $\delta\mu^{(0)}$ yields $\mathbf{x}_e^T\Mmat_{ee}^{(0)}\mathbf{x}_e \le \mathbf{x}_e^T\Mmat_{ee}\mathbf{x}_e \le (1+\gamma)\mathbf{x}_e^T\Mmat_{ee}^{(0)}\mathbf{x}_e$ for all $\mathbf{x}_e \in \R^2$, proving~\eqref{eq:thm5_loewner}.
+
+\textbf{Step 4 (Proof of~(c)).} At $\Delta P = 1$ with open ports ($I = J_s^{\mathrm{ex}} = 0$), minimizing $\Phi_{\mathrm{diff}}(\delta\mu) - 2 C_{\mathrm{ex}}(\uvec,\delta\mu)$ over unconstrained $\delta\mu$ (free jumps) solves the open-port NP equation and yields $-\Phi_{\mathrm{diff}}(\delta\mu^*(\uvec)) \in [-\gamma\Phi_{\mathrm{visc}}(\uvec), 0]$. Maximizing $2Q(\uvec) - \Phi_{\mathrm{visc}}(\uvec) - \Phi_{\mathrm{diff}}(\delta\mu^*(\uvec))$ over $\uvec \in H^1_{\mathrm{div}}(\Omega)$ ($\uvec|_\Sigma = \mathbf{0}$) equals $L_{11}^{\mathrm{open}}$, whence
+\[
+\frac{1}{1+\gamma}\,L_{11}^{(0)} = \max_{\uvec}\big[2Q(\uvec) - (1+\gamma)\Phi_{\mathrm{visc}}(\uvec)\big] \le L_{11}^{\mathrm{open}} \le L_{11} \le \max_{\uvec}\big[2Q(\uvec) - \Phi_{\mathrm{visc}}(\uvec)\big] = L_{11}^{(0)}.
+\]
+For the axial Kuwabara mixed-boundary extension on $\omega = B_R\setminus\overline{B_a}$ over $V_a = \{u \in H^1(\omega) : u|_{\partial B_a} = 0\}$, inner no-slip $u|_{\partial B_a}=0$ supplies $H^1$-coercivity on $V_a$ while natural outer zero-stress ($\partial_r u|_{\partial B_R}=0$) and outer zero-flux ($\partial_r\delta\mu_i|_{\partial B_R}=0$) eliminate all outer boundary integrals in the Stokes and Nernst--Planck power balances identically; hence Steps~1--4 hold verbatim over $V_a$ with $\LamPB^{\mathrm{mix}}$ and $\gamma^{\mathrm{mix}} := \frac{\mamb}{2z^2}\LamPB^{\mathrm{mix}}(\omega,\psi)$.
+\end{proof}
+
+\section{Numerical Verification, Direct 3D Coupled Simulations, and Experimental Benchmarks}\label{sec:numerics}
+
+\subsection{Aqueous Electrolytes and Enclosed vs.\ Fibrous Experimental Benchmarks}
+Table~\ref{tab:electrolytes} evaluates our exact bulk electrolyte numbers $m_+ = \frac{2\varepsilon V_T^2}{\mu D_+}$ and $\mamb = \frac{2\varepsilon V_T^2}{\mu \Damb}$ (at $T = 298.15\text{ K}$, $P = 1\text{ atm}$, $\varepsilon_r = 78.38$~\cite{archer1990}, $\mu = 0.8900\text{ mPa}\cdot\text{s}$~\cite{huber2009}, $V_T = k_B T/e = 25.6926\text{ mV}$, infinite-dilution ionic diffusivities from Van\'ysek~\cite{vanysek2014}) across ten aqueous electrolytes for negatively charged walls (cation counter-ion), together with exact full 1D symmetric counter-ion slit no-slip efficiency ceilings
+\begin{equation}\label{eq:slit_full_beta}
+\betaEK^{\mathrm{slit}}(p) = \sup_{\theta\in(0,\pi/2)} \frac{3 p I_1(\theta)^2}{\theta^3\tan\theta + p\big[\theta^3(\tan\theta-\theta) - 3 I_1(\theta)^2\big]} = \sup_{\theta\in(0,\pi/2)} \frac{p\,F_{\mathrm{slit}}(\theta)}{1 + p\big[1 - \frac{\theta}{\tan\theta} - F_{\mathrm{slit}}(\theta)\big]},
+\end{equation}
+where $I_1(\theta) := \int_0^\theta s\tan s\dd s$ and $p := m_+/z_+^2$, together with Theorem~\ref{thm:enclosed}(a1)'s universal simply-connected bounds. Here exact linear $p = m_+/z_+^2$ proportionality holds for the migration objective ($\beta_{\mathrm{migr,max}} = p C_{\mathrm{slit}}$) and the universal ceiling $4p$, whereas the full conversion objective~\eqref{eq:slit_full_beta} has a $p$-dependent convective denominator (e.g., at $p=1$, $\betaEK^{\mathrm{slit}}(1) = 0.59567$ versus $\beta_{\mathrm{migr,max}}(1) = 0.66403$), and the efficiency $\eta_{\max} = (\sqrt{1+\beta}-1)/(\sqrt{1+\beta}+1)$ in Table~\ref{tab:electrolytes} applies the further nonlinear conversion map. Even so, the $1/z_+^2$ reduction in $p$ cuts the full slit efficiency ceiling to $5.19\%$ for divalent $\mathrm{Mg}^{2+}$ and $2.83\%$ for trivalent $\mathrm{La}^{3+}$. (On positively charged walls where $\mathrm{Cl}^-$ is the counter-ion, $m_- = 0.507$ yields a full slit ceiling of $6.86\%$ independent of cation valence.)
+
+\begin{table}[t]
+\centering
+\caption{Aqueous electrolyte transport constants at $298.15\text{ K}$ ($1\text{ atm}$, evaluated from the tabulated 3-decimal infinite-dilution CRC $D_\pm$ values~\cite{vanysek2014}; $\varepsilon_r$ from~\cite{archer1990}, $\mu$ from~\cite{huber2009}) and exact enclosed no-slip ceilings for negatively charged walls (cation counter-ion; Theorem~\ref{thm:enclosed}). Full slit $\eta_{\max}$ evaluates~\eqref{eq:slit_full_beta} including exact convective conductance $L_{22}^{\mathrm{conv}}$; universal upper bounds $4m_+/z_+^2$ are rounded outward.}
+\label{tab:electrolytes}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Electrolyte & $z_+ : z_-$ & $D_+$ ($10^{-9}\text{ m}^2/\text{s}$) & $D_-$ ($10^{-9}\text{ m}^2/\text{s}$) & $m_+$ & $\mamb$ & Full slit $\eta_{\max}$ & Thm.~\ref{thm:enclosed}(a1) $\frac{4m_+}{z_+^2}$ \\
+\midrule
+TEACl & $1{:}1$ & $0.868$ & $2.032$ & $1.186$ & $0.846$ & $13.13\%$ & $\le 4.745$ \\
+LiCl  & $1{:}1$ & $1.029$ & $2.032$ & $1.000$ & $0.754$ & $11.63\%$ & $\le 4.002$ \\
+NaCl  & $1{:}1$ & $1.334$ & $2.032$ & $0.772$ & $0.639$ & $9.59\%$ & $\le 3.087$ \\
+KCl   & $1{:}1$ & $1.957$ & $2.032$ & $0.526$ & $0.516$ & $7.07\%$ & $\le 2.105$ \\
+CsCl  & $1{:}1$ & $2.056$ & $2.032$ & $0.501$ & $0.504$ & $6.79\%$ & $\le 2.003$ \\
+HCl   & $1{:}1$ & $9.311$ & $2.032$ & $0.111$ & $0.309$ & $1.75\%$ & $\le 0.443$ \\
+$\mathrm{MgCl}_2$ & $2{:}1$ & $0.706$ & $2.032$ & $1.458$ & ---     & $5.19\%$ & $\le 1.459$ \\
+$\mathrm{CaCl}_2$ & $2{:}1$ & $0.792$ & $2.032$ & $1.300$ & ---     & $4.70\%$ & $\le 1.300$ \\
+$\mathrm{MgSO}_4$ & $2{:}2$ & $0.706$ & $1.065$ & $1.458$ & $1.212$ & $5.19\%$ & $\le 1.459$ \\
+$\mathrm{LaCl}_3$ & $3{:}1$ & $0.619$ & $2.032$ & $1.663$ & ---     & $2.83\%$ & $\le 0.740$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:experiments} places ten published experimental and theoretical benchmarks in physical context alongside our theorems and names the type of each comparison (\emph{limit}, \emph{estimate}, \emph{context}, \emph{scale}; complex porous glass and large-gradient osmotic experiments provide physical context rather than formal verification of asymptotic hypotheses). The rectangular $75\text{ nm}$ silica nanochannel of van der Heyden et al.~\cite{vanderheyden2007} directly tests the enclosed no-slip slit regime and attains a peak efficiency of $3.2\%$ (Fig.~3 and text of~\cite{vanderheyden2007}, reported as $\sim 3\%$ in the abstract; low-salt mean $2.8\% \pm 0.5\%$, with the $3.2\%$ peak reaching $45.2\%$ and the $2.8\%$ mean reaching $39.6\%$ of the exact KCl slit ceiling $7.07\%$, and Stern-layer conductance is a consistent explanation of the remainder), while microporous glass filters~\cite{yang2003} ($10$--$16\,\mu\mathrm{m}$ pores; measured streaming currents $\sim 760\text{ nA}$ in DI water and $\sim 1500\text{ nA}$ in tap water, with modeled Section~5 efficiency peaking near $0.043\%$) and glass plugs~\cite{olthuis2005} ($1.0$--$1.6\,\mu\mathrm{m}$ pores, $\sim 20\text{ nW}$ at $1\text{ atm}$, qualitative efficiency far below $1\%$) lie far below the planar-slit benchmark. In stark contrast, the charged nanoporous nitrocellulose/sulfonated-polystyrene (NC/SPS) membrane of Haldrup et al.~\cite{haldrup2015} reports an inferred intrinsic maximum efficiency of $46\% \pm 1.5\%$ ($44.5\%$--$47.5\%$) in $10^{-4}\text{ M}$ LiCl ($\beta \approx 6.31$)---$3.95\times$ above the $11.63\%$ planar-slit no-slip benchmark, exceeding the 2D counter-ion no-slip ceiling ($38.2\%$, Theorem~\ref{thm:enclosed}(a1)--(a2)), overlapping the 2D convex symmetric-salt ceiling ($45.2\%$, Theorem~\ref{thm:enclosed}(a3)) within experimental uncertainty, and sitting below the non-convex 2D simply connected bound ($52.7\%$, Theorem~\ref{thm:enclosed}(a4)) and the 3D $\Delta d_\Sigma \le 0$ ceilings ($65.1\%$--$71.8\%$, Theorem~\ref{thm:enclosed}(b)). Within continuum PB--Stokes theory, surpassing the planar-slit benchmark so strongly is consistent with open fibrous pore geometry (Theorem~\ref{thm:escape}), interfacial slip (Theorem~\ref{thm:slip_steric}(a)), and/or non-ideal membrane transport beyond bare 1D slit PB (and does not by itself isolate a single escape mechanism).
+
+\begin{table}[t]
+\centering
+\caption{Physical context comparing published experimental EKEC, hydrodynamic slip, and osmotic nanopore benchmarks against Theorems~\ref{thm:enclosed}--\ref{thm:onsager3x3}.}
+\label{tab:experiments}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}P{0.17\textwidth}P{0.2\textwidth}P{0.125\textwidth}P{0.215\textwidth}P{0.085\textwidth}P{0.1\textwidth}@{}}
+\toprule
+Study & System / Scale & Electrolyte & Reported Metric & Theorem & Comparison \\
+\midrule
+Yang et al.~\cite{yang2003} & Porous glass ($10$--$16\,\mu\mathrm{m}$) & DI / tap water & $\sim 760 / 1500\text{ nA}$ (mod.\ $\le 0.043\%$) & Thm.~\ref{thm:enclosed} & context \\
+Olthuis et al.~\cite{olthuis2005} & Glass plug ($1.0$--$1.6\,\mu\mathrm{m}$) & $1\text{ mM}$ KCl & $\sim 20\text{ nW}$ (eff.\ far $< 1\%$) & Thm.~\ref{thm:enclosed} & context \\
+van der Heyden et al.~\cite{vanderheyden2007} & $75\text{ nm}$ silica slit & Dilute KCl & Peak $3.2\%$ (mean $2.8\pm 0.5\%$) & Thm.~\ref{thm:enclosed} & limit \\
+van der Heyden et al.~\cite{vanderheyden2006} & 1D PB--Stokes slit & Dilute LiCl & $\eta \approx 12\%$ (Eq.~16; exact $11.63\%$) & Thm.~\ref{thm:enclosed} & limit \\
+Haldrup et al.~\cite{haldrup2015} & NC/SPS network ($\sim 11\text{ nm}$) & $10^{-4}\text{ M}$ LiCl & $\eta = 46 \pm 1.5\%$ ($3.95\times$ slit) & Thm.~\ref{thm:escape}, \ref{thm:slip_steric} & estimate \\
+Secchi et al.~\cite{secchi2016} & CNT ($R \approx 15\text{ nm}$) & Water & $b \approx 300\text{ nm}$ ($b/R \approx 20$) & Thm.~\ref{thm:slip_steric}(a) & estimate \\
+Secchi et al.~\cite{secchi2016} & BNNT control ($R \approx 20\text{ nm}$) & Water & Negligible measured slip & Thm.~\ref{thm:enclosed}, \ref{thm:slip_steric} & context \\
+Xie et al.~\cite{xie2018} & Graphene ($24$--$124\text{ nm}$) & Water & $b \in [0,200]\text{ nm}$ (med.\ $16 / 7\text{ nm}$) & Thm.~\ref{thm:slip_steric}(a) & estimate \\
+Siria et al.~\cite{siria2013} & Single BNNT ($R=40\text{ nm}$, $L=1250\text{ nm}$) & KCl $1\text{ M}/1\text{ mM}$ & $\sim 4\text{ kW/m}^2$ osmotic & Thm.~\ref{thm:onsager3x3} & scale \\
+Feng et al.~\cite{feng2016} & Single-layer $\mathrm{MoS}_2$ ($10\text{ nm}$) & KCl gradient & $\le 10^6\text{ W/m}^2$ (30\%-por.\ extrap.) & Thm.~\ref{thm:onsager3x3} & scale \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Direct 2D/3D Numerical Verification, Bikerman Steric Cutoff, and 3D Coupled Suite}
+Appendix~\ref{app:numerics} describes the grids, the acceptance thresholds and the residuals of all numerical solutions.
+
+While the analytical planar slit attains $C_{\mathrm{slit}} \approx 0.664025$, all other resolved enclosed 1D/2D migration benchmarks---circular capillaries ($C_{\mathrm{cyl}} \approx 0.541818$), stretched-grid 2D squares ($0.507329$), and five finite-salt enclosed concentric annuli down to $a/R = 10^{-4}$ (all $\le 0.660535$, Figure~\ref{fig:dichotomy}a; informative finite-salt numerical benchmarks lying well below the counter-ion Theorem~\ref{thm:enclosed}(a2) ceiling)---remain strictly below $C_{\mathrm{slit}}$. Separately, across all five direct 3D coupled enclosed ducts in Suite~1A (straight square, strictly enclosed wavy constricted, wavy patchy-potential LiCl with $D_+ \neq D_-$, wavy bipolar-potential, and non-convex baffled duct; Table~\ref{tab:gpu3d}, Figure~\ref{fig:gpu3d}), every case satisfies the numerical 3D comparisons $\betaEK \le \beta_{3\times 3}^{\mathrm{mech}} \le \gamma_{\mathrm{disc}}$, $1 \le \lambda_{\min}(\Mmat_{ee},\Mmat_{ee}^{(0)}) \le \lambda_{\max}(\Mmat_{ee},\Mmat_{ee}^{(0)}) \le 1 + \gamma_{\mathrm{disc}}$, $(1+\gamma_{\mathrm{disc}})^{-1} \le L_{11}^{\mathrm{open}}/L_{11}^{(0)} \le L_{11}/L_{11}^{(0)} \le 1$, and zero-pressure $\max(\Phi_{\mathrm{visc}}/\Phi_{\mathrm{diff}}) \le \gamma_{\mathrm{disc}}$ (and lies well below $C_{\mathrm{slit}}$ and Theorem~\ref{thm:enclosed}(b)'s symmetric-salt ceiling $48\mamb/z^2$; notably, the wavy and baffled ducts test re-entrant wall curvature outside $\Delta d_\Sigma \le 0$). Grid refinement of the strictly enclosed 3D wavy duct across $N = 16^3, 20^3, 24^3$ shows tight convergence of the dimensionless conversion ratios: $\betaEK = 0.05922 \to 0.05971 \to 0.05966$ ($0.08\%$ shift from $20^3$ to $24^3$), $\beta_{3\times 3}^{\mathrm{mech}} = 0.12063 \to 0.12208 \to 0.12213$, and $L_{11}^{\mathrm{open}}/L_{11}^{(0)} = 0.8923 \to 0.8911 \to 0.8911$, while the underlying absolute conductance $L_{11}^{(0)}$ shifts by $1.03\%$ ($0.004247 \to 0.004204$) and $\gamma_{\mathrm{disc}}$ shifts by $1.85\%$ ($0.2287 \to 0.2246$) between $20^3$ and $24^3$. Comparing three $20^3$ solver modes cleanly isolates electrical-field versus concentration-polarization effects: suppressing both electrochemical correctors (frozen-corrector baseline, Figure~\ref{fig:gpu3d}a) changes $\betaEK$ from $0.0597$ to $0.0470$ on the uniform wavy duct (reflecting the dropped charge-conserving electric-field corrector), whereas enforcing charge-conserving zero concentration polarization ($\delta\mu_s \equiv 0$, $\delta\mu_+ = -\delta\mu_- = \phi$, discrete charge divergence $\le 3.4\times 10^{-8}$) matches full coupled $\betaEK = 0.059706$ to six decimal places on the uniform wavy duct while genuine 3D salt polarization ($\delta\mu_s \neq 0$) shifts $\betaEK$ from $0.009659$ to $0.009741$ ($+0.85\%$) on the patchy-potential LiCl wavy duct and from $0.000797$ to $0.000610$ ($-23.5\%$) on the bipolar-potential wavy duct, strictly preserving Onsager symmetry ($\le 2.57\times 10^{-10}$) and all Theorem~\ref{thm:onsager3x3} comparisons.
+
+\begin{table}[t]
+\centering
+\caption{Direct three-dimensional coupled PNP--Stokes simulations (Suites 1A, 1B, 3; double-precision staggered MAC grids with aligned half-cell wall placement, unrestricted 3D $\delta\mu_s$, true Euclidean residuals $\le 2.51\times 10^{-8}$, $\max|\nabla_h\cdot\uvec| \le 2.96\times 10^{-8}$; full $3\times 3$ matrices $\Lmat^{(3)}$, stagnant $\Mmat_{ee}^{(0)}$, pure hydraulic $L_{11}^{(0)}$, and Theorem~\ref{thm:onsager3x3}(d) Gram diagnostics computed for every no-slip case; patchy/bipolar cases prescribe spatial-cosine wall potential $\psi_w(\xvec)$) and representative numerical 2D periodic nanowire lattices (Suite 2; stretched grids, enforced jump threshold $\le 0.45$, observed $\max|\Delta\psi_{\mathrm{wall}}|\le 0.447$, $\max|\Delta\psi_{\mathrm{int}}|\le 0.375$, no cell approximation).}
+\label{tab:gpu3d}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}P{0.2\textwidth}P{0.045\textwidth}P{0.1\textwidth}P{0.105\textwidth}P{0.1\textwidth}P{0.22\textwidth}P{0.125\textwidth}@{}}
+\toprule
+Suite / Geometry & Grid & Regime & $\betaEK$ & $\etaEK$ & $\beta_{3\times 3}^{\mathrm{mech}} \le \gamma_{\mathrm{disc}}$ / $L_{11}^{\mathrm{open}}/L_{11}^{(0)}$ & Symmetry error or largest jump \\
+\midrule
+1A: 3D straight square duct & $20^3$ & $1{:}1$, $b=0$ & $0.1053$ & $2.50\%$ & $0.2202 \le 0.2975$, $0.820$ & $3.64\times 10^{-16}$ \\
+1A: 3D wavy constricted (uniform) & $20^3$ & $1{:}1$, $b=0$ & $0.0597$ & $1.45\%$ & $0.1221 \le 0.2287$, $0.891$ & $3.02\times 10^{-12}$ \\
+1A: 3D wavy patchy LiCl ($D_+\neq D_-$) & $20^3$ & LiCl, $b=0$ & $0.0097$ & $0.24\%$ & $0.0183 \le 0.0414$, $0.973$ & $2.65\times 10^{-11}$ \\
+1A: 3D wavy bipolar potential & $20^3$ & $1{:}1$, $b=0$ & $0.0006$ & $0.02\%$ & $0.0070 \le 0.0222$, $0.986$ & $2.56\times 10^{-10}$ \\
+1A: 3D non-convex baffled duct & $20^3$ & $1{:}1$, $b=0$ & $0.0621$ & $1.51\%$ & $0.1269 \le 0.2355$, $0.887$ & $3.23\times 10^{-12}$ \\
+\midrule
+1B: 3D periodic sphere ($a/L=0.26$) & $24^3$ & $1{:}1$, $b=0$ & $0.2109$ & $4.78\%$ & $0.4458 \le 0.7190$, $0.691$ & $8.70\times 10^{-13}$ \\
+1B: 3D periodic sphere ($a/L=0.19$) & $24^3$ & $1{:}1$, $b=0$ & $0.2931$ & $6.42\%$ & $0.6135 \le 0.9891$, $0.619$ & $1.76\times 10^{-13}$ \\
+1B: 3D periodic sphere ($a/L=0.14$) & $24^3$ & $1{:}1$, $b=0$ & $0.3886$ & $8.19\%$ & $0.8018 \le 1.2854$, $0.554$ & $8.05\times 10^{-13}$ \\
+1B: 3D periodic sphere ($a/L=0.10$) & $24^3$ & $1{:}1$, $b=0$ & $0.4794$ & $9.76\%$ & $0.9772 \le 1.5841$, $0.504$ ($\zeta=-9.5$) & $1.26\times 10^{-13}$ \\
+\midrule
+2: 2D square lattice ($a/L=0.01$) & $110^2$ & LiCl, $b=0$ & $2.1575$ & $27.98\%$ & $a_{\mathrm{ion}}=0.50\text{ nm}$: $27.98\%$ & $\max|\Delta\psi|=0.36$ \\
+2: 2D square lattice ($a/L=0.005$) & $115^2$ & LiCl, $b=0$ & $2.5518$ & $30.67\%$ & $200^2$ ref.: $30.61\%$ ($2.63\times$ slit) & $\max|\Delta\psi|=0.44$ \\
+2: 2D hex lattice ($a/L=0.01$) & $110^2$ & LiCl, $b=0$ & $2.0688$ & $27.32\%$ & KCl ($a/L=0.01$): $18.48\%$ & $\max|\Delta\psi|=0.43$ \\
+2: 2D square lattice ($a/L=0.01$) & $110^2$ & KCl, $b=0$ & $1.1819$ & $19.26\%$ & $2.72\times$ KCl slit ($7.07\%$) & $\max|\Delta\psi|=0.36$ \\
+\midrule
+3: 3D wavy slip ($b/h_{\mathrm{eff}}=0 \to 14.7$) & $20^3$ & $1{:}1$, $b>0$ & $0.0597 \to 0.1819$ & $1.45\% \to 4.18\%$ & $3.05\times$ gain in $\betaEK$ & $\le 3.59\times 10^{-12}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_enclosed_3d_and_onsager.pdf}
+\caption{\textbf{Direct 3D enclosed-pore verification and $3\times 3$ Onsager electroviscous law.} (a)~Five direct 3D coupled PNP--Stokes enclosed geometries ($20^3$, strictly enclosed wavy walls $h(x)=0.34-0.08\cos(2\pi x)$, unrestricted salt corrector $\delta\mu_s$ versus frozen-corrector baseline, Onsager symmetry error $\le 2.57\times 10^{-10}$, true residuals $\le 2.01\times 10^{-8}$; charge-conserving $\delta\mu_s\equiv 0$ values reported in Section~\ref{sec:numerics}) satisfy $\betaEK \le \beta_{3\times 3}^{\mathrm{mech}} \le \gamma_{\mathrm{disc}} < C_{\mathrm{slit}} \ll 48\mamb/z^2$ across uniform, patchy-potential, bipolar-potential, and non-convex baffled walls. (b)~Short-circuit $L_{11}/L_{11}^{(0)}$ and open-circuit $L_{11}^{\mathrm{open}}/L_{11}^{(0)}$ normalized permeabilities across all five 3D enclosed pores compared against each geometry's discrete scalar Theorem~\ref{thm:onsager3x3}(c) comparison benchmark $(1+\gamma_{\mathrm{disc}})^{-1}$ (all nine 3D no-slip runs, Suites~1A and~1B, likewise satisfy Theorem~\ref{thm:onsager3x3}(b)'s $2\times 2$ L\"owner sandwich $1 \le \lambda_{\min} \le \lambda_{\max} \le 1+\gamma_{\mathrm{disc}}$ and Theorem~\ref{thm:onsager3x3}(d)'s zero-pressure dissipation ratio $\max(\Phi_{\mathrm{visc}}/\Phi_{\mathrm{diff}}) \le \gamma_{\mathrm{disc}}$).}
+\label{fig:gpu3d}
+\end{figure}
+
+Unconfined periodic nanowire and nanosphere arrays, Navier slip, Bikerman steric crowding, and $3\times 3$ Onsager laws agree quantitatively with Theorems~\ref{thm:escape}--\ref{thm:onsager3x3}:
+\begin{itemize}
+    \item \textbf{2D Kuwabara nanowire cell and periodic lattices ($b=0$, Theorem~\ref{thm:escape}(a)):} On the Kuwabara cell in finite symmetric $1{:}1$ aqueous LiCl ($D_-/D_+ = 1.975$, $m_+ = 1.0004$), the \emph{full} figure of merit (including $L_{22}^{\mathrm{conv}}$) climbs from $\betaEK = 1.261$ ($\etaEK = 20.12\%$) at $a/R = 10^{-1}$ to $2.457$ ($30.05\%$) at $10^{-2}$, $3.901$ ($37.77\%$) at $10^{-3}$, $5.467$ ($43.55\%$) at $10^{-4}$, $7.036$ ($47.84\%$) at $10^{-5}$, and $7.842$ ($49.67\%$) at $10^{-6}$, while convective mismatch $(L_{11}L_{22}^{\mathrm{conv}}-L_{12}^2)/L_{12}^2$ drops from $0.0610$ to $0.00511$ (for $a/R \le 10^{-4}$ the best wall potential lies at the edge $\zeta = -20$ of the sweep, so these values are lower estimates of the optimum); in the counter-ion limit down to $a/R = 10^{-10}$, $\beta_{\mathrm{migr}}/m$ reaches $18.213$. Directly on genuine 2D periodic square and hexagonal lattices ($\T_L^2\setminus\overline{B_a}$, Suite~2, Figure~\ref{fig:sphere_lattice}a) with no cell approximation, full no-slip efficiency reaches $30.67\%$ ($\betaEK = 2.5518$ at $115^2$, confirmed under $200^2$ refinement with $\etaEK = 30.61\%$, $\betaEK = 2.5426$, $\max|\Delta\psi_{\mathrm{wall}}| = 0.267$, $\max|\Delta\psi_{\mathrm{int}}| = 0.220$) in LiCl ($a/L = 0.005$, $2.63$--$2.64\times$ the $11.63\%$ slit ceiling) and $19.26\%$ (square) / $18.48\%$ (hexagonal) in KCl ($a/L = 0.01$, $2.6$--$2.7\times$ the $7.07\%$ slit ceiling).
+    \item \textbf{3D spherical Kuwabara cell (stagnant-polarization migration) and direct 3D periodic sphere array ($b=0$, Theorem~\ref{thm:escape}(b)):} High-resolution ($N=2500$, $\max|\Delta\psi_{\mathrm{cell}}| \le 0.14$) stagnant insulating-sphere ($\Jvec\cdot\nvec|_{\partial B_a}=0$) 3D spherical Kuwabara migration benchmarks $\beta_{\mathrm{migr}}^{\mathrm{stag}}/m$ evaluated at Theorem~\ref{thm:escape}(b)'s charge $q = 3a\ell - 2a\ln\ell$ across $a/R \in [10^{-5}, 0.2]$ give $\beta_{\mathrm{migr}}^{\mathrm{stag}}/m = 0.721$ ($a/R=0.2$), $1.261$ ($0.1$), $2.389$ ($0.03$), $3.448$ ($10^{-2}$), $5.583$ ($10^{-3}$), $7.715$ ($10^{-4}$), and $9.875$ ($10^{-5}$, decade slope $0.938$ matching the leading-charge expression slope $1 - \frac{2}{3\bar{\ell}} = 0.936$; Figure~\ref{fig:sphere_lattice}b), while confirming $C_{\mathrm{oh}}^{\mathrm{true}}/(4\pi q) = 0.9982$ and $L_{12}^{\mathrm{stag}}/(4\pi q U_P) = 0.9982$ at $a/R = 10^{-4}$ (and $0.9991$, $0.9991$ at $a/R = 10^{-5}$; the full coupled $\betaEK(m)$ asymptotic law is established analytically in Step~8). Separately, direct 3D coupled PNP--Stokes simulations on the cubic lattice $\T_L^3\setminus\overline{B_a}$ ($24^3$, Suite~1B, fixed $\zeta = -9.5$, $c_\infty = 10^{-3}$, Table~\ref{tab:gpu3d}) show full coupled $\betaEK$ increasing monotonically with dilution from $0.2109$ ($4.78\%$) at $a/L = 0.26$ to $0.4794$ ($9.76\%$) at $a/L = 0.10$, while satisfying every Theorem~\ref{thm:onsager3x3}(a)--(d) numerical comparison against $\gamma_{\mathrm{disc}}$, $\Mmat_{ee}^{(0)}$, and pure hydraulic $L_{11}^{(0)}$ (e.g., at $a/L=0.10$: $\beta_{3\times 3}^{\mathrm{mech}} = 0.9772 \le \gamma_{\mathrm{disc}} = 1.5841$, L\"owner eigenvalues $[1.0002, 1.9775] \subset [1, 2.5841]$, $L_{11}^{\mathrm{open}}/L_{11}^{(0)} = 0.5044 \ge (1+\gamma_{\mathrm{disc}})^{-1} = 0.3870$, $L_{11}/L_{11}^{(0)} = 0.9973 \le 1$, and $\max(\Phi_{\mathrm{visc}}/\Phi_{\mathrm{diff}}) = 0.9723 \le \gamma_{\mathrm{disc}}$; at moderate $24^3$ resolution and fixed $\zeta=-9.5$ these four finite-radius points illustrate the dilution trend without yet surpassing the 1D slit full ceiling $\beta = 0.596$ or establishing asymptotic logarithmic divergence numerically).
+    \item \textbf{Navier slip and Bikerman steric robustness (Theorem~\ref{thm:slip_steric}, Figure~\ref{fig:slip_steric}):} Analytical 1D slit slip sweeps ($b/h \in [0,100]$, Figure~\ref{fig:slip_steric}a) show strong slip enhancement (reaching $\beta_{\mathrm{LiCl}} = 467.9$, $\eta = 91.17\%$ and $\beta_{\mathrm{KCl}} = 375.4$, $\eta = 90.20\%$ at $b/h = 100$, exceeding the high-charge thin-EDL $\beta = 3b/h = 300$ curve~\cite{ren2008} via the finite-$h/\lGC$ counter-ion core contribution), while an independent low-$h/\lGC$ plug-flow sweep ($h/\lGC = 0.049$, $b/h = 500$) directly checks Theorem~\ref{thm:slip_steric}(a)'s migration limit $\beta_{\mathrm{migr}}/(m\,b/\lGC) = 1.0007 \to 1.0000$; Suite~3 confirms monotonic $3.05\times$ slip enhancement on the strictly enclosed 3D wavy staircase grid ($b/h_{\mathrm{eff}} = 0 \to 14.71$: $\etaEK = 1.45\% \to 4.18\%$, extending beyond Theorem~\ref{thm:slip_steric}(a)'s smooth curved-wall $b\kappa_{\max} < 1$ regime; staircase-discretized wavy walls provide qualitative 3D confirmation rather than a sharp curvature-factor test). As supporting finite-salt numerical examples extending Theorem~\ref{thm:slip_steric}(b)'s counter-ion setting, for a realistic aqueous LiCl nanowire array ($a = 1\text{ nm}$, $R = 100\text{ nm}$, $c_\infty = 1\,\mu\mathrm{M}$, $\zeta = -300\text{ mV}$, $|\sigma| = 0.049\text{ C/m}^2$), isolating bulk Bikerman steric packing alone (no-slip at $r = a$) preserves $\etaEK = 29.70\%$--$29.73\%$ across $a_{\mathrm{ion}} \in [0, 0.70]\text{ nm}$ (Figure~\ref{fig:slip_steric}b; similarly, the 2D square lattice at $a/L = 0.01$ with bulk packing $a_{\mathrm{ion}} = 0.50\text{ nm}$ stays at $27.98\%$), while additionally displacing the hydrodynamic shear plane to $r = a_{\mathrm{eff}} = a + a_{\mathrm{ion}}/2$ (Theorem~\ref{thm:slip_steric}(b3)) yields $\etaEK = 28.87\%$ ($a_{\mathrm{ion}} = 0.35\text{ nm}$), $28.54\%$ ($0.50\text{ nm}$), and $28.13\%$ ($0.70\text{ nm}$, still $2.42\times$ the planar-slit ceiling).
+    \item \textbf{Exact $3\times 3$ Onsager matrix laws (Theorem~\ref{thm:onsager3x3}, Figure~\ref{fig:gpu3d}b):} Thirty multi-electrolyte, multi-geometry 1D/2D $3\times 3$ Onsager matrices ($10$ planar 1D slits testing Theorem~\ref{thm:onsager3x3}'s no-slip Dirichlet space with $\gamma$, and $20$ 2D Kuwabara nanowire cells testing Theorem~\ref{thm:onsager3x3}'s axial mixed-boundary extension on $V_a$ with $\gamma^{\mathrm{mix}}$, across KCl and LiCl) verify symmetry to $\le 2.97\times 10^{-14}$ and obey all three matrix laws in every case: $\beta_{\mathrm{DO}}, \betaEK \le \beta_{3\times 3}^{\mathrm{mech}} \le \gamma$ ($\max \beta_{3\times 3}^{\mathrm{mech}}/\gamma = 0.9911$, using $\gamma^{\mathrm{mix}}$ on $V_a$), $\Mmat_{ee}^{(0)} \preceq \Mmat_{ee} \preceq (1+\gamma)\Mmat_{ee}^{(0)}$ (minimum generalized eigenvalue $1.00024$, maximum ratio to $1+\gamma$ equal to $0.9949$), and $(1+\gamma)^{-1}L_{11}^{(0)} \le L_{11}^{\mathrm{open}} \le L_{11}^{(0)}$; all nine 3D no-slip coupled simulations (5 enclosed ducts in Suite~1A and 4 periodic sphere arrays in Suite~1B) likewise verify every Theorem~\ref{thm:onsager3x3}(a)--(d) numerical comparison against $\gamma_{\mathrm{disc}}$, $\Mmat_{ee}^{(0)}$, pure hydraulic $L_{11}^{(0)}$, and zero-pressure dissipation Gram matrices $\mathbf{G}_{\mathrm{visc}}, \mathbf{G}_{\mathrm{diff}}$ (e.g., straight square duct $\lambda \in [1.0002, 1.2204] \subset [1, 1.2975]$, $\max(\Phi_{\mathrm{visc}}/\Phi_{\mathrm{diff}}) = 0.2204 \le 0.2975$; wavy duct $\lambda \in [1.0001, 1.1222] \subset [1, 1.2287]$, $\max(\Phi_{\mathrm{visc}}/\Phi_{\mathrm{diff}}) = 0.1221 \le 0.2287$; sphere $a/L=0.10$ $L_{11}^{\mathrm{open}}/L_{11}^{(0)} = 0.5044 \ge 0.3870$, $\max(\Phi_{\mathrm{visc}}/\Phi_{\mathrm{diff}}) = 0.9723 \le 1.5841$). Meanwhile, pure RED ($\Delta P = 0$) reaches $98.96\%$ in the 1D slit, $94.76\%$ in the $a/R = 10^{-2}$ nanowire cell, and $92.4\%$ in the $a/R = 10^{-3}$ nanowire cell ($90.4\%$ stagnant Donnan + $2.0\%$ convective boost), in line with Remark~\ref{rem:red}.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_slip_and_steric.pdf}
+\caption{\textbf{Navier hydrodynamic slip and Bikerman steric-crowding laws (Theorem~\ref{thm:slip_steric}).} (a)~1D analytical slit slip enhancement ($b/h \in [0,100]$, continuous optimization over $\theta$) compared against the high-charge thin-EDL asymptote $\beta = 3b/h$~\cite{ren2008}, direct 3D wavy-channel staircase slip runs (Suite~3), and experimental carbon-nanotube~\cite{secchi2016} and illustrative graphene~\cite{xie2018} slip markers ($b/h = 0.8$ uses median $b = 16\text{ nm}$ at an illustrative reference half-height $h = 20\text{ nm}$, since experimental channel heights span $24$--$124\text{ nm}$; the separate low-$h/\lGC$ plug-flow limit $\beta_{\mathrm{migr}}/(m\,b/\lGC) \to 1.0000$ is verified in Section~\ref{sec:numerics}). (b)~Supporting finite-salt bulk Bikerman steric-modified PB efficiency (no-slip at $r=a$, wall potential optimized separately at each radius within the mesh-resolved sweep) versus nanowire radius $a \in [1, 10]\text{ nm}$ at fixed $a/R = 10^{-2}$ ($b=0$, $c_\infty = 1\,\mu\mathrm{M}$) in aqueous LiCl and KCl: sub-saturation preserves the point-ion curve up to $a_{\mathrm{ion}} = 0.70\text{ nm}$ ($\etaEK = 29.7\%$ for LiCl at $a=1\text{ nm}, R=100\text{ nm}$, $|\sigma| = 0.049\text{ C/m}^2$), while a separate displaced-shear-plane calculation at $a_{\mathrm{eff}} = a + a_{\mathrm{ion}}/2$ (Theorem~\ref{thm:slip_steric}(b3)) yields $28.1\%$ ($2.42\times$ the planar-slit ceiling).}
+\label{fig:slip_steric}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_3d_sphere_and_lattice.pdf}
+\caption{\textbf{Periodic 2D nanowire lattices and 3D nanosphere escape (Theorem~\ref{thm:escape}).} (a)~Full no-slip efficiency $\etaEK$ (including $L_{22}^{\mathrm{conv}}$) on numerical 2D periodic square and hexagonal nanowire lattices ($\T_L^2\setminus\overline{B_a}$, Suite~2, no Kuwabara approximation) in aqueous LiCl and KCl, surpassing the planar-slit ceilings by up to $2.63$--$2.64\times$ (LiCl) and $2.72\times$ (KCl) at $b=0$ and remaining unchanged at $27.98\%$ under bulk Bikerman steric packing ($a_{\mathrm{ion}} = 0.50\text{ nm}$, no-slip at $r=a$). (b)~Stagnant-polarization insulating-sphere ($\Jvec\cdot\nvec|_{\partial B_a}=0$) 3D spherical Kuwabara migration benchmark $\beta_{\mathrm{migr}}^{\mathrm{stag}}/m$ at Theorem~\ref{thm:escape}(b)'s charge $q = 3a\ell - 2a\ln\ell$ ($0.721 \to 9.875$ across $a/R \in [10^{-5},0.2]$, decade slope $0.938$ vs.\ midpoint analytic $1 - \frac{2}{3\bar{\ell}} = 0.936$) plotted alongside separate direct 3D coupled full-$\betaEK$ simulations on the cubic lattice $\T_L^3\setminus\overline{B_a}$ (Suite~1B, $\zeta=-9.5$), which rise monotonically with dilution toward the slit benchmark. On the cubic lattice $R_{\mathrm{eq}} = (3/(4\pi))^{1/3}L$. The dotted line in~(b) is the slit value $C_{\mathrm{slit}}$ of the migration figure of merit; the full slit value at $p = 1$ is $0.5957$.}
+\label{fig:sphere_lattice}
+\end{figure}
+
+\section{Scope, Physical Limitations, and Open Questions}\label{sec:conclusion}
+
+We have established a unified three-dimensional continuum theory of electrokinetic energy conversion (combining nonlinear equilibrium PB with steady linearized 3D PNP--Stokes transport), resolving both explicit geometric sufficient conditions for geometry- and charge-independent no-slip ceilings (Theorem~\ref{thm:enclosed}) and the mechanism by which unconfined periodic nanowire arrays and dilute 3D spherical Kuwabara cells escape those ceilings to unit efficiency at zero hydrodynamic slip (Theorem~\ref{thm:escape}).
+
+Several physical boundaries delineate the exact scope of our theorems and must be respected in experimental comparisons:
+\begin{enumerate}
+    \item \emph{Linearized PNP--Stokes regime:} Theorems~\ref{thm:master}--\ref{thm:onsager3x3} govern steady linear response around equilibrium (retaining full nonlinear equilibrium PB and full 3D linear concentration polarization $\delta\mu_s$ unconstrained). Nonlinear high-voltage regimes such as Rubinstein--Zaltzman overlimiting electroconvection lie outside linear-response Onsager theory.
+    \item \emph{Interfacial physics beyond continuum PB:} Real solid--liquid interfaces exhibit finite hydrated ion sizes (treated in Theorem~\ref{thm:slip_steric}(b)), Stern-layer surface conduction (which lowers measured silica-slit efficiencies below the bare PB ceiling~\cite{vanderheyden2007}), dielectric decrement, and beyond-mean-field electrostatic ion correlations~\cite{bazant2009}.
+    \item \emph{Mechanical and thermal constraints on thin fibers:} While continuum Theorem~\ref{thm:escape} drives $\etaEK \to 100\%$ as $a/R \to 0$, realistic nanowire membranes face model-dependent steric shear-plane limits (Theorem~\ref{thm:slip_steric}(b3), unless an ion-free exclusion shell preserves slip-free shear across $(a,a_{\mathrm{eff}})$ at fixed line charge), elastic bending under pressure gradients, and accessible low-salinity Debye lengths $\lambda_D$.
+\end{enumerate}
+
+Four sharp mathematical and physical open questions emerge naturally from this framework:
+\begin{itemize}
+    \item \textbf{Open Question 8.1 (Sharpest enclosed 2D/3D $\betaEK$ supremum):} Our Theorem~\ref{thm:enclosed}(a1) proves $\sup\LamPB = 8$, yielding $\betaEK \le 4m/z_c^2$, whereas the analytical planar slit attains $C_{\mathrm{slit}}\,m/z_c^2$ ($C_{\mathrm{slit}} \approx 0.664025$) and every other resolved bounded enclosed 2D cross-section tested obeys $\beta_{\mathrm{migr}} < C_{\mathrm{slit}}\,m/z_c^2$. Does the supremum of $\beta_{\mathrm{migr}}$ (and $\betaEK$) over all bounded simply connected (or convex) no-slip 2D cross-sections and 3D enclosed pores equal the high-aspect-ratio planar-slit limit?
+    \item \textbf{Open Question 8.2 (Non-superharmonic enclosed 3D pores):} Does a universal geometry-independent no-slip ceiling hold for every bounded simply connected 3D pore (or every periodic 3D pore with enclosing walls) when $\Delta d_\Sigma$ changes sign locally, without invoking $\Delta d_\Sigma \le 0$?
+    \item \textbf{Open Question 8.3 (Rigorous 3D periodic cubic lattice $\T_L^3 \setminus \overline{B_a}$):} Theorem~\ref{thm:escape}(a3) establishes the no-slip escape rigorously on the genuine 2D periodic square lattice $\T_L^2 \setminus \overline{B_a}$ (for fixed conical charge $\xi \in (0,1)$), while Theorem~\ref{thm:escape}(b) proves the exact leading coefficient $1$ law $\frac{m}{z_c^2}[\ln(R/a) - O(\ln\ln(R/a))]$ on the zero-vorticity 3D spherical Kuwabara cell for the prescribed charge-length family $q = 3a\ln(R/a) - 2a\ln\ln(R/a)$. Constructing the exact matching singular 3D periodic PB--Stokes expansion on $\T_L^3 \setminus \overline{B_a}$ via Hasimoto's periodic Stokeslet remains open.
+    \item \textbf{Open Question 8.4 (Experimental realization of no-slip fibrous/nanowire EKEC):} Can engineered, mechanically rigid, hydrophilic (zero-slip) ultrathin charged nanowire or polymer-brush arrays ($a \sim 1$--$2\text{ nm}$, $R \sim 50$--$200\text{ nm}$) directly confirm the predicted $\sim 24$--$32\%$ no-slip aqueous LiCl conversion efficiency while ruling out slip via parallel BNNT/hydrophilic control measurements?
+\end{itemize}
+
+\paragraph{Data.} All electrolyte, water-property and experimental data that Section~\ref{sec:numerics} uses are published, and Tables~\ref{tab:electrolytes} and~\ref{tab:experiments} name their sources.
+
+\appendix
+\section{Numerical Methods}\label{app:numerics}
+
+To prevent boundary-layer discretization artifacts (where under-resolved grids with $\lambda_D^{\mathrm{local}} < \Delta x$ can spuriously inflate $\betaEK$), the 1D/radial and 2D solvers use analytic coordinate stretching or log-Chebyshev wall clustering with explicit acceptance thresholds for the jump of the potential across one cell, at the wall and in the interior. The solver enforces the thresholds, and the observed maxima are smaller: enforced rejection threshold $\le 0.35$ on enclosed annuli (observed $\max|\Delta\psi_{\mathrm{wall}}| \le 0.008$, $\max|\Delta\psi_{\mathrm{int}}| \le 0.112$) and in the radial 2D Kuwabara counter-ion sweep, $\le 0.30$ in the radial 2D Kuwabara finite-salt table, $\le 0.45$ in the stretched 2D square (observed $\le 0.187$), radial bulk Bikerman sweep, displaced-shear-plane Bikerman solver, and all 12 2D periodic square and hexagonal nanowire lattices plus the $200^2$ refinement (observed $\max|\Delta\psi_{\mathrm{wall}}| \le 0.447$ and $\max|\Delta\psi_{\mathrm{int}}| = 0.3741 \le 0.375$), and enforced convergence with a largest permitted jump of $0.14$ across all seven 3D spherical Kuwabara ODE runs ($N=2500$, observed $\max|\Delta\psi_{\mathrm{cell}}| \le 0.14$). Across the smooth uniform-potential 3D enclosed ducts and 3D slip sweep, posterior observed $\max|\Delta\psi_{\mathrm{cell}}| \le 0.13$, while the patchy and bipolar 3D ducts prescribe spatial-cosine wall-potential profiles $\psi_w(\xvec)$ (evaluated on staircase walls at neighboring solid-cell centers, which differs from exact face centers by up to $\sim 0.34$--$0.69$ in dimensionless $\psi$ at $N=20$, so these patchy/bipolar percentages illustrate the qualitative 3D $\delta\mu_s \neq 0$ mechanism rather than high-precision continuum values) reaching local jumps of $0.73$--$1.45$ near their steepest wall gradients, and the $24^3$ 3D sphere lattice obeys posterior $\max|\Delta\psi_{\mathrm{cell}}| \le 0.45$.
+
+Note that the reported optima for enclosed annuli, stretched squares, and 2D periodic lattices represent resolved finite-grid maxima over their documented discrete $(c_0,\zeta)$ sweeps rather than proved global optima.
+
+Full three-dimensional coupled PNP--Stokes simulations (using dimensionless bulk-subtracted salt-force rescaling $\Delta\mu_s^{\mathrm{num}} = \frac{1}{2}\Delta\mu_s$, which leaves all dimensionless $\beta$, L\"owner eigenvalues, and electroviscous ratios invariant; strictly enclosed wavy duct half-width $h(x) = 0.34 - 0.08\cos(2\pi x)$ retaining solid enclosing walls at every axial station for all $N \ge 16$; aligned half-cell face wall placement $2/h^2$ for both equilibrium PB potential and tangential velocity; unrestricted 3D concentration polarization $\delta\mu_s$; directly evaluated Euclidean relative residuals $\|Kx-b\|_2/\|b\|_2 \le 2.51\times 10^{-8}$; and discrete divergence $\|\nabla_h\cdot\uvec\|_{\mathrm{RMS}} \le 5.04\times 10^{-9}$, $\max|\nabla_h\cdot\uvec| \le 2.96\times 10^{-8}$) solve the symmetric $4\times 4$ block saddle system in double precision via preconditioned MINRES, verifying Onsager reciprocity to $\le 2.57\times 10^{-10}$ across all 16 distinct 3D cases (18 runs, among them the $N=20$ wavy-duct baseline shared by Suites~1A and~3 and the $N=16,20,24$ refinement study; Table~\ref{tab:gpu3d} and Figures~\ref{fig:dichotomy}--\ref{fig:sphere_lattice}).
+
+On every 3D no-slip case (all 5 enclosed ducts in Suite~1A and all 4 periodic sphere arrays in Suite~1B), we also compute the discrete scalar Dirichlet Rayleigh comparison benchmark $\gamma_{\mathrm{disc}} = \frac{\mamb}{2}\LamPB^{\mathrm{scal,disc}}$ (a numerical comparison benchmark rather than a proved discrete inequality, as the scalar eigenproblem is cell-centered whereas velocities sit on staggered MAC faces), the exact pure-hydraulic conductance $L_{11}^{(0)}$, the exact stagnant electrochemical $2\times 2$ matrix $\Mmat_{ee}^{(0)}$ ($\uvec\equiv\mathbf{0}$), and the exact zero-pressure viscous and diffusive dissipation Gram matrices $\mathbf{G}_{\mathrm{visc}}, \mathbf{G}_{\mathrm{diff}}$ (obeying $\mathbf{G}_{\mathrm{visc}}+\mathbf{G}_{\mathrm{diff}}=\Mmat_{ee}$ to relative error $\le 4.21\times 10^{-9}$), providing numerical 3D comparisons against Theorems~\ref{thm:master} and~\ref{thm:onsager3x3}(a)--(d) across all nine 3D no-slip runs (for the patchy-potential LiCl duct, the dimensionless diffusivities $D_+^{\mathrm{dl}}=1.9986, D_-^{\mathrm{dl}}=3.9471$ use $m_+=1.0007, m_-=0.5067$, within $0.1\%$ of Table~\ref{tab:electrolytes}).
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{morrison1965} F. A. Morrison and J. F. Osterle. Electrokinetic Energy Conversion in Ultrafine Capillaries. \emph{The Journal of Chemical Physics} \textbf{43} (1965), 2111--2115. \href{https://doi.org/10.1063/1.1697081}{doi:\nolinkurl{10.1063/1.1697081}}
+
+\bibitem{fair1971} J. C. Fair and J. F. Osterle. Reverse Electrodialysis in Charged Capillary Membranes. \emph{The Journal of Chemical Physics} \textbf{54} (1971), 3307--3316. \href{https://doi.org/10.1063/1.1675344}{doi:\nolinkurl{10.1063/1.1675344}}
+
+\bibitem{bocquet2010} Lyd{\'e}ric Bocquet and Elisabeth Charlaix. Nanofluidics, from bulk to interfaces. \emph{Chem. Soc. Rev.} \textbf{39} (2010), 1073--1095. \href{https://doi.org/10.1039/b909366b}{doi:\nolinkurl{10.1039/b909366b}}
+
+\bibitem{onsager1931a} Lars Onsager. Reciprocal Relations in Irreversible Processes. I. \emph{Physical Review} \textbf{37} (1931), 405--426. \href{https://doi.org/10.1103/physrev.37.405}{doi:\nolinkurl{10.1103/physrev.37.405}}
+
+\bibitem{onsager1931b} Lars Onsager. Reciprocal Relations in Irreversible Processes. II. \emph{Physical Review} \textbf{38} (1931), 2265--2279. \href{https://doi.org/10.1103/physrev.38.2265}{doi:\nolinkurl{10.1103/physrev.38.2265}}
+
+\bibitem{vanderheyden2007} Frank H. J. van der Heyden, Douwe Jan Bonthuis, Derek Stein, Christine Meyer, and Cees Dekker. Power Generation by Pressure-Driven Transport of Ions in Nanofluidic Channels. \emph{Nano Letters} \textbf{7} (2007), 1022--1025. \href{https://doi.org/10.1021/nl070194h}{doi:\nolinkurl{10.1021/nl070194h}}
+
+\bibitem{haldrup2015} Sofie Haldrup, Jacopo Catalano, Michael Ryan Hansen, Manfred Wagner, Grethe Vestergaard Jensen, Jan Skov Pedersen, and Anders Bentien. High Electrokinetic Energy Conversion Efficiency in Charged Nanoporous Nitrocellulose/Sulfonated Polystyrene Membranes. \emph{Nano Letters} \textbf{15} (2015), 1158--1165. \href{https://doi.org/10.1021/nl5042287}{doi:\nolinkurl{10.1021/nl5042287}}
+
+\bibitem{vanderheyden2006} Frank H. J. van der Heyden, Douwe Jan Bonthuis, Derek Stein, Christine Meyer, and Cees Dekker. Electrokinetic Energy Conversion Efficiency in Nanofluidic Channels. \emph{Nano Letters} \textbf{6} (2006), 2232--2237. \href{https://doi.org/10.1021/nl061524l}{doi:\nolinkurl{10.1021/nl061524l}}
+
+\bibitem{xuan2006} Xiangchun Xuan and Dongqing Li. Thermodynamic analysis of electrokinetic energy conversion. \emph{Journal of Power Sources} \textbf{156} (2006), 677--684. \href{https://doi.org/10.1016/j.jpowsour.2005.05.057}{doi:\nolinkurl{10.1016/j.jpowsour.2005.05.057}}
+
+\bibitem{changyang2011} Chih-Chang Chang and Ruey-Jen Yang. Electrokinetic energy conversion efficiency in ion-selective nanopores. \emph{Applied Physics Letters} \textbf{99} (2011), 083102. \href{https://doi.org/10.1063/1.3625921}{doi:\nolinkurl{10.1063/1.3625921}}
+
+\bibitem{luo2020} Ren H. Luo and Huan J. Keh. Electrokinetic flow and electric conduction of salt-free solutions in a capillary. \emph{Electrophoresis} \textbf{41} (2020), 1503--1508. \href{https://doi.org/10.1002/elps.202000052}{doi:\nolinkurl{10.1002/elps.202000052}}
+
+\bibitem{looker2006} Jason R. Looker and Steven L. Carnie. Homogenization of the Ionic Transport Equations in Periodic Porous Media. \emph{Transport in Porous Media} \textbf{65} (2006), 107--131. \href{https://doi.org/10.1007/s11242-005-6080-9}{doi:\nolinkurl{10.1007/s11242-005-6080-9}}
+
+\bibitem{allaire2010} Gr{\'e}goire Allaire, Andro Mikeli{\'c}, and Andrey Piatnitski. Homogenization of the linearized ionic transport equations in rigid periodic porous media. \emph{Journal of Mathematical Physics} \textbf{51} (2010), 123103. \href{https://doi.org/10.1063/1.3521555}{doi:\nolinkurl{10.1063/1.3521555}}
+
+\bibitem{allaire2011} Gr{\'e}goire Allaire, Andro Mikeli{\'c}, and Andrey Piatnitski. Erratum: ``Homogenization of the linearized ionic transport equations in rigid periodic porous media'' [J. Math. Phys. 51, 123103 (2010)]. \emph{Journal of Mathematical Physics} \textbf{52} (2011), 063701. \href{https://doi.org/10.1063/1.3596168}{doi:\nolinkurl{10.1063/1.3596168}}
+
+\bibitem{allaire2013} Gr{\'e}goire Allaire, Jean-Fran{\c{c}}ois Dufr{\^e}che, Andro Mikeli{\'c}, and Andrey Piatnitski. Asymptotic analysis of the Poisson--Boltzmann equation describing electrokinetics in porous media. \emph{Nonlinearity} \textbf{26} (2013), 881--910. \href{https://doi.org/10.1088/0951-7715/26/3/881}{doi:\nolinkurl{10.1088/0951-7715/26/3/881}}
+
+\bibitem{schmuck2015} Markus Schmuck and Martin Z. Bazant. Homogenization of the Poisson--Nernst--Planck equations for Ion Transport in Charged Porous Media. \emph{SIAM Journal on Applied Mathematics} \textbf{75} (2015), 1369--1401. \href{https://doi.org/10.1137/140968082}{doi:\nolinkurl{10.1137/140968082}}
+
+\bibitem{mortensen2006} Niels Asger Mortensen, Laurits H{\o}jgaard Olesen, and Henrik Bruus. Transport coefficients for electrolytes in arbitrarily shaped nano- and microfluidic channels. \emph{New Journal of Physics} \textbf{8} (2006), 37. \href{https://doi.org/10.1088/1367-2630/8/3/037}{doi:\nolinkurl{10.1088/1367-2630/8/3/037}}
+
+\bibitem{catalano2016} J. Catalano, H. V. M. Hamelers, A. Bentien, and P. M. Biesheuvel. Revisiting Morrison and Osterle 1965: the efficiency of membrane-based electrokinetic energy conversion. \emph{Journal of Physics: Condensed Matter} \textbf{28} (2016), 324001. \href{https://doi.org/10.1088/0953-8984/28/32/324001}{doi:\nolinkurl{10.1088/0953-8984/28/32/324001}}
+
+\bibitem{ren2008} Yongqiang Ren and Derek Stein. Slip-enhanced electrokinetic energy conversion in nanofluidic channels. \emph{Nanotechnology} \textbf{19} (2008), 195707. \href{https://doi.org/10.1088/0957-4484/19/19/195707}{doi:\nolinkurl{10.1088/0957-4484/19/19/195707}}
+
+\bibitem{secchi2016} Eleonora Secchi, Sophie Marbach, Antoine Nigu{\`e}s, Derek Stein, Alessandro Siria, and Lyd{\'e}ric Bocquet. Massive radius-dependent flow slippage in carbon nanotubes. \emph{Nature} \textbf{537} (2016), 210--213. \href{https://doi.org/10.1038/nature19315}{doi:\nolinkurl{10.1038/nature19315}}
+
+\bibitem{xie2018} Quan Xie, Mohammad Amin Alibakhshi, Shuping Jiao, Zhiping Xu, Marek Hempel, Jing Kong, Hyung Gyu Park, and Chuanhua Duan. Fast water transport in graphene nanofluidic channels. \emph{Nature Nanotechnology} \textbf{13} (2018), 238--245. \href{https://doi.org/10.1038/s41565-017-0031-9}{doi:\nolinkurl{10.1038/s41565-017-0031-9}}
+
+\bibitem{kahali2017} Tanoy Kahali, Antarip Poddar, Jayabrata Dhar, and Suman Chakraborty. Charged Obstacles Augment Electrokinetic Energy Conversion Efficiency. \href{https://arxiv.org/abs/1712.01201}{arXiv:1712.01201} (2017).
+
+\bibitem{su2019} Yi-Wei Su and Huan-Jang Keh. Electrokinetic Flow of Salt-Free Solutions in a Fibrous Porous Medium. \emph{Journal of Physical Chemistry B} \textbf{123} (2019), 9724--9730. \href{https://doi.org/10.1021/acs.jpcb.9b09008}{doi:\nolinkurl{10.1021/acs.jpcb.9b09008}}
+
+\bibitem{ohshima2002} Hiroyuki Ohshima. Surface Charge Density/Surface Potential Relationship for a Spherical Colloidal Particle in a Salt-Free Medium. \emph{Journal of Colloid and Interface Science} \textbf{247} (2002), 18--23. \href{https://doi.org/10.1006/jcis.2001.8105}{doi:\nolinkurl{10.1006/jcis.2001.8105}}
+
+\bibitem{ahlfors1938} Lars V. Ahlfors. An Extension of Schwarz's Lemma. \emph{Transactions of the American Mathematical Society} \textbf{43} (1938), 359--364. \href{https://doi.org/10.2307/1990065}{doi:\nolinkurl{10.2307/1990065}}
+
+\bibitem{mckean1970} H. P. McKean. An upper bound to the spectrum of $\Delta $ on a manifold of negative curvature. \emph{Journal of Differential Geometry} \textbf{4} (1970), 359--366. \href{https://doi.org/10.4310/jdg/1214429509}{doi:\nolinkurl{10.4310/jdg/1214429509}}
+
+\bibitem{duren1983} Peter L. Duren. Univalent Functions. Springer-Verlag, New York, 1983.
+
+\bibitem{keller1957} J. B. Keller. On solutions of $\Delta u = f(u)$. \emph{Communications on Pure and Applied Mathematics} \textbf{10} (1957), 503--510. \href{https://doi.org/10.1002/cpa.3160100402}{doi:\nolinkurl{10.1002/cpa.3160100402}}
+
+\bibitem{osserman1957} Robert Osserman. On the inequality $\Delta u \ge f(u)$. \emph{Pacific Journal of Mathematics} \textbf{7} (1957), 1641--1647. \href{https://doi.org/10.2140/pjm.1957.7.1641}{doi:\nolinkurl{10.2140/pjm.1957.7.1641}}
+
+\bibitem{lewis1988} John L. Lewis. Uniformly fat sets. \emph{Transactions of the American Mathematical Society} \textbf{308} (1988), 177--196. \href{https://doi.org/10.1090/S0002-9947-1988-0946438-4}{doi:\nolinkurl{10.1090/S0002-9947-1988-0946438-4}}
+
+\bibitem{marcus1998} Moshe Marcus, Victor J. Mizel, and Yehuda Pinchover. On the best constant for Hardy's inequality in $\mathbb {R}^n$. \emph{Transactions of the American Mathematical Society} \textbf{350} (1998), 3237--3255. \href{https://doi.org/10.1090/s0002-9947-98-02122-9}{doi:\nolinkurl{10.1090/s0002-9947-98-02122-9}}
+
+\bibitem{barbatis2004} G. Barbatis, S. Filippas, and A. Tertikas. A unified approach to improved $L^p$ Hardy inequalities with best constants. \emph{Transactions of the American Mathematical Society} \textbf{356} (2004), 2169--2196. \href{https://doi.org/10.1090/s0002-9947-03-03389-0}{doi:\nolinkurl{10.1090/s0002-9947-03-03389-0}}
+
+\bibitem{lewis2012} Roger T. Lewis, Junfang Li, and Yanyan Li. A geometric characterization of a sharp Hardy inequality. \emph{Journal of Functional Analysis} \textbf{262} (2012), 3159--3185. \href{https://doi.org/10.1016/j.jfa.2012.01.015}{doi:\nolinkurl{10.1016/j.jfa.2012.01.015}}
+
+\bibitem{troyanov1991} Marc Troyanov. Prescribing curvature on compact surfaces with conical singularities. \emph{Transactions of the American Mathematical Society} \textbf{324} (1991), 793--821. \href{https://doi.org/10.1090/S0002-9947-1991-1005085-9}{doi:\nolinkurl{10.1090/S0002-9947-1991-1005085-9}}
+
+\bibitem{bikerman1942} J. J. Bikerman. XXXIX. Structure and capacity of electrical double layer. \emph{The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science} \textbf{33} (1942), 384--397. \href{https://doi.org/10.1080/14786444208520813}{doi:\nolinkurl{10.1080/14786444208520813}}
+
+\bibitem{borukhov1997} Itamar Borukhov, David Andelman, and Henri Orland. Steric Effects in Electrolytes: A Modified Poisson-Boltzmann Equation. \emph{Physical Review Letters} \textbf{79} (1997), 435--438. \href{https://doi.org/10.1103/physrevlett.79.435}{doi:\nolinkurl{10.1103/physrevlett.79.435}}
+
+\bibitem{kornyshev2007} Alexei A. Kornyshev. Double-Layer in Ionic Liquids:  Paradigm Change? \emph{The Journal of Physical Chemistry B} \textbf{111} (2007), 5545--5557. \href{https://doi.org/10.1021/jp067857o}{doi:\nolinkurl{10.1021/jp067857o}}
+
+\bibitem{peters2016} P. B. Peters, R. van Roij, M. Z. Bazant, and P. M. Biesheuvel. Analysis of electrolyte transport through charged nanopores. \emph{Physical Review E} \textbf{93} (2016), 053108. \href{https://doi.org/10.1103/physreve.93.053108}{doi:\nolinkurl{10.1103/physreve.93.053108}}
+
+\bibitem{jiang2014} Jian-Hua Jiang. Thermodynamic bounds and general properties of optimal efficiency and power in linear responses. \emph{Physical Review E} \textbf{90} (2014), 042126. \href{https://doi.org/10.1103/PhysRevE.90.042126}{doi:\nolinkurl{10.1103/PhysRevE.90.042126}}
+
+\bibitem{gilbarg2001} David Gilbarg and Neil S. Trudinger. Elliptic Partial Differential Equations of Second Order. Springer-Verlag, Berlin, 2001.
+
+\bibitem{bandle1980} Catherine Bandle. Isoperimetric Inequalities and Applications. Pitman, Boston, 1980.
+
+\bibitem{bandle1996} C. Bandle and M. Flucher. Harmonic Radius and Concentration of Energy; Hyperbolic Radius and Liouville's Equations $\Delta U = e^U $ and $\Delta U = U^{\tfrac{{n + 2}}{{n - 2}}} $. \emph{SIAM Review} \textbf{38} (1996), 191--238. \href{https://doi.org/10.1137/1038039}{doi:\nolinkurl{10.1137/1038039}}
+
+\bibitem{allegretto1974} Walter Allegretto. On the equivalence of two types of oscillation for elliptic operators. \emph{Pacific Journal of Mathematics} \textbf{55} (1974), 319--328. \href{https://doi.org/10.2140/pjm.1974.55.319}{doi:\nolinkurl{10.2140/pjm.1974.55.319}}
+
+\bibitem{kato1972} Tosio Kato. Schr{\"o}dinger operators with singular potentials. \emph{Israel Journal of Mathematics} \textbf{13} (1972), 135--148. \href{https://doi.org/10.1007/bf02760233}{doi:\nolinkurl{10.1007/bf02760233}}
+
+\bibitem{davies1995} E. B. Davies. The Hardy Constant. \emph{The Quarterly Journal of Mathematics} \textbf{46} (1995), 417--431. \href{https://doi.org/10.1093/qmath/46.4.417}{doi:\nolinkurl{10.1093/qmath/46.4.417}}
+
+\bibitem{levine1974} S. Levine and Graham H. Neale. The prediction of electrokinetic phenomena within multiparticle systems. I. Electrophoresis and electroosmosis. \emph{Journal of Colloid and Interface Science} \textbf{47} (1974), 520--529. \href{https://doi.org/10.1016/0021-9797(74)90284-7}{doi:\nolinkurl{10.1016/0021-9797(74)90284-7}}
+
+\bibitem{kozak1989} Matthew W. Kozak and E. James Davis. Electrokinetics of concentrated suspensions and porous media. I. Thin electrical double layers. \emph{Journal of Colloid and Interface Science} \textbf{127} (1989), 497--510. \href{https://doi.org/10.1016/0021-9797(89)90054-4}{doi:\nolinkurl{10.1016/0021-9797(89)90054-4}}
+
+\bibitem{fuoss1951} Raymond M. Fuoss, Aharon Katchalsky, and Schneor Lifson. The Potential of an Infinite Rod-Like Molecule and the Distribution of the Counter Ions. \emph{Proceedings of the National Academy of Sciences} \textbf{37} (1951), 579--589. \href{https://doi.org/10.1073/pnas.37.9.579}{doi:\nolinkurl{10.1073/pnas.37.9.579}}
+
+\bibitem{manning1969} Gerald S. Manning. Limiting Laws and Counterion Condensation in Polyelectrolyte Solutions I. Colligative Properties. \emph{The Journal of Chemical Physics} \textbf{51} (1969), 924--933. \href{https://doi.org/10.1063/1.1672157}{doi:\nolinkurl{10.1063/1.1672157}}
+
+\bibitem{kuwabara1959} Sinzi Kuwabara. The Forces experienced by Randomly Distributed Parallel Circular Cylinders or Spheres in a Viscous Flow at Small Reynolds Numbers. \emph{Journal of the Physical Society of Japan} \textbf{14} (1959), 527--532. \href{https://doi.org/10.1143/jpsj.14.527}{doi:\nolinkurl{10.1143/jpsj.14.527}}
+
+\bibitem{mcowen1988} Robert C. McOwen. Point singularities and conformal metrics on Riemann surfaces. \emph{Proceedings of the American Mathematical Society} \textbf{103} (1988), 222--224. \href{https://doi.org/10.1090/s0002-9939-1988-0938672-x}{doi:\nolinkurl{10.1090/s0002-9939-1988-0938672-x}}
+
+\bibitem{happel1983} John Happel and Howard Brenner. Low Reynolds Number Hydrodynamics. Martinus Nijhoff, The Hague, 1983.
+
+\bibitem{hasimoto1959} H. Hasimoto. On the periodic fundamental solutions of the Stokes equations and their application to viscous flow past a cubic array of spheres. \emph{Journal of Fluid Mechanics} \textbf{5} (1959), 317--328. \href{https://doi.org/10.1017/s0022112059000222}{doi:\nolinkurl{10.1017/s0022112059000222}}
+
+\bibitem{einzel1990} Dietrich Einzel, Peter Panzer, and Mario Liu. Boundary condition for fluid flow: Curved or rough surfaces. \emph{Physical Review Letters} \textbf{64} (1990), 2269--2272. \href{https://doi.org/10.1103/PhysRevLett.64.2269}{doi:\nolinkurl{10.1103/PhysRevLett.64.2269}}
+
+\bibitem{archer1990} Donald G. Archer and Peiming Wang. The Dielectric Constant of Water and Debye-H{\"u}ckel Limiting Law Slopes. \emph{Journal of Physical and Chemical Reference Data} \textbf{19} (1990), 371--411. \href{https://doi.org/10.1063/1.555853}{doi:\nolinkurl{10.1063/1.555853}}
+
+\bibitem{huber2009} M. L. Huber, R. A. Perkins, A. Laesecke, D. G. Friend, J. V. Sengers, M. J. Assael, I. N. Metaxa, E. Vogel, R. Mare{\v{s}}, and K. Miyagawa. New International Formulation for the Viscosity of $\mathrm{H}_2\mathrm{O}$. \emph{Journal of Physical and Chemical Reference Data} \textbf{38} (2009), 101--125. \href{https://doi.org/10.1063/1.3088050}{doi:\nolinkurl{10.1063/1.3088050}}
+
+\bibitem{vanysek2014} Petr Van{\'y}sek. Ionic Conductivity and Diffusion at Infinite Dilution. In: William M. Haynes (ed.), \emph{CRC Handbook of Chemistry and Physics}, 95th edition. CRC Press, Boca Raton, FL, 2014, pp.~5-77--5-79.
+
+\bibitem{yang2003} Jun Yang, Fuzhi Lu, Larry W. Kostiuk, and Daniel Y. Kwok. Electrokinetic microchannel battery by means of electrokinetic and microfluidic phenomena. \emph{Journal of Micromechanics and Microengineering} \textbf{13} (2003), 963--970. \href{https://doi.org/10.1088/0960-1317/13/6/320}{doi:\nolinkurl{10.1088/0960-1317/13/6/320}}
+
+\bibitem{olthuis2005} Wouter Olthuis, Bob Schippers, Jan Eijkel, and Albert van den Berg. Energy from streaming current and potential. \emph{Sensors and Actuators B: Chemical} \textbf{111--112} (2005), 385--389. \href{https://doi.org/10.1016/j.snb.2005.03.039}{doi:\nolinkurl{10.1016/j.snb.2005.03.039}}
+
+\bibitem{siria2013} Alessandro Siria, Philippe Poncharal, Anne-Laure Biance, R{\'e}my Fulcrand, Xavier Blase, Stephen T. Purcell, and Lyd{\'e}ric Bocquet. Giant osmotic energy conversion measured in a single transmembrane boron nitride nanotube. \emph{Nature} \textbf{494} (2013), 455--458. \href{https://doi.org/10.1038/nature11876}{doi:\nolinkurl{10.1038/nature11876}}
+
+\bibitem{feng2016} Jiandong Feng, Michael Graf, Ke Liu, Dmitry Ovchinnikov, Dumitru Dumcenco, Mohammad Heiranian, Vishal Nandigana, Narayana R. Aluru, Andras Kis, and Aleksandra Radenovic. Single-layer MoS$_2$ nanopores as nanopower generators. \emph{Nature} \textbf{536} (2016), 197--200. \href{https://doi.org/10.1038/nature18593}{doi:\nolinkurl{10.1038/nature18593}}
+
+\bibitem{bazant2009} Martin Z. Bazant, Mustafa Sabri Kilic, Brian D. Storey, and Armand Ajdari. Towards an understanding of induced-charge electrokinetics at large applied voltages in concentrated solutions. \emph{Advances in Colloid and Interface Science} \textbf{152} (2009), 48--88. \href{https://doi.org/10.1016/j.cis.2009.10.001}{doi:\nolinkurl{10.1016/j.cis.2009.10.001}}
+
+\end{thebibliography}
+
+\end{document}
