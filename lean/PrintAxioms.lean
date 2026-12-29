@@ -1,0 +1,43 @@
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
+module
+
+import ElectrokineticTransportLaw
+
+#check @ElectrokineticTransportLaw.theorem_1_master_power_law
+#print axioms ElectrokineticTransportLaw.theorem_1_master_power_law
+
+#check @ElectrokineticTransportLaw.corollary_1_straight_channel_asymmetric
+#print axioms ElectrokineticTransportLaw.corollary_1_straight_channel_asymmetric
+
+#check @ElectrokineticTransportLaw.theorem_2a_enclosed_2d_ceilings
+#print axioms ElectrokineticTransportLaw.theorem_2a_enclosed_2d_ceilings
+
+#check @ElectrokineticTransportLaw.theorem_2b_superharmonic_3d_ceilings
+#print axioms ElectrokineticTransportLaw.theorem_2b_superharmonic_3d_ceilings
+
+#check @ElectrokineticTransportLaw.theorem_2c_canonical_benchmarks_and_sharpness
+#print axioms ElectrokineticTransportLaw.theorem_2c_canonical_benchmarks_and_sharpness
+
+#check @ElectrokineticTransportLaw.theorem_3a1_kuwabara_upper_bound
+#print axioms ElectrokineticTransportLaw.theorem_3a1_kuwabara_upper_bound
+
+#check @ElectrokineticTransportLaw.theorem_3a2_manning_escape
+#print axioms ElectrokineticTransportLaw.theorem_3a2_manning_escape
+
+#check @ElectrokineticTransportLaw.theorem_3a3_periodic_lattice_escape
+#print axioms ElectrokineticTransportLaw.theorem_3a3_periodic_lattice_escape
+
+#check @ElectrokineticTransportLaw.theorem_3a4_finite_salt_escape
+#print axioms ElectrokineticTransportLaw.theorem_3a4_finite_salt_escape
+
+#check @ElectrokineticTransportLaw.theorem_3b_spherical_kuwabara_escape
+#print axioms ElectrokineticTransportLaw.theorem_3b_spherical_kuwabara_escape
+
+#check @ElectrokineticTransportLaw.theorem_4a_navier_slip
+#print axioms ElectrokineticTransportLaw.theorem_4a_navier_slip
+
+#check @ElectrokineticTransportLaw.theorem_4b_bikerman_steric
+#print axioms ElectrokineticTransportLaw.theorem_4b_bikerman_steric
+
+#check @ElectrokineticTransportLaw.theorem_5_onsager_3x3_laws
+#print axioms ElectrokineticTransportLaw.theorem_5_onsager_3x3_laws
