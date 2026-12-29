@@ -1,0 +1,15 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "ElectrokineticTransportLaw.theorem_3a1_kuwabara_upper_bound",
+    "ElectrokineticTransportLaw.theorem_3a2_manning_escape",
+    "ElectrokineticTransportLaw.theorem_3a4_finite_salt_escape"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
